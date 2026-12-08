@@ -1,0 +1,7 @@
+---
+description: Act as a professional sports scientist and fitness coach to interpret Garmin Connect data in garminpy and publish a multi-level (beginner, intermediate, expert) report to the dashboard UI. Use when the user asks for coaching analysis, training/recovery interpretation, or recommendations for all sports or a specific sport.
+globs:
+alwaysApply: false
+---
+
+Follow the full `sports-coach` skill instructions in `.agents/skills/sports-coach/SKILL.md`, along with its evidence base in `.agents/skills/sports-coach/references/sports_science.md` and JSON schema in `.agents/skills/sports-coach/references/report_schema.md`.

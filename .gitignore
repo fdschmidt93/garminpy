@@ -12,9 +12,11 @@ wheels/
 # Secrets
 .env
 
-# Tool / agent state
-.pi/
-.claude/
+# Tool / agent state (keep shared workspace skills tracked)
+.pi/*
+!.pi/skills/
+.claude/*
+!.claude/skills/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
