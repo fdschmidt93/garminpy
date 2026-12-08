@@ -8,7 +8,7 @@ import click
 
 from garminpy.cli_common import DATE, data_dir_of, emit, get_authed_client
 from garminpy.metrics import fetch_metric, list_available
-from garminpy.store import atomic_write_json, read_json, save
+from garminpy.store import MISSING, atomic_write_json, metric_path, read_json, save
 
 
 def _fatal_errors() -> tuple[type[BaseException], ...]:
@@ -32,23 +32,41 @@ def register(root: click.Group) -> None:
     @click.option("--save/--no-save", "do_save", default=True, help="Save to local store.")
     @click.option("--print/--no-print", "do_print", default=False,
                   help="Print fetched data to stdout as one JSON document ({meta, data}).")
+    @click.option("--force", is_flag=True, help="Re-download days even if already stored.")
     @click.pass_context
-    def fetch(ctx, metric: str, cdate: date | None, days: int, do_save: bool, do_print: bool) -> None:
+    def fetch(ctx, metric: str, cdate: date | None, days: int, do_save: bool, do_print: bool, force: bool) -> None:
         """Fetch a daily metric from Garmin Connect.
 
-        Status lines go to stderr; with --print stdout is a single JSON
-        envelope whose data is a list of {date, data}. Exits 1 if any day failed.
+        Past days already in the local store are skipped unless --force (today
+        is always re-fetched). Status lines go to stderr; with --print stdout
+        is a single JSON envelope whose data is a list of {date, data}. Exits 1
+        if any day failed.
         """
         data_dir = data_dir_of(ctx)
-        client = get_authed_client(ctx)
-        target = cdate or date.today()
+        client = None
+        today = date.today()
+        target = cdate or today
         fatal = _fatal_errors()
+        fetched = 0
+        skipped = 0
         saved = 0
         failed = 0
         results: list[dict] = []
 
         for i in range(days):
             d = target - timedelta(days=i)
+            if do_save and not force and d < today:
+                cached = read_json(metric_path(metric, d, base=data_dir), default=MISSING)
+                if cached is not MISSING:
+                    _status(f"Skipped {metric}/{d} (cached)")
+                    skipped += 1
+                    if do_print:
+                        results.append({"date": d.isoformat(), "data": cached})
+                    continue
+
+            if client is None:
+                client = get_authed_client(ctx)
+
             try:
                 payload = fetch_metric(client, metric, d)
             except fatal as e:
@@ -60,6 +78,7 @@ def register(root: click.Group) -> None:
                 _status(f"Error fetching {metric} for {d}: {e}")
                 failed += 1
                 continue
+            fetched += 1
             if do_save:
                 path = save(metric, d, payload, base=data_dir)
                 _status(f"Saved {metric}/{d} -> {path}")
@@ -67,8 +86,14 @@ def register(root: click.Group) -> None:
             if do_print:
                 results.append({"date": d.isoformat(), "data": payload})
 
-        _status(f"Fetched {days - failed}/{days} day(s) for '{metric}'"
-                + (f", saved {saved}." if do_save else "."))
+        parts = [f"Fetched {fetched}/{days} day(s) for '{metric}'"]
+        if skipped:
+            parts.append(f"skipped {skipped} (cached)")
+        if do_save:
+            parts.append(f"saved {saved}")
+        if failed:
+            parts.append(f"failed {failed}")
+        _status(", ".join(parts) + ".")
         if do_print:
             emit(results, True, command="fetch", from_date=target - timedelta(days=days - 1),
                  to_date=target, type_=metric)
@@ -130,11 +155,11 @@ def register(root: click.Group) -> None:
 
         failures = 0
 
-        def download(act_dir, name, fn, aid) -> bool:
+        def download(act_dir, name, fn, aid) -> str:
             nonlocal failures
             target = act_dir / name
             if not force and target.exists() and target.stat().st_size > 0:
-                return False
+                return "cached"
             try:
                 atomic_write_json(target, fn(aid))
             except fatal as e:
@@ -142,19 +167,36 @@ def register(root: click.Group) -> None:
             except Exception as e:
                 _status(f"  Warning: could not fetch {name} for {aid}: {e}")
                 failures += 1
-            return True
+                return "failed"
+            return "downloaded"
 
         for i, act in enumerate(valid, 1):
             aid = str(act["activityId"])
             act_dir = activities_dir / aid
             atomic_write_json(act_dir / "summary.json", act)
             did = []
-            if details and download(act_dir, "details.json", client.get_activity_details, aid):
-                did.append("details")
-            if splits and download(act_dir, "splits.json", client.get_activity_splits, aid):
-                did.append("splits")
+            failed_parts = []
+            if details:
+                res = download(act_dir, "details.json", client.get_activity_details, aid)
+                if res == "downloaded":
+                    did.append("details")
+                elif res == "failed":
+                    failed_parts.append("details")
+            if splits:
+                res = download(act_dir, "splits.json", client.get_activity_splits, aid)
+                if res == "downloaded":
+                    did.append("splits")
+                elif res == "failed":
+                    failed_parts.append("splits")
             label = f"{str(act.get('startTimeLocal', 'unknown'))[:10]} {act.get('activityName', 'unnamed')} ({aid})"
-            _status(f"  [{i}/{len(valid)}] {label}" + (f" +{'+'.join(did)}" if did else " (cached)"))
+            suffix = ""
+            if did:
+                suffix += f" +{'+'.join(did)}"
+            if failed_parts:
+                suffix += f" (failed: {', '.join(failed_parts)})"
+            if not suffix:
+                suffix = " (cached)"
+            _status(f"  [{i}/{len(valid)}] {label}{suffix}")
 
         _status(f"Done. {len(valid)} activities in {activities_dir}"
                 + (f"; {failures} download(s) failed." if failures else "."))

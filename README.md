@@ -61,7 +61,7 @@ uv run garminpy --help     # inside the clone, prefix commands with `uv run`
    garminpy fetch hrv -n 3
    ```
 
-   Already-downloaded activity files are skipped (`--force` re-downloads them).
+   Already-downloaded activity files and past daily metric files are skipped (`--force` re-downloads them; today is always re-fetched for daily metrics).
 
 4. **Look at your data.**
 
