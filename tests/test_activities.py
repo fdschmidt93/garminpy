@@ -2,7 +2,10 @@ import json
 from datetime import datetime
 
 from conftest import write_activity
-from garminpy.activities import Activity, Lap, load_activities
+from garminpy.activities import (
+    Activity, Lap, list_activity_types, load_activities,
+    sport_category, store_bucket_for_activity,
+)
 
 
 def _summary(**kw):
@@ -37,3 +40,31 @@ def test_start_time_gmt_and_local_date():
     assert a.start_time_gmt == datetime(2026, 1, 10, 7, 0)
     assert a.date.isoformat() == "2026-01-10" and a.start_time.hour == 8
     assert Activity.from_summary(_summary()).start_time_gmt is None
+
+
+def test_sport_categories_and_store_buckets():
+    assert sport_category("trail_running") == "running"
+    assert sport_category("gravel_cycling") == "cycling"
+    assert sport_category("mountaineering") == "hiking"
+    assert sport_category("indoor_climbing") == "climbing"
+    assert sport_category("backcountry_skiing") == "skiing"
+    assert store_bucket_for_activity({"activityType": {"typeKey": "trail_running", "parentTypeId": 1}}) == "running"
+    assert store_bucket_for_activity({"activityType": {"typeKey": "gravel_cycling", "parentTypeId": 2}}) == "cycling"
+    assert store_bucket_for_activity({"activityType": {"typeKey": "resort_skiing", "parentTypeId": 165}}) == "winter_sports"
+
+
+def test_load_activities_all_and_sport_filters(tmp_path):
+    write_activity(tmp_path, "1", duration_s=1800, date="2026-01-10 08:00:00", atype="running")
+    write_activity(tmp_path, "2", duration_s=3600, speed=7.0, date="2026-01-11 08:00:00", atype="cycling")
+    # Write a cycling subtype stored in cycling dir
+    p = tmp_path / "activities" / "cycling" / "2" / "summary.json"
+    s = json.loads(p.read_text())
+    s["activityType"] = {"typeKey": "gravel_cycling", "parentTypeId": 2}
+    p.write_text(json.dumps(s))
+
+    assert list_activity_types(tmp_path) == ["cycling", "running"]
+    all_acts = load_activities("all", base=tmp_path)
+    assert [a.id for a in all_acts] == ["1", "2"]
+    assert all_acts[1].sport == "cycling" and all_acts[1].activity_type == "gravel_cycling"
+    assert [a.id for a in load_activities("gravel_cycling", base=tmp_path)] == ["2"]
+    assert [a.id for a in load_activities("running,cycling", base=tmp_path)] == ["1", "2"]

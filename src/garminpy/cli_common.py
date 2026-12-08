@@ -5,6 +5,7 @@ from __future__ import annotations
 import dataclasses
 import json
 import math
+import sys
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Callable
@@ -167,5 +168,33 @@ def get_authed_client(ctx: click.Context):
         raise click.ClickException(f"{e} (run `garminpy auth login`)") from e
     except Exception as e:  # expired/invalid tokens, network, ...
         raise click.ClickException(f"Could not authenticate: {e}. Run `garminpy auth login`.") from e
+
+
+def confirm_overwrite(
+    path: Path,
+    *,
+    force: bool = False,
+    label: str = "file",
+    detail: str = "",
+    allow_prompt: bool = True,
+) -> bool:
+    """Guard against silent overwrites. Returns True when writing is allowed.
+
+    If ``path`` exists and ``force`` is False:
+    - On an interactive TTY (when ``allow_prompt`` is True), asks the user to confirm.
+    - Otherwise raises ``click.ClickException`` instructing to confirm and pass ``--force``.
+    """
+    if not path.exists() or force:
+        return True
+    suffix = f" ({detail})" if detail else ""
+    if allow_prompt and sys.stdin.isatty() and sys.stdout.isatty():
+        click.echo(f"Existing {label} found at {path}{suffix}.", err=True)
+        if click.confirm(f"Overwrite existing {label}?", default=False):
+            return True
+        raise click.ClickException(f"Aborted: existing {label} was not overwritten.")
+    raise click.ClickException(
+        f"{label.capitalize()} already exists at {path}{suffix}. "
+        "Ask the user for confirmation first, then re-run with --force."
+    )
 
 

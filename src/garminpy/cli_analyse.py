@@ -32,14 +32,25 @@ def register(analyse: click.Group) -> None:
         rows = stats.activity_rows(load_acts(ctx, activity_type, from_date, to_date))
 
         def text():
-            click.echo(f"{'Date':<12} {'Dist':>6} {'Time':>8} {'Pace':>6} {'HR':>4} {'Cad':>4} {'Pwr':>4} {'Name'}")
-            click.echo("-" * 75)
-            for r in rows:
-                click.echo(
-                    f"{r.date.isoformat():<12} {r.distance_km:>5.1f}k {format_duration(r.duration_s):>8} "
-                    f"{_pace(r.pace_s_per_km):>6} {_n(r.avg_hr_bpm):>4} {_n(r.avg_cadence_spm):>4} "
-                    f"{_n(r.avg_power_w):>4} {r.name}"
-                )
+            multi = activity_type.lower() == "all" or "," in activity_type or len({r.sport for r in rows}) > 1
+            if multi:
+                click.echo(f"{'Date':<12} {'Sport':<16} {'Dist':>6} {'Time':>8} {'Pace':>6} {'HR':>4} {'Pwr':>4} {'Name'}")
+                click.echo("-" * 86)
+                for r in rows:
+                    click.echo(
+                        f"{r.date.isoformat():<12} {r.activity_type[:16]:<16} {r.distance_km:>5.1f}k "
+                        f"{format_duration(r.duration_s):>8} {_pace(r.pace_s_per_km):>6} "
+                        f"{_n(r.avg_hr_bpm):>4} {_n(r.avg_power_w):>4} {r.name}"
+                    )
+            else:
+                click.echo(f"{'Date':<12} {'Dist':>6} {'Time':>8} {'Pace':>6} {'HR':>4} {'Cad':>4} {'Pwr':>4} {'Name'}")
+                click.echo("-" * 75)
+                for r in rows:
+                    click.echo(
+                        f"{r.date.isoformat():<12} {r.distance_km:>5.1f}k {format_duration(r.duration_s):>8} "
+                        f"{_pace(r.pace_s_per_km):>6} {_n(r.avg_hr_bpm):>4} {_n(r.avg_cadence_spm):>4} "
+                        f"{_n(r.avg_power_w):>4} {r.name}"
+                    )
             click.echo(f"\n{len(rows)} activities, {sum(r.distance_km for r in rows):.1f} km total")
 
         emit(rows, as_json, text, command="analyse list", from_date=from_date, to_date=to_date,
