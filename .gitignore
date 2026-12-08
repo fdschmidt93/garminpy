@@ -1,0 +1,37 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets
+.env
+
+# Tool / agent state
+.pi/
+.claude/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Auth tokens
+.garminconnect/
+.garth/
+
+# Exports and generated output
+*.fit
+*.gpx
+*.tcx
+garminpy-dashboard.html
+
+# Env files
+.env.*
+
+# Personal material (keep out of the public repo)
+docs/private/
+scripts/private/

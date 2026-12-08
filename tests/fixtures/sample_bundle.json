@@ -1,0 +1,6358 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-01T08:00:00",
+ "ref_pace_s_per_km": 350,
+ "runs": [
+  {
+   "id": "900000",
+   "date": "2026-08-04",
+   "name": "Synthetic run 1",
+   "distance_km": 8.39,
+   "duration_s": 2823,
+   "pace_s_per_km": 336.4,
+   "avg_hr_bpm": 152,
+   "max_hr_bpm": 164,
+   "training_load": 86,
+   "hr_at_ref_bpm": 154.2,
+   "decoupling_pct": 1.1,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 330.0,
+     "hr_bpm": 144,
+     "power_w": 300,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 332.3,
+     "hr_bpm": 145,
+     "power_w": 279,
+     "cadence_spm": 180,
+     "gct_ms": 250,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 337.8,
+     "hr_bpm": 143,
+     "power_w": 292,
+     "cadence_spm": 178,
+     "gct_ms": 242,
+     "stride_cm": 95.2
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 330.6,
+     "hr_bpm": 145,
+     "power_w": 291,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 95.7
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 330.1,
+     "hr_bpm": 146,
+     "power_w": 283,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 338.4,
+     "hr_bpm": 147,
+     "power_w": 291,
+     "cadence_spm": 181,
+     "gct_ms": 245,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 334.2,
+     "hr_bpm": 146,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 336.4,
+     "hr_bpm": 147,
+     "power_w": 289,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 95.0
+    }
+   ]
+  },
+  {
+   "id": "900001",
+   "date": "2026-08-08",
+   "name": "Synthetic run 2",
+   "distance_km": 10.04,
+   "duration_s": 3565,
+   "pace_s_per_km": 355.0,
+   "avg_hr_bpm": 151,
+   "max_hr_bpm": 163,
+   "training_load": 116,
+   "hr_at_ref_bpm": 150.4,
+   "decoupling_pct": 1.4,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 356.2,
+     "hr_bpm": 145,
+     "power_w": 286,
+     "cadence_spm": 181,
+     "gct_ms": 246,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 354.3,
+     "hr_bpm": 145,
+     "power_w": 301,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 358.3,
+     "hr_bpm": 145,
+     "power_w": 302,
+     "cadence_spm": 181,
+     "gct_ms": 242,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 357.7,
+     "hr_bpm": 143,
+     "power_w": 289,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 359.3,
+     "hr_bpm": 144,
+     "power_w": 284,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 354.2,
+     "hr_bpm": 147,
+     "power_w": 299,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 353.7,
+     "hr_bpm": 146,
+     "power_w": 299,
+     "cadence_spm": 182,
+     "gct_ms": 241,
+     "stride_cm": 93.7
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 350.8,
+     "hr_bpm": 146,
+     "power_w": 290,
+     "cadence_spm": 180,
+     "gct_ms": 242,
+     "stride_cm": 93.0
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 353.7,
+     "hr_bpm": 148,
+     "power_w": 292,
+     "cadence_spm": 182,
+     "gct_ms": 247,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 356.9,
+     "hr_bpm": 149,
+     "power_w": 279,
+     "cadence_spm": 182,
+     "gct_ms": 248,
+     "stride_cm": 96.5
+    }
+   ]
+  },
+  {
+   "id": "900002",
+   "date": "2026-08-12",
+   "name": "Synthetic run 3",
+   "distance_km": 10.1,
+   "duration_s": 3576,
+   "pace_s_per_km": 354.0,
+   "avg_hr_bpm": 147,
+   "max_hr_bpm": 159,
+   "training_load": 110,
+   "hr_at_ref_bpm": 146.2,
+   "decoupling_pct": 4.6,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 347.1,
+     "hr_bpm": 138,
+     "power_w": 282,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 93.0
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 348.4,
+     "hr_bpm": 138,
+     "power_w": 287,
+     "cadence_spm": 178,
+     "gct_ms": 249,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 348.4,
+     "hr_bpm": 139,
+     "power_w": 286,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 361.9,
+     "hr_bpm": 141,
+     "power_w": 290,
+     "cadence_spm": 178,
+     "gct_ms": 240,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 350.3,
+     "hr_bpm": 143,
+     "power_w": 282,
+     "cadence_spm": 178,
+     "gct_ms": 250,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 348.4,
+     "hr_bpm": 142,
+     "power_w": 279,
+     "cadence_spm": 180,
+     "gct_ms": 251,
+     "stride_cm": 96.5
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 357.2,
+     "hr_bpm": 142,
+     "power_w": 287,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 358.5,
+     "hr_bpm": 142,
+     "power_w": 283,
+     "cadence_spm": 181,
+     "gct_ms": 251,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 358.9,
+     "hr_bpm": 145,
+     "power_w": 296,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 346.5,
+     "hr_bpm": 142,
+     "power_w": 285,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 96.8
+    }
+   ]
+  },
+  {
+   "id": "900003",
+   "date": "2026-08-15",
+   "name": "Synthetic run 4",
+   "distance_km": 10.08,
+   "duration_s": 3408,
+   "pace_s_per_km": 338.1,
+   "avg_hr_bpm": 149,
+   "max_hr_bpm": 161,
+   "training_load": 111,
+   "hr_at_ref_bpm": 151.4,
+   "decoupling_pct": 4.2,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 335.5,
+     "hr_bpm": 141,
+     "power_w": 302,
+     "cadence_spm": 180,
+     "gct_ms": 239,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 335.6,
+     "hr_bpm": 142,
+     "power_w": 298,
+     "cadence_spm": 178,
+     "gct_ms": 244,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 333.3,
+     "hr_bpm": 144,
+     "power_w": 288,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 341.6,
+     "hr_bpm": 143,
+     "power_w": 296,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 97.0
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 330.5,
+     "hr_bpm": 144,
+     "power_w": 289,
+     "cadence_spm": 181,
+     "gct_ms": 246,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 337.7,
+     "hr_bpm": 146,
+     "power_w": 282,
+     "cadence_spm": 180,
+     "gct_ms": 239,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 341.7,
+     "hr_bpm": 143,
+     "power_w": 296,
+     "cadence_spm": 179,
+     "gct_ms": 251,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 344.0,
+     "hr_bpm": 144,
+     "power_w": 283,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 338.8,
+     "hr_bpm": 147,
+     "power_w": 279,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 343.1,
+     "hr_bpm": 147,
+     "power_w": 298,
+     "cadence_spm": 182,
+     "gct_ms": 241,
+     "stride_cm": 93.6
+    }
+   ]
+  },
+  {
+   "id": "900004",
+   "date": "2026-08-18",
+   "name": "Synthetic run 5",
+   "distance_km": 12.0,
+   "duration_s": 4308,
+   "pace_s_per_km": 359.0,
+   "avg_hr_bpm": 147,
+   "max_hr_bpm": 159,
+   "training_load": 127,
+   "hr_at_ref_bpm": 145.8,
+   "decoupling_pct": -0.8,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 358.6,
+     "hr_bpm": 140,
+     "power_w": 291,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 95.2
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 363.5,
+     "hr_bpm": 138,
+     "power_w": 291,
+     "cadence_spm": 179,
+     "gct_ms": 242,
+     "stride_cm": 96.1
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 359.1,
+     "hr_bpm": 141,
+     "power_w": 296,
+     "cadence_spm": 182,
+     "gct_ms": 244,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 359.1,
+     "hr_bpm": 141,
+     "power_w": 295,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 366.0,
+     "hr_bpm": 143,
+     "power_w": 299,
+     "cadence_spm": 182,
+     "gct_ms": 242,
+     "stride_cm": 95.2
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 366.1,
+     "hr_bpm": 144,
+     "power_w": 281,
+     "cadence_spm": 178,
+     "gct_ms": 244,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 354.8,
+     "hr_bpm": 141,
+     "power_w": 294,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 362.4,
+     "hr_bpm": 144,
+     "power_w": 281,
+     "cadence_spm": 182,
+     "gct_ms": 251,
+     "stride_cm": 93.9
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 366.2,
+     "hr_bpm": 144,
+     "power_w": 290,
+     "cadence_spm": 182,
+     "gct_ms": 249,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 357.9,
+     "hr_bpm": 145,
+     "power_w": 286,
+     "cadence_spm": 179,
+     "gct_ms": 243,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 351.3,
+     "hr_bpm": 146,
+     "power_w": 289,
+     "cadence_spm": 178,
+     "gct_ms": 243,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 359.2,
+     "hr_bpm": 144,
+     "power_w": 302,
+     "cadence_spm": 181,
+     "gct_ms": 251,
+     "stride_cm": 93.4
+    }
+   ]
+  },
+  {
+   "id": "900005",
+   "date": "2026-08-21",
+   "name": "Synthetic run 6",
+   "distance_km": 10.76,
+   "duration_s": 3869,
+   "pace_s_per_km": 359.6,
+   "avg_hr_bpm": 151,
+   "max_hr_bpm": 163,
+   "training_load": 128,
+   "hr_at_ref_bpm": null,
+   "decoupling_pct": null,
+   "splits": []
+  },
+  {
+   "id": "900006",
+   "date": "2026-08-23",
+   "name": "Synthetic run 7",
+   "distance_km": 6.63,
+   "duration_s": 2396,
+   "pace_s_per_km": 361.4,
+   "avg_hr_bpm": 149,
+   "max_hr_bpm": 161,
+   "training_load": 81,
+   "hr_at_ref_bpm": 146.7,
+   "decoupling_pct": 3.7,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 354.3,
+     "hr_bpm": 141,
+     "power_w": 287,
+     "cadence_spm": 180,
+     "gct_ms": 251,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 364.5,
+     "hr_bpm": 139,
+     "power_w": 282,
+     "cadence_spm": 179,
+     "gct_ms": 239,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 358.7,
+     "hr_bpm": 144,
+     "power_w": 286,
+     "cadence_spm": 178,
+     "gct_ms": 250,
+     "stride_cm": 93.9
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 356.3,
+     "hr_bpm": 142,
+     "power_w": 280,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 365.8,
+     "hr_bpm": 141,
+     "power_w": 298,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 94.6
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 358.2,
+     "hr_bpm": 144,
+     "power_w": 280,
+     "cadence_spm": 182,
+     "gct_ms": 249,
+     "stride_cm": 93.6
+    }
+   ]
+  },
+  {
+   "id": "900007",
+   "date": "2026-08-27",
+   "name": "Synthetic run 8",
+   "distance_km": 21.33,
+   "duration_s": 7776,
+   "pace_s_per_km": 364.5,
+   "avg_hr_bpm": 147,
+   "max_hr_bpm": 159,
+   "training_load": 232,
+   "hr_at_ref_bpm": 144.3,
+   "decoupling_pct": 4.7,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 368.1,
+     "hr_bpm": 139,
+     "power_w": 279,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 368.3,
+     "hr_bpm": 141,
+     "power_w": 281,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 369.4,
+     "hr_bpm": 141,
+     "power_w": 292,
+     "cadence_spm": 182,
+     "gct_ms": 247,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 360.2,
+     "hr_bpm": 139,
+     "power_w": 281,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 365.5,
+     "hr_bpm": 142,
+     "power_w": 293,
+     "cadence_spm": 181,
+     "gct_ms": 245,
+     "stride_cm": 93.0
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 369.3,
+     "hr_bpm": 143,
+     "power_w": 290,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 368.3,
+     "hr_bpm": 141,
+     "power_w": 280,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 368.4,
+     "hr_bpm": 145,
+     "power_w": 290,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 95.7
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 368.8,
+     "hr_bpm": 144,
+     "power_w": 293,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 368.4,
+     "hr_bpm": 143,
+     "power_w": 292,
+     "cadence_spm": 178,
+     "gct_ms": 240,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 367.3,
+     "hr_bpm": 146,
+     "power_w": 294,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 364.0,
+     "hr_bpm": 144,
+     "power_w": 299,
+     "cadence_spm": 179,
+     "gct_ms": 251,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 356.8,
+     "hr_bpm": 146,
+     "power_w": 298,
+     "cadence_spm": 182,
+     "gct_ms": 244,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 359.9,
+     "hr_bpm": 148,
+     "power_w": 283,
+     "cadence_spm": 180,
+     "gct_ms": 241,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 371.8,
+     "hr_bpm": 146,
+     "power_w": 298,
+     "cadence_spm": 180,
+     "gct_ms": 250,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 360.2,
+     "hr_bpm": 149,
+     "power_w": 290,
+     "cadence_spm": 178,
+     "gct_ms": 239,
+     "stride_cm": 95.0
+    },
+    {
+     "index": 16,
+     "gap_pace_s_per_km": 363.8,
+     "hr_bpm": 148,
+     "power_w": 281,
+     "cadence_spm": 179,
+     "gct_ms": 243,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 17,
+     "gap_pace_s_per_km": 356.6,
+     "hr_bpm": 150,
+     "power_w": 298,
+     "cadence_spm": 178,
+     "gct_ms": 250,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 18,
+     "gap_pace_s_per_km": 371.0,
+     "hr_bpm": 149,
+     "power_w": 287,
+     "cadence_spm": 180,
+     "gct_ms": 251,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 19,
+     "gap_pace_s_per_km": 362.3,
+     "hr_bpm": 150,
+     "power_w": 285,
+     "cadence_spm": 178,
+     "gct_ms": 240,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 20,
+     "gap_pace_s_per_km": 361.1,
+     "hr_bpm": 153,
+     "power_w": 284,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 93.8
+    }
+   ]
+  },
+  {
+   "id": "900008",
+   "date": "2026-08-29",
+   "name": "Synthetic run 9",
+   "distance_km": 21.76,
+   "duration_s": 7551,
+   "pace_s_per_km": 347.0,
+   "avg_hr_bpm": 151,
+   "max_hr_bpm": 163,
+   "training_load": 235,
+   "hr_at_ref_bpm": 151.7,
+   "decoupling_pct": 4.1,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 347.9,
+     "hr_bpm": 142,
+     "power_w": 280,
+     "cadence_spm": 182,
+     "gct_ms": 244,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 341.2,
+     "hr_bpm": 145,
+     "power_w": 290,
+     "cadence_spm": 182,
+     "gct_ms": 246,
+     "stride_cm": 93.7
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 345.6,
+     "hr_bpm": 143,
+     "power_w": 284,
+     "cadence_spm": 181,
+     "gct_ms": 247,
+     "stride_cm": 94.6
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 342.8,
+     "hr_bpm": 145,
+     "power_w": 294,
+     "cadence_spm": 178,
+     "gct_ms": 247,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 347.0,
+     "hr_bpm": 147,
+     "power_w": 291,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 96.0
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 345.8,
+     "hr_bpm": 146,
+     "power_w": 284,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 344.9,
+     "hr_bpm": 148,
+     "power_w": 283,
+     "cadence_spm": 178,
+     "gct_ms": 249,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 350.9,
+     "hr_bpm": 146,
+     "power_w": 284,
+     "cadence_spm": 181,
+     "gct_ms": 245,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 344.8,
+     "hr_bpm": 149,
+     "power_w": 291,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 353.3,
+     "hr_bpm": 148,
+     "power_w": 293,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 354.5,
+     "hr_bpm": 148,
+     "power_w": 288,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 346.8,
+     "hr_bpm": 148,
+     "power_w": 300,
+     "cadence_spm": 182,
+     "gct_ms": 245,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 346.2,
+     "hr_bpm": 151,
+     "power_w": 283,
+     "cadence_spm": 179,
+     "gct_ms": 251,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 352.2,
+     "hr_bpm": 152,
+     "power_w": 298,
+     "cadence_spm": 182,
+     "gct_ms": 240,
+     "stride_cm": 96.1
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 339.0,
+     "hr_bpm": 150,
+     "power_w": 292,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 349.0,
+     "hr_bpm": 152,
+     "power_w": 288,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 16,
+     "gap_pace_s_per_km": 354.1,
+     "hr_bpm": 152,
+     "power_w": 284,
+     "cadence_spm": 181,
+     "gct_ms": 239,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 17,
+     "gap_pace_s_per_km": 354.9,
+     "hr_bpm": 152,
+     "power_w": 286,
+     "cadence_spm": 181,
+     "gct_ms": 242,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 18,
+     "gap_pace_s_per_km": 347.8,
+     "hr_bpm": 152,
+     "power_w": 288,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 19,
+     "gap_pace_s_per_km": 353.2,
+     "hr_bpm": 155,
+     "power_w": 280,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 20,
+     "gap_pace_s_per_km": 346.9,
+     "hr_bpm": 156,
+     "power_w": 295,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 93.0
+    }
+   ]
+  },
+  {
+   "id": "900009",
+   "date": "2026-08-31",
+   "name": "Evil </script><b>x</b> & run",
+   "distance_km": 8.5,
+   "duration_s": 2899,
+   "pace_s_per_km": 341.0,
+   "avg_hr_bpm": null,
+   "max_hr_bpm": 162,
+   "training_load": 94,
+   "hr_at_ref_bpm": 152.0,
+   "decoupling_pct": 1.7,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 336.1,
+     "hr_bpm": 142,
+     "power_w": 284,
+     "cadence_spm": 182,
+     "gct_ms": 240,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 342.8,
+     "hr_bpm": 145,
+     "power_w": 290,
+     "cadence_spm": 182,
+     "gct_ms": 240,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 347.8,
+     "hr_bpm": 142,
+     "power_w": 279,
+     "cadence_spm": 180,
+     "gct_ms": 244,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 336.0,
+     "hr_bpm": 144,
+     "power_w": 295,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 335.7,
+     "hr_bpm": 144,
+     "power_w": 294,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 344.6,
+     "hr_bpm": 147,
+     "power_w": 302,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 334.3,
+     "hr_bpm": 146,
+     "power_w": 299,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 345.3,
+     "hr_bpm": 146,
+     "power_w": 297,
+     "cadence_spm": 178,
+     "gct_ms": 247,
+     "stride_cm": 93.8
+    }
+   ]
+  },
+  {
+   "id": "900010",
+   "date": "2026-09-03",
+   "name": "Synthetic run 11",
+   "distance_km": 10.74,
+   "duration_s": 3751,
+   "pace_s_per_km": 349.2,
+   "avg_hr_bpm": 149,
+   "max_hr_bpm": 161,
+   "training_load": 111,
+   "hr_at_ref_bpm": 149.6,
+   "decoupling_pct": 1.8,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 345.2,
+     "hr_bpm": 142,
+     "power_w": 288,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 342.2,
+     "hr_bpm": 141,
+     "power_w": 280,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 356.5,
+     "hr_bpm": 141,
+     "power_w": 296,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 352.8,
+     "hr_bpm": 144,
+     "power_w": 297,
+     "cadence_spm": 182,
+     "gct_ms": 240,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 343.0,
+     "hr_bpm": 145,
+     "power_w": 289,
+     "cadence_spm": 181,
+     "gct_ms": 248,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 354.3,
+     "hr_bpm": 143,
+     "power_w": 290,
+     "cadence_spm": 178,
+     "gct_ms": 250,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 352.3,
+     "hr_bpm": 144,
+     "power_w": 284,
+     "cadence_spm": 181,
+     "gct_ms": 245,
+     "stride_cm": 96.1
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 350.8,
+     "hr_bpm": 146,
+     "power_w": 287,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 348.9,
+     "hr_bpm": 146,
+     "power_w": 282,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 351.2,
+     "hr_bpm": 146,
+     "power_w": 288,
+     "cadence_spm": 182,
+     "gct_ms": 251,
+     "stride_cm": 93.7
+    }
+   ]
+  },
+  {
+   "id": "900011",
+   "date": "2026-09-06",
+   "name": "Synthetic run 12",
+   "distance_km": 16.54,
+   "duration_s": 5925,
+   "pace_s_per_km": 358.2,
+   "avg_hr_bpm": 150,
+   "max_hr_bpm": 162,
+   "training_load": 175,
+   "hr_at_ref_bpm": 148.7,
+   "decoupling_pct": 0.0,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 362.7,
+     "hr_bpm": 141,
+     "power_w": 285,
+     "cadence_spm": 179,
+     "gct_ms": 242,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 357.2,
+     "hr_bpm": 141,
+     "power_w": 284,
+     "cadence_spm": 179,
+     "gct_ms": 250,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 351.3,
+     "hr_bpm": 142,
+     "power_w": 284,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 357.6,
+     "hr_bpm": 142,
+     "power_w": 278,
+     "cadence_spm": 182,
+     "gct_ms": 242,
+     "stride_cm": 94.8
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 356.2,
+     "hr_bpm": 146,
+     "power_w": 284,
+     "cadence_spm": 178,
+     "gct_ms": 246,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 353.3,
+     "hr_bpm": 143,
+     "power_w": 290,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 96.1
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 360.9,
+     "hr_bpm": 144,
+     "power_w": 293,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 355.7,
+     "hr_bpm": 144,
+     "power_w": 302,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 363.3,
+     "hr_bpm": 148,
+     "power_w": 288,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 350.7,
+     "hr_bpm": 147,
+     "power_w": 290,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 95.7
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 352.7,
+     "hr_bpm": 148,
+     "power_w": 294,
+     "cadence_spm": 180,
+     "gct_ms": 242,
+     "stride_cm": 97.0
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 360.9,
+     "hr_bpm": 148,
+     "power_w": 279,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 350.5,
+     "hr_bpm": 150,
+     "power_w": 297,
+     "cadence_spm": 181,
+     "gct_ms": 244,
+     "stride_cm": 94.6
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 365.3,
+     "hr_bpm": 150,
+     "power_w": 282,
+     "cadence_spm": 178,
+     "gct_ms": 240,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 356.1,
+     "hr_bpm": 152,
+     "power_w": 281,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 356.6,
+     "hr_bpm": 151,
+     "power_w": 300,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 94.4
+    }
+   ]
+  },
+  {
+   "id": "900012",
+   "date": "2026-09-08",
+   "name": "Synthetic run 13",
+   "distance_km": 6.38,
+   "duration_s": 2282,
+   "pace_s_per_km": 357.6,
+   "avg_hr_bpm": 150,
+   "max_hr_bpm": 162,
+   "training_load": 73,
+   "hr_at_ref_bpm": 148.9,
+   "decoupling_pct": 0.8,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 362.5,
+     "hr_bpm": 141,
+     "power_w": 298,
+     "cadence_spm": 178,
+     "gct_ms": 250,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 359.3,
+     "hr_bpm": 143,
+     "power_w": 280,
+     "cadence_spm": 181,
+     "gct_ms": 247,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 359.9,
+     "hr_bpm": 145,
+     "power_w": 293,
+     "cadence_spm": 180,
+     "gct_ms": 241,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 358.7,
+     "hr_bpm": 142,
+     "power_w": 301,
+     "cadence_spm": 179,
+     "gct_ms": 243,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 365.1,
+     "hr_bpm": 146,
+     "power_w": 283,
+     "cadence_spm": 182,
+     "gct_ms": 249,
+     "stride_cm": 95.7
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 360.3,
+     "hr_bpm": 145,
+     "power_w": 287,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 96.1
+    }
+   ]
+  },
+  {
+   "id": "900013",
+   "date": "2026-09-11",
+   "name": "Synthetic run 14",
+   "distance_km": 10.39,
+   "duration_s": 3595,
+   "pace_s_per_km": 346.0,
+   "avg_hr_bpm": 148,
+   "max_hr_bpm": 160,
+   "training_load": 110,
+   "hr_at_ref_bpm": 149.1,
+   "decoupling_pct": 3.6,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 340.9,
+     "hr_bpm": 138,
+     "power_w": 302,
+     "cadence_spm": 180,
+     "gct_ms": 244,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 351.1,
+     "hr_bpm": 142,
+     "power_w": 297,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 343.9,
+     "hr_bpm": 143,
+     "power_w": 290,
+     "cadence_spm": 181,
+     "gct_ms": 239,
+     "stride_cm": 93.5
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 352.8,
+     "hr_bpm": 141,
+     "power_w": 295,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 348.5,
+     "hr_bpm": 144,
+     "power_w": 279,
+     "cadence_spm": 178,
+     "gct_ms": 246,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 339.8,
+     "hr_bpm": 142,
+     "power_w": 299,
+     "cadence_spm": 179,
+     "gct_ms": 249,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 349.0,
+     "hr_bpm": 145,
+     "power_w": 283,
+     "cadence_spm": 181,
+     "gct_ms": 246,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 343.2,
+     "hr_bpm": 145,
+     "power_w": 300,
+     "cadence_spm": 180,
+     "gct_ms": 242,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 345.7,
+     "hr_bpm": 146,
+     "power_w": 293,
+     "cadence_spm": 179,
+     "gct_ms": 243,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 344.5,
+     "hr_bpm": 146,
+     "power_w": 285,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 96.2
+    }
+   ]
+  },
+  {
+   "id": "900014",
+   "date": "2026-09-13",
+   "name": "Synthetic run 15",
+   "distance_km": 16.86,
+   "duration_s": 6137,
+   "pace_s_per_km": 364.0,
+   "avg_hr_bpm": 148,
+   "max_hr_bpm": 160,
+   "training_load": 178,
+   "hr_at_ref_bpm": 145.5,
+   "decoupling_pct": 4.3,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 364.3,
+     "hr_bpm": 141,
+     "power_w": 300,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 367.8,
+     "hr_bpm": 140,
+     "power_w": 287,
+     "cadence_spm": 179,
+     "gct_ms": 241,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 357.3,
+     "hr_bpm": 140,
+     "power_w": 293,
+     "cadence_spm": 182,
+     "gct_ms": 243,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 360.9,
+     "hr_bpm": 144,
+     "power_w": 299,
+     "cadence_spm": 182,
+     "gct_ms": 250,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 367.9,
+     "hr_bpm": 141,
+     "power_w": 285,
+     "cadence_spm": 181,
+     "gct_ms": 244,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 356.7,
+     "hr_bpm": 143,
+     "power_w": 293,
+     "cadence_spm": 178,
+     "gct_ms": 240,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 360.8,
+     "hr_bpm": 144,
+     "power_w": 291,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 93.5
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 361.8,
+     "hr_bpm": 146,
+     "power_w": 282,
+     "cadence_spm": 178,
+     "gct_ms": 249,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 363.2,
+     "hr_bpm": 143,
+     "power_w": 281,
+     "cadence_spm": 181,
+     "gct_ms": 242,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 371.5,
+     "hr_bpm": 144,
+     "power_w": 298,
+     "cadence_spm": 182,
+     "gct_ms": 246,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 365.6,
+     "hr_bpm": 146,
+     "power_w": 290,
+     "cadence_spm": 179,
+     "gct_ms": 239,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 356.4,
+     "hr_bpm": 145,
+     "power_w": 282,
+     "cadence_spm": 182,
+     "gct_ms": 240,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 366.5,
+     "hr_bpm": 146,
+     "power_w": 288,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 362.6,
+     "hr_bpm": 148,
+     "power_w": 290,
+     "cadence_spm": 178,
+     "gct_ms": 247,
+     "stride_cm": 97.0
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 367.6,
+     "hr_bpm": 148,
+     "power_w": 291,
+     "cadence_spm": 180,
+     "gct_ms": 244,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 357.3,
+     "hr_bpm": 150,
+     "power_w": 282,
+     "cadence_spm": 182,
+     "gct_ms": 242,
+     "stride_cm": 95.6
+    }
+   ]
+  },
+  {
+   "id": "900015",
+   "date": "2026-09-16",
+   "name": "Synthetic run 16",
+   "distance_km": 16.05,
+   "duration_s": 5683,
+   "pace_s_per_km": 354.1,
+   "avg_hr_bpm": 149,
+   "max_hr_bpm": 161,
+   "training_load": 172,
+   "hr_at_ref_bpm": 148.5,
+   "decoupling_pct": 3.5,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 357.0,
+     "hr_bpm": 143,
+     "power_w": 301,
+     "cadence_spm": 179,
+     "gct_ms": 250,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 347.4,
+     "hr_bpm": 142,
+     "power_w": 282,
+     "cadence_spm": 182,
+     "gct_ms": 249,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 348.6,
+     "hr_bpm": 144,
+     "power_w": 283,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 359.7,
+     "hr_bpm": 145,
+     "power_w": 302,
+     "cadence_spm": 181,
+     "gct_ms": 245,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 354.6,
+     "hr_bpm": 142,
+     "power_w": 279,
+     "cadence_spm": 182,
+     "gct_ms": 242,
+     "stride_cm": 96.5
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 358.7,
+     "hr_bpm": 144,
+     "power_w": 292,
+     "cadence_spm": 180,
+     "gct_ms": 241,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 347.9,
+     "hr_bpm": 145,
+     "power_w": 282,
+     "cadence_spm": 182,
+     "gct_ms": 247,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 348.3,
+     "hr_bpm": 146,
+     "power_w": 279,
+     "cadence_spm": 178,
+     "gct_ms": 240,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 358.3,
+     "hr_bpm": 145,
+     "power_w": 301,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 96.5
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 358.2,
+     "hr_bpm": 147,
+     "power_w": 287,
+     "cadence_spm": 179,
+     "gct_ms": 241,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 361.3,
+     "hr_bpm": 149,
+     "power_w": 296,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 353.7,
+     "hr_bpm": 146,
+     "power_w": 297,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 350.3,
+     "hr_bpm": 148,
+     "power_w": 300,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 358.4,
+     "hr_bpm": 149,
+     "power_w": 289,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 346.6,
+     "hr_bpm": 150,
+     "power_w": 280,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 357.5,
+     "hr_bpm": 152,
+     "power_w": 292,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 95.1
+    }
+   ]
+  },
+  {
+   "id": "900016",
+   "date": "2026-09-18",
+   "name": "Synthetic run 17",
+   "distance_km": 6.35,
+   "duration_s": 2145,
+   "pace_s_per_km": 337.9,
+   "avg_hr_bpm": 149,
+   "max_hr_bpm": 161,
+   "training_load": 61,
+   "hr_at_ref_bpm": 151.4,
+   "decoupling_pct": 2.5,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 343.1,
+     "hr_bpm": 143,
+     "power_w": 292,
+     "cadence_spm": 182,
+     "gct_ms": 245,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 332.4,
+     "hr_bpm": 143,
+     "power_w": 301,
+     "cadence_spm": 179,
+     "gct_ms": 241,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 342.1,
+     "hr_bpm": 142,
+     "power_w": 302,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 331.4,
+     "hr_bpm": 145,
+     "power_w": 299,
+     "cadence_spm": 181,
+     "gct_ms": 244,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 335.8,
+     "hr_bpm": 143,
+     "power_w": 288,
+     "cadence_spm": 180,
+     "gct_ms": 241,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 340.0,
+     "hr_bpm": 146,
+     "power_w": 281,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 95.4
+    }
+   ]
+  },
+  {
+   "id": "900017",
+   "date": "2026-09-21",
+   "name": "Synthetic run 18",
+   "distance_km": 21.84,
+   "duration_s": 7750,
+   "pace_s_per_km": 354.9,
+   "avg_hr_bpm": 149,
+   "max_hr_bpm": 161,
+   "training_load": 235,
+   "hr_at_ref_bpm": 148.5,
+   "decoupling_pct": 4.8,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 349.6,
+     "hr_bpm": 141,
+     "power_w": 297,
+     "cadence_spm": 180,
+     "gct_ms": 241,
+     "stride_cm": 94.8
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 361.0,
+     "hr_bpm": 141,
+     "power_w": 283,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 349.3,
+     "hr_bpm": 141,
+     "power_w": 284,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 352.1,
+     "hr_bpm": 142,
+     "power_w": 301,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 348.5,
+     "hr_bpm": 143,
+     "power_w": 302,
+     "cadence_spm": 181,
+     "gct_ms": 248,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 350.0,
+     "hr_bpm": 145,
+     "power_w": 281,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 353.2,
+     "hr_bpm": 146,
+     "power_w": 295,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 349.1,
+     "hr_bpm": 146,
+     "power_w": 288,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 356.0,
+     "hr_bpm": 147,
+     "power_w": 288,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 96.5
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 359.2,
+     "hr_bpm": 148,
+     "power_w": 298,
+     "cadence_spm": 181,
+     "gct_ms": 247,
+     "stride_cm": 94.8
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 351.9,
+     "hr_bpm": 148,
+     "power_w": 280,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 356.9,
+     "hr_bpm": 147,
+     "power_w": 288,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 94.6
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 357.7,
+     "hr_bpm": 150,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 248,
+     "stride_cm": 94.6
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 354.7,
+     "hr_bpm": 151,
+     "power_w": 279,
+     "cadence_spm": 180,
+     "gct_ms": 241,
+     "stride_cm": 96.1
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 361.9,
+     "hr_bpm": 150,
+     "power_w": 280,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 355.1,
+     "hr_bpm": 151,
+     "power_w": 298,
+     "cadence_spm": 180,
+     "gct_ms": 244,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 16,
+     "gap_pace_s_per_km": 350.2,
+     "hr_bpm": 152,
+     "power_w": 287,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 17,
+     "gap_pace_s_per_km": 352.6,
+     "hr_bpm": 150,
+     "power_w": 285,
+     "cadence_spm": 180,
+     "gct_ms": 239,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 18,
+     "gap_pace_s_per_km": 353.6,
+     "hr_bpm": 153,
+     "power_w": 286,
+     "cadence_spm": 179,
+     "gct_ms": 242,
+     "stride_cm": 96.0
+    },
+    {
+     "index": 19,
+     "gap_pace_s_per_km": 361.9,
+     "hr_bpm": 153,
+     "power_w": 283,
+     "cadence_spm": 181,
+     "gct_ms": 244,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 20,
+     "gap_pace_s_per_km": 348.9,
+     "hr_bpm": 155,
+     "power_w": 297,
+     "cadence_spm": 181,
+     "gct_ms": 245,
+     "stride_cm": 95.2
+    }
+   ]
+  },
+  {
+   "id": "900018",
+   "date": "2026-09-24",
+   "name": "Synthetic run 19",
+   "distance_km": 16.64,
+   "duration_s": 5983,
+   "pace_s_per_km": 359.6,
+   "avg_hr_bpm": 150,
+   "max_hr_bpm": 162,
+   "training_load": 180,
+   "hr_at_ref_bpm": 148.0,
+   "decoupling_pct": 1.8,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 359.1,
+     "hr_bpm": 141,
+     "power_w": 291,
+     "cadence_spm": 179,
+     "gct_ms": 249,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 365.2,
+     "hr_bpm": 141,
+     "power_w": 287,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 93.7
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 351.6,
+     "hr_bpm": 144,
+     "power_w": 285,
+     "cadence_spm": 179,
+     "gct_ms": 243,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 358.4,
+     "hr_bpm": 144,
+     "power_w": 294,
+     "cadence_spm": 179,
+     "gct_ms": 250,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 352.5,
+     "hr_bpm": 145,
+     "power_w": 300,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 361.7,
+     "hr_bpm": 143,
+     "power_w": 278,
+     "cadence_spm": 182,
+     "gct_ms": 247,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 353.2,
+     "hr_bpm": 144,
+     "power_w": 284,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 366.0,
+     "hr_bpm": 147,
+     "power_w": 282,
+     "cadence_spm": 182,
+     "gct_ms": 246,
+     "stride_cm": 96.1
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 362.3,
+     "hr_bpm": 148,
+     "power_w": 297,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 360.1,
+     "hr_bpm": 148,
+     "power_w": 289,
+     "cadence_spm": 182,
+     "gct_ms": 246,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 355.3,
+     "hr_bpm": 146,
+     "power_w": 290,
+     "cadence_spm": 178,
+     "gct_ms": 245,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 359.4,
+     "hr_bpm": 148,
+     "power_w": 291,
+     "cadence_spm": 181,
+     "gct_ms": 239,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 359.0,
+     "hr_bpm": 149,
+     "power_w": 294,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 366.9,
+     "hr_bpm": 148,
+     "power_w": 293,
+     "cadence_spm": 181,
+     "gct_ms": 239,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 362.5,
+     "hr_bpm": 152,
+     "power_w": 286,
+     "cadence_spm": 182,
+     "gct_ms": 245,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 365.9,
+     "hr_bpm": 149,
+     "power_w": 295,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 96.4
+    }
+   ]
+  },
+  {
+   "id": "900019",
+   "date": "2026-09-27",
+   "name": "Synthetic run 20",
+   "distance_km": 10.44,
+   "duration_s": 3630,
+   "pace_s_per_km": 347.7,
+   "avg_hr_bpm": 148,
+   "max_hr_bpm": 160,
+   "training_load": 121,
+   "hr_at_ref_bpm": 148.5,
+   "decoupling_pct": 2.5,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 352.9,
+     "hr_bpm": 139,
+     "power_w": 298,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 347.8,
+     "hr_bpm": 143,
+     "power_w": 294,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 344.5,
+     "hr_bpm": 142,
+     "power_w": 293,
+     "cadence_spm": 181,
+     "gct_ms": 239,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 353.8,
+     "hr_bpm": 142,
+     "power_w": 279,
+     "cadence_spm": 179,
+     "gct_ms": 239,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 354.4,
+     "hr_bpm": 143,
+     "power_w": 294,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 349.5,
+     "hr_bpm": 144,
+     "power_w": 295,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 93.9
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 350.3,
+     "hr_bpm": 143,
+     "power_w": 296,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 352.1,
+     "hr_bpm": 146,
+     "power_w": 294,
+     "cadence_spm": 179,
+     "gct_ms": 249,
+     "stride_cm": 96.1
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 348.7,
+     "hr_bpm": 144,
+     "power_w": 285,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 349.9,
+     "hr_bpm": 147,
+     "power_w": 279,
+     "cadence_spm": 180,
+     "gct_ms": 239,
+     "stride_cm": 93.5
+    }
+   ]
+  },
+  {
+   "id": "900020",
+   "date": "2026-10-01",
+   "name": "Synthetic run 21",
+   "distance_km": 10.07,
+   "duration_s": 3579,
+   "pace_s_per_km": 355.4,
+   "avg_hr_bpm": 148,
+   "max_hr_bpm": 160,
+   "training_load": 107,
+   "hr_at_ref_bpm": 147.2,
+   "decoupling_pct": 0.7,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 363.3,
+     "hr_bpm": 141,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 246,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 355.0,
+     "hr_bpm": 142,
+     "power_w": 293,
+     "cadence_spm": 180,
+     "gct_ms": 239,
+     "stride_cm": 95.7
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 363.2,
+     "hr_bpm": 143,
+     "power_w": 283,
+     "cadence_spm": 178,
+     "gct_ms": 245,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 356.5,
+     "hr_bpm": 142,
+     "power_w": 296,
+     "cadence_spm": 182,
+     "gct_ms": 243,
+     "stride_cm": 96.0
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 358.5,
+     "hr_bpm": 141,
+     "power_w": 296,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 95.0
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 358.1,
+     "hr_bpm": 145,
+     "power_w": 300,
+     "cadence_spm": 178,
+     "gct_ms": 239,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 361.5,
+     "hr_bpm": 144,
+     "power_w": 293,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 362.7,
+     "hr_bpm": 146,
+     "power_w": 293,
+     "cadence_spm": 179,
+     "gct_ms": 250,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 354.9,
+     "hr_bpm": 144,
+     "power_w": 301,
+     "cadence_spm": 178,
+     "gct_ms": 250,
+     "stride_cm": 93.7
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 360.2,
+     "hr_bpm": 145,
+     "power_w": 297,
+     "cadence_spm": 180,
+     "gct_ms": 242,
+     "stride_cm": 96.0
+    }
+   ]
+  },
+  {
+   "id": "900021",
+   "date": "2026-10-04",
+   "name": "Synthetic run 22",
+   "distance_km": 21.61,
+   "duration_s": 7873,
+   "pace_s_per_km": 364.3,
+   "avg_hr_bpm": 149,
+   "max_hr_bpm": 161,
+   "training_load": 241,
+   "hr_at_ref_bpm": 146.9,
+   "decoupling_pct": 0.8,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 365.9,
+     "hr_bpm": 141,
+     "power_w": 288,
+     "cadence_spm": 182,
+     "gct_ms": 244,
+     "stride_cm": 95.7
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 366.0,
+     "hr_bpm": 144,
+     "power_w": 297,
+     "cadence_spm": 179,
+     "gct_ms": 239,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 363.1,
+     "hr_bpm": 143,
+     "power_w": 298,
+     "cadence_spm": 182,
+     "gct_ms": 240,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 369.3,
+     "hr_bpm": 145,
+     "power_w": 292,
+     "cadence_spm": 179,
+     "gct_ms": 249,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 367.3,
+     "hr_bpm": 145,
+     "power_w": 286,
+     "cadence_spm": 178,
+     "gct_ms": 246,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 359.5,
+     "hr_bpm": 145,
+     "power_w": 300,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 95.7
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 363.8,
+     "hr_bpm": 144,
+     "power_w": 284,
+     "cadence_spm": 181,
+     "gct_ms": 248,
+     "stride_cm": 94.8
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 357.7,
+     "hr_bpm": 147,
+     "power_w": 297,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 370.5,
+     "hr_bpm": 146,
+     "power_w": 289,
+     "cadence_spm": 180,
+     "gct_ms": 241,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 359.2,
+     "hr_bpm": 148,
+     "power_w": 287,
+     "cadence_spm": 180,
+     "gct_ms": 244,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 358.7,
+     "hr_bpm": 146,
+     "power_w": 302,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 368.9,
+     "hr_bpm": 147,
+     "power_w": 292,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 356.9,
+     "hr_bpm": 151,
+     "power_w": 299,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 368.8,
+     "hr_bpm": 149,
+     "power_w": 301,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 360.4,
+     "hr_bpm": 148,
+     "power_w": 283,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 365.2,
+     "hr_bpm": 152,
+     "power_w": 289,
+     "cadence_spm": 182,
+     "gct_ms": 250,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 16,
+     "gap_pace_s_per_km": 365.9,
+     "hr_bpm": 151,
+     "power_w": 281,
+     "cadence_spm": 182,
+     "gct_ms": 242,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 17,
+     "gap_pace_s_per_km": 366.6,
+     "hr_bpm": 153,
+     "power_w": 294,
+     "cadence_spm": 180,
+     "gct_ms": 244,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 18,
+     "gap_pace_s_per_km": 371.8,
+     "hr_bpm": 154,
+     "power_w": 283,
+     "cadence_spm": 178,
+     "gct_ms": 242,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 19,
+     "gap_pace_s_per_km": 370.8,
+     "hr_bpm": 154,
+     "power_w": 298,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 20,
+     "gap_pace_s_per_km": 366.7,
+     "hr_bpm": 155,
+     "power_w": 279,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 96.8
+    }
+   ]
+  },
+  {
+   "id": "900022",
+   "date": "2026-10-08",
+   "name": "Synthetic run 23",
+   "distance_km": 21.65,
+   "duration_s": 7558,
+   "pace_s_per_km": 349.1,
+   "avg_hr_bpm": 147,
+   "max_hr_bpm": 159,
+   "training_load": 234,
+   "hr_at_ref_bpm": 146.7,
+   "decoupling_pct": -0.4,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 347.4,
+     "hr_bpm": 138,
+     "power_w": 287,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 355.4,
+     "hr_bpm": 139,
+     "power_w": 300,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 342.4,
+     "hr_bpm": 140,
+     "power_w": 287,
+     "cadence_spm": 181,
+     "gct_ms": 248,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 355.9,
+     "hr_bpm": 140,
+     "power_w": 279,
+     "cadence_spm": 178,
+     "gct_ms": 251,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 344.9,
+     "hr_bpm": 139,
+     "power_w": 287,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 93.7
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 348.3,
+     "hr_bpm": 143,
+     "power_w": 289,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 341.5,
+     "hr_bpm": 142,
+     "power_w": 285,
+     "cadence_spm": 181,
+     "gct_ms": 242,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 348.4,
+     "hr_bpm": 143,
+     "power_w": 282,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 355.9,
+     "hr_bpm": 144,
+     "power_w": 298,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 348.0,
+     "hr_bpm": 143,
+     "power_w": 284,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 343.7,
+     "hr_bpm": 146,
+     "power_w": 301,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 94.8
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 349.2,
+     "hr_bpm": 145,
+     "power_w": 289,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 346.9,
+     "hr_bpm": 144,
+     "power_w": 288,
+     "cadence_spm": 179,
+     "gct_ms": 241,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 349.5,
+     "hr_bpm": 145,
+     "power_w": 282,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 352.8,
+     "hr_bpm": 148,
+     "power_w": 282,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 344.2,
+     "hr_bpm": 147,
+     "power_w": 278,
+     "cadence_spm": 181,
+     "gct_ms": 245,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 16,
+     "gap_pace_s_per_km": 355.8,
+     "hr_bpm": 148,
+     "power_w": 286,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 17,
+     "gap_pace_s_per_km": 342.6,
+     "hr_bpm": 148,
+     "power_w": 296,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 18,
+     "gap_pace_s_per_km": 350.1,
+     "hr_bpm": 151,
+     "power_w": 279,
+     "cadence_spm": 181,
+     "gct_ms": 246,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 19,
+     "gap_pace_s_per_km": 346.8,
+     "hr_bpm": 152,
+     "power_w": 301,
+     "cadence_spm": 178,
+     "gct_ms": 243,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 20,
+     "gap_pace_s_per_km": 354.4,
+     "hr_bpm": 152,
+     "power_w": 297,
+     "cadence_spm": 181,
+     "gct_ms": 246,
+     "stride_cm": 96.6
+    }
+   ]
+  },
+  {
+   "id": "900023",
+   "date": "2026-10-12",
+   "name": "Synthetic run 24",
+   "distance_km": 10.51,
+   "duration_s": 3688,
+   "pace_s_per_km": 350.9,
+   "avg_hr_bpm": 147,
+   "max_hr_bpm": 159,
+   "training_load": 107,
+   "hr_at_ref_bpm": 147.2,
+   "decoupling_pct": 1.6,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 343.2,
+     "hr_bpm": 141,
+     "power_w": 283,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 356.0,
+     "hr_bpm": 138,
+     "power_w": 280,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 352.5,
+     "hr_bpm": 141,
+     "power_w": 291,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 96.5
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 354.4,
+     "hr_bpm": 139,
+     "power_w": 281,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 344.9,
+     "hr_bpm": 141,
+     "power_w": 281,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 352.1,
+     "hr_bpm": 143,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 94.6
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 349.6,
+     "hr_bpm": 144,
+     "power_w": 291,
+     "cadence_spm": 180,
+     "gct_ms": 250,
+     "stride_cm": 96.1
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 348.3,
+     "hr_bpm": 143,
+     "power_w": 286,
+     "cadence_spm": 180,
+     "gct_ms": 251,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 357.5,
+     "hr_bpm": 145,
+     "power_w": 298,
+     "cadence_spm": 178,
+     "gct_ms": 245,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 357.9,
+     "hr_bpm": 144,
+     "power_w": 288,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 95.1
+    }
+   ]
+  },
+  {
+   "id": "900024",
+   "date": "2026-10-14",
+   "name": "Synthetic run 25",
+   "distance_km": 8.14,
+   "duration_s": 2964,
+   "pace_s_per_km": 364.1,
+   "avg_hr_bpm": 149,
+   "max_hr_bpm": 161,
+   "training_load": 84,
+   "hr_at_ref_bpm": 146.2,
+   "decoupling_pct": 2.1,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 371.1,
+     "hr_bpm": 141,
+     "power_w": 297,
+     "cadence_spm": 182,
+     "gct_ms": 250,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 366.4,
+     "hr_bpm": 140,
+     "power_w": 294,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 366.0,
+     "hr_bpm": 141,
+     "power_w": 290,
+     "cadence_spm": 180,
+     "gct_ms": 250,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 361.0,
+     "hr_bpm": 143,
+     "power_w": 281,
+     "cadence_spm": 180,
+     "gct_ms": 250,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 360.4,
+     "hr_bpm": 143,
+     "power_w": 291,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 93.5
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 360.8,
+     "hr_bpm": 143,
+     "power_w": 285,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 95.2
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 369.5,
+     "hr_bpm": 145,
+     "power_w": 292,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 363.5,
+     "hr_bpm": 145,
+     "power_w": 293,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 94.0
+    }
+   ]
+  },
+  {
+   "id": "900025",
+   "date": "2026-10-18",
+   "name": "Synthetic run 26",
+   "distance_km": 12.4,
+   "duration_s": 4498,
+   "pace_s_per_km": 362.7,
+   "avg_hr_bpm": 145,
+   "max_hr_bpm": 157,
+   "training_load": 144,
+   "hr_at_ref_bpm": 142.6,
+   "decoupling_pct": 4.7,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 370.0,
+     "hr_bpm": 136,
+     "power_w": 286,
+     "cadence_spm": 179,
+     "gct_ms": 250,
+     "stride_cm": 93.9
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 355.6,
+     "hr_bpm": 136,
+     "power_w": 291,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 363.0,
+     "hr_bpm": 139,
+     "power_w": 286,
+     "cadence_spm": 181,
+     "gct_ms": 245,
+     "stride_cm": 97.0
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 365.6,
+     "hr_bpm": 140,
+     "power_w": 288,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 364.5,
+     "hr_bpm": 138,
+     "power_w": 298,
+     "cadence_spm": 178,
+     "gct_ms": 249,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 370.7,
+     "hr_bpm": 139,
+     "power_w": 293,
+     "cadence_spm": 181,
+     "gct_ms": 247,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 356.4,
+     "hr_bpm": 140,
+     "power_w": 291,
+     "cadence_spm": 178,
+     "gct_ms": 244,
+     "stride_cm": 97.0
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 357.1,
+     "hr_bpm": 142,
+     "power_w": 285,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 365.8,
+     "hr_bpm": 141,
+     "power_w": 286,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 365.1,
+     "hr_bpm": 140,
+     "power_w": 296,
+     "cadence_spm": 182,
+     "gct_ms": 244,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 363.3,
+     "hr_bpm": 144,
+     "power_w": 288,
+     "cadence_spm": 180,
+     "gct_ms": 242,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 360.0,
+     "hr_bpm": 145,
+     "power_w": 293,
+     "cadence_spm": 179,
+     "gct_ms": 243,
+     "stride_cm": 96.9
+    }
+   ]
+  },
+  {
+   "id": "900026",
+   "date": "2026-10-20",
+   "name": "Synthetic run 27",
+   "distance_km": 6.26,
+   "duration_s": 2265,
+   "pace_s_per_km": 361.9,
+   "avg_hr_bpm": 146,
+   "max_hr_bpm": 158,
+   "training_load": 78,
+   "hr_at_ref_bpm": 143.5,
+   "decoupling_pct": 2.1,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 362.5,
+     "hr_bpm": 137,
+     "power_w": 293,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 360.8,
+     "hr_bpm": 138,
+     "power_w": 279,
+     "cadence_spm": 181,
+     "gct_ms": 244,
+     "stride_cm": 93.0
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 355.0,
+     "hr_bpm": 138,
+     "power_w": 288,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 356.3,
+     "hr_bpm": 138,
+     "power_w": 288,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 363.3,
+     "hr_bpm": 141,
+     "power_w": 296,
+     "cadence_spm": 178,
+     "gct_ms": 243,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 355.1,
+     "hr_bpm": 140,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 94.4
+    }
+   ]
+  },
+  {
+   "id": "900027",
+   "date": "2026-10-24",
+   "name": "Synthetic run 28",
+   "distance_km": 16.16,
+   "duration_s": 5554,
+   "pace_s_per_km": 343.7,
+   "avg_hr_bpm": 147,
+   "max_hr_bpm": 159,
+   "training_load": 168,
+   "hr_at_ref_bpm": 147.8,
+   "decoupling_pct": 3.0,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 343.8,
+     "hr_bpm": 137,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 246,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 351.6,
+     "hr_bpm": 140,
+     "power_w": 279,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 346.7,
+     "hr_bpm": 138,
+     "power_w": 285,
+     "cadence_spm": 181,
+     "gct_ms": 246,
+     "stride_cm": 95.7
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 338.8,
+     "hr_bpm": 141,
+     "power_w": 291,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 351.7,
+     "hr_bpm": 141,
+     "power_w": 288,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 96.0
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 337.4,
+     "hr_bpm": 140,
+     "power_w": 282,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 348.6,
+     "hr_bpm": 141,
+     "power_w": 278,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 341.4,
+     "hr_bpm": 142,
+     "power_w": 284,
+     "cadence_spm": 178,
+     "gct_ms": 250,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 341.3,
+     "hr_bpm": 143,
+     "power_w": 287,
+     "cadence_spm": 178,
+     "gct_ms": 250,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 351.1,
+     "hr_bpm": 144,
+     "power_w": 293,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 349.4,
+     "hr_bpm": 144,
+     "power_w": 300,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 351.1,
+     "hr_bpm": 145,
+     "power_w": 301,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 339.2,
+     "hr_bpm": 145,
+     "power_w": 299,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 338.5,
+     "hr_bpm": 146,
+     "power_w": 282,
+     "cadence_spm": 182,
+     "gct_ms": 242,
+     "stride_cm": 95.2
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 337.5,
+     "hr_bpm": 147,
+     "power_w": 287,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 93.5
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 348.9,
+     "hr_bpm": 147,
+     "power_w": 284,
+     "cadence_spm": 179,
+     "gct_ms": 242,
+     "stride_cm": 93.9
+    }
+   ]
+  },
+  {
+   "id": "900028",
+   "date": "2026-10-27",
+   "name": "Synthetic run 29",
+   "distance_km": 21.16,
+   "duration_s": 7537,
+   "pace_s_per_km": 356.2,
+   "avg_hr_bpm": 144,
+   "max_hr_bpm": 156,
+   "training_load": 225,
+   "hr_at_ref_bpm": 143.0,
+   "decoupling_pct": 3.6,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 352.5,
+     "hr_bpm": 137,
+     "power_w": 281,
+     "cadence_spm": 180,
+     "gct_ms": 249,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 350.7,
+     "hr_bpm": 136,
+     "power_w": 295,
+     "cadence_spm": 180,
+     "gct_ms": 251,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 363.4,
+     "hr_bpm": 137,
+     "power_w": 283,
+     "cadence_spm": 180,
+     "gct_ms": 241,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 352.3,
+     "hr_bpm": 139,
+     "power_w": 292,
+     "cadence_spm": 179,
+     "gct_ms": 242,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 351.6,
+     "hr_bpm": 140,
+     "power_w": 281,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 360.5,
+     "hr_bpm": 139,
+     "power_w": 294,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 94.6
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 349.6,
+     "hr_bpm": 138,
+     "power_w": 298,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 357.2,
+     "hr_bpm": 140,
+     "power_w": 290,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 351.8,
+     "hr_bpm": 139,
+     "power_w": 295,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 360.6,
+     "hr_bpm": 143,
+     "power_w": 299,
+     "cadence_spm": 179,
+     "gct_ms": 242,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 359.1,
+     "hr_bpm": 143,
+     "power_w": 286,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 352.2,
+     "hr_bpm": 144,
+     "power_w": 286,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 93.5
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 362.8,
+     "hr_bpm": 144,
+     "power_w": 295,
+     "cadence_spm": 178,
+     "gct_ms": 239,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 351.3,
+     "hr_bpm": 143,
+     "power_w": 287,
+     "cadence_spm": 178,
+     "gct_ms": 243,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 351.1,
+     "hr_bpm": 146,
+     "power_w": 292,
+     "cadence_spm": 181,
+     "gct_ms": 242,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 359.1,
+     "hr_bpm": 144,
+     "power_w": 278,
+     "cadence_spm": 181,
+     "gct_ms": 248,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 16,
+     "gap_pace_s_per_km": 348.9,
+     "hr_bpm": 147,
+     "power_w": 293,
+     "cadence_spm": 178,
+     "gct_ms": 242,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 17,
+     "gap_pace_s_per_km": 360.8,
+     "hr_bpm": 145,
+     "power_w": 300,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 18,
+     "gap_pace_s_per_km": 354.5,
+     "hr_bpm": 148,
+     "power_w": 298,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 19,
+     "gap_pace_s_per_km": 355.0,
+     "hr_bpm": 149,
+     "power_w": 295,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 20,
+     "gap_pace_s_per_km": 355.4,
+     "hr_bpm": 146,
+     "power_w": 295,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 96.7
+    }
+   ]
+  },
+  {
+   "id": "900029",
+   "date": "2026-10-29",
+   "name": "Synthetic run 30",
+   "distance_km": 16.83,
+   "duration_s": 5920,
+   "pace_s_per_km": 351.8,
+   "avg_hr_bpm": 144,
+   "max_hr_bpm": 156,
+   "training_load": 179,
+   "hr_at_ref_bpm": 144.2,
+   "decoupling_pct": 1.5,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 346.4,
+     "hr_bpm": 138,
+     "power_w": 284,
+     "cadence_spm": 179,
+     "gct_ms": 251,
+     "stride_cm": 93.7
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 349.3,
+     "hr_bpm": 135,
+     "power_w": 293,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 351.5,
+     "hr_bpm": 139,
+     "power_w": 278,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 354.9,
+     "hr_bpm": 137,
+     "power_w": 295,
+     "cadence_spm": 180,
+     "gct_ms": 242,
+     "stride_cm": 95.5
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 345.7,
+     "hr_bpm": 139,
+     "power_w": 301,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 357.2,
+     "hr_bpm": 139,
+     "power_w": 283,
+     "cadence_spm": 181,
+     "gct_ms": 239,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 344.5,
+     "hr_bpm": 142,
+     "power_w": 285,
+     "cadence_spm": 178,
+     "gct_ms": 243,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 346.4,
+     "hr_bpm": 140,
+     "power_w": 292,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 351.3,
+     "hr_bpm": 143,
+     "power_w": 290,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 96.0
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 348.0,
+     "hr_bpm": 142,
+     "power_w": 301,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 349.5,
+     "hr_bpm": 141,
+     "power_w": 285,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 354.2,
+     "hr_bpm": 141,
+     "power_w": 296,
+     "cadence_spm": 178,
+     "gct_ms": 244,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 349.7,
+     "hr_bpm": 146,
+     "power_w": 291,
+     "cadence_spm": 182,
+     "gct_ms": 247,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 355.3,
+     "hr_bpm": 144,
+     "power_w": 293,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 347.5,
+     "hr_bpm": 143,
+     "power_w": 300,
+     "cadence_spm": 181,
+     "gct_ms": 242,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 345.5,
+     "hr_bpm": 147,
+     "power_w": 300,
+     "cadence_spm": 182,
+     "gct_ms": 244,
+     "stride_cm": 93.2
+    }
+   ]
+  },
+  {
+   "id": "900030",
+   "date": "2026-11-01",
+   "name": "Synthetic run 31",
+   "distance_km": 10.6,
+   "duration_s": 3750,
+   "pace_s_per_km": 353.8,
+   "avg_hr_bpm": 144,
+   "max_hr_bpm": 156,
+   "training_load": 115,
+   "hr_at_ref_bpm": 143.5,
+   "decoupling_pct": 0.6,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 349.4,
+     "hr_bpm": 135,
+     "power_w": 293,
+     "cadence_spm": 180,
+     "gct_ms": 251,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 353.5,
+     "hr_bpm": 136,
+     "power_w": 287,
+     "cadence_spm": 178,
+     "gct_ms": 246,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 354.0,
+     "hr_bpm": 136,
+     "power_w": 280,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 346.8,
+     "hr_bpm": 136,
+     "power_w": 301,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 345.9,
+     "hr_bpm": 140,
+     "power_w": 294,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 95.2
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 354.1,
+     "hr_bpm": 139,
+     "power_w": 291,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 94.6
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 355.5,
+     "hr_bpm": 138,
+     "power_w": 297,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 354.8,
+     "hr_bpm": 140,
+     "power_w": 287,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 96.5
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 354.3,
+     "hr_bpm": 142,
+     "power_w": 298,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 348.1,
+     "hr_bpm": 142,
+     "power_w": 291,
+     "cadence_spm": 182,
+     "gct_ms": 243,
+     "stride_cm": 94.0
+    }
+   ]
+  },
+  {
+   "id": "900031",
+   "date": "2026-11-04",
+   "name": "Synthetic run 32",
+   "distance_km": 8.97,
+   "duration_s": 3060,
+   "pace_s_per_km": 341.1,
+   "avg_hr_bpm": 148,
+   "max_hr_bpm": 160,
+   "training_load": 96,
+   "hr_at_ref_bpm": 149.3,
+   "decoupling_pct": 4.0,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 336.6,
+     "hr_bpm": 141,
+     "power_w": 294,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 336.7,
+     "hr_bpm": 140,
+     "power_w": 291,
+     "cadence_spm": 181,
+     "gct_ms": 248,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 342.2,
+     "hr_bpm": 142,
+     "power_w": 294,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 95.0
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 341.2,
+     "hr_bpm": 143,
+     "power_w": 301,
+     "cadence_spm": 181,
+     "gct_ms": 251,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 340.4,
+     "hr_bpm": 143,
+     "power_w": 291,
+     "cadence_spm": 182,
+     "gct_ms": 241,
+     "stride_cm": 94.9
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 334.6,
+     "hr_bpm": 142,
+     "power_w": 293,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 344.3,
+     "hr_bpm": 145,
+     "power_w": 289,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 334.5,
+     "hr_bpm": 146,
+     "power_w": 283,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 94.4
+    }
+   ]
+  },
+  {
+   "id": "900032",
+   "date": "2026-11-06",
+   "name": "Synthetic run 33",
+   "distance_km": 21.26,
+   "duration_s": 7275,
+   "pace_s_per_km": 342.2,
+   "avg_hr_bpm": 146,
+   "max_hr_bpm": 158,
+   "training_load": 231,
+   "hr_at_ref_bpm": 147.6,
+   "decoupling_pct": 1.8,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 342.6,
+     "hr_bpm": 138,
+     "power_w": 290,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 339.4,
+     "hr_bpm": 139,
+     "power_w": 279,
+     "cadence_spm": 182,
+     "gct_ms": 242,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 345.3,
+     "hr_bpm": 137,
+     "power_w": 302,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 95.0
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 335.4,
+     "hr_bpm": 139,
+     "power_w": 282,
+     "cadence_spm": 182,
+     "gct_ms": 249,
+     "stride_cm": 95.7
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 347.6,
+     "hr_bpm": 141,
+     "power_w": 284,
+     "cadence_spm": 182,
+     "gct_ms": 248,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 341.3,
+     "hr_bpm": 139,
+     "power_w": 302,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 93.1
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 347.6,
+     "hr_bpm": 140,
+     "power_w": 293,
+     "cadence_spm": 181,
+     "gct_ms": 246,
+     "stride_cm": 96.4
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 349.7,
+     "hr_bpm": 143,
+     "power_w": 289,
+     "cadence_spm": 179,
+     "gct_ms": 250,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 340.0,
+     "hr_bpm": 143,
+     "power_w": 285,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 347.3,
+     "hr_bpm": 145,
+     "power_w": 286,
+     "cadence_spm": 180,
+     "gct_ms": 250,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 339.5,
+     "hr_bpm": 144,
+     "power_w": 283,
+     "cadence_spm": 179,
+     "gct_ms": 250,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 344.3,
+     "hr_bpm": 146,
+     "power_w": 281,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 97.0
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 339.9,
+     "hr_bpm": 146,
+     "power_w": 292,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 348.6,
+     "hr_bpm": 144,
+     "power_w": 283,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 346.8,
+     "hr_bpm": 148,
+     "power_w": 284,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 349.6,
+     "hr_bpm": 147,
+     "power_w": 287,
+     "cadence_spm": 181,
+     "gct_ms": 242,
+     "stride_cm": 96.5
+    },
+    {
+     "index": 16,
+     "gap_pace_s_per_km": 345.6,
+     "hr_bpm": 147,
+     "power_w": 295,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 96.1
+    },
+    {
+     "index": 17,
+     "gap_pace_s_per_km": 342.2,
+     "hr_bpm": 150,
+     "power_w": 297,
+     "cadence_spm": 182,
+     "gct_ms": 241,
+     "stride_cm": 93.8
+    },
+    {
+     "index": 18,
+     "gap_pace_s_per_km": 348.4,
+     "hr_bpm": 150,
+     "power_w": 288,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 19,
+     "gap_pace_s_per_km": 343.6,
+     "hr_bpm": 148,
+     "power_w": 295,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 20,
+     "gap_pace_s_per_km": 349.6,
+     "hr_bpm": 148,
+     "power_w": 283,
+     "cadence_spm": 182,
+     "gct_ms": 246,
+     "stride_cm": 94.2
+    }
+   ]
+  },
+  {
+   "id": "900033",
+   "date": "2026-11-10",
+   "name": "Synthetic run 34",
+   "distance_km": 16.87,
+   "duration_s": 5686,
+   "pace_s_per_km": 337.0,
+   "avg_hr_bpm": 146,
+   "max_hr_bpm": 158,
+   "training_load": 190,
+   "hr_at_ref_bpm": 148.2,
+   "decoupling_pct": 4.5,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 343.4,
+     "hr_bpm": 137,
+     "power_w": 284,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 340.3,
+     "hr_bpm": 137,
+     "power_w": 288,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 96.5
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 339.4,
+     "hr_bpm": 138,
+     "power_w": 296,
+     "cadence_spm": 182,
+     "gct_ms": 246,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 342.0,
+     "hr_bpm": 141,
+     "power_w": 286,
+     "cadence_spm": 179,
+     "gct_ms": 241,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 343.0,
+     "hr_bpm": 141,
+     "power_w": 300,
+     "cadence_spm": 179,
+     "gct_ms": 243,
+     "stride_cm": 96.0
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 339.4,
+     "hr_bpm": 140,
+     "power_w": 294,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 329.8,
+     "hr_bpm": 142,
+     "power_w": 286,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 336.4,
+     "hr_bpm": 140,
+     "power_w": 300,
+     "cadence_spm": 180,
+     "gct_ms": 251,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 338.9,
+     "hr_bpm": 144,
+     "power_w": 286,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 93.6
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 341.3,
+     "hr_bpm": 142,
+     "power_w": 298,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 337.9,
+     "hr_bpm": 144,
+     "power_w": 292,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 340.4,
+     "hr_bpm": 146,
+     "power_w": 297,
+     "cadence_spm": 179,
+     "gct_ms": 248,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 336.3,
+     "hr_bpm": 144,
+     "power_w": 291,
+     "cadence_spm": 182,
+     "gct_ms": 241,
+     "stride_cm": 93.0
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 336.6,
+     "hr_bpm": 146,
+     "power_w": 297,
+     "cadence_spm": 179,
+     "gct_ms": 251,
+     "stride_cm": 93.9
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 341.1,
+     "hr_bpm": 145,
+     "power_w": 279,
+     "cadence_spm": 179,
+     "gct_ms": 240,
+     "stride_cm": 95.0
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 337.9,
+     "hr_bpm": 146,
+     "power_w": 301,
+     "cadence_spm": 179,
+     "gct_ms": 241,
+     "stride_cm": 93.7
+    }
+   ]
+  },
+  {
+   "id": "900034",
+   "date": "2026-11-13",
+   "name": "Synthetic run 35",
+   "distance_km": 12.03,
+   "duration_s": 4311,
+   "pace_s_per_km": 358.3,
+   "avg_hr_bpm": 144,
+   "max_hr_bpm": 156,
+   "training_load": 142,
+   "hr_at_ref_bpm": 142.8,
+   "decoupling_pct": -0.8,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 366.1,
+     "hr_bpm": 136,
+     "power_w": 293,
+     "cadence_spm": 179,
+     "gct_ms": 249,
+     "stride_cm": 94.8
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 355.5,
+     "hr_bpm": 139,
+     "power_w": 281,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 356.8,
+     "hr_bpm": 139,
+     "power_w": 279,
+     "cadence_spm": 180,
+     "gct_ms": 244,
+     "stride_cm": 96.7
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 365.5,
+     "hr_bpm": 139,
+     "power_w": 283,
+     "cadence_spm": 179,
+     "gct_ms": 242,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 354.0,
+     "hr_bpm": 138,
+     "power_w": 296,
+     "cadence_spm": 181,
+     "gct_ms": 243,
+     "stride_cm": 97.0
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 353.8,
+     "hr_bpm": 140,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 94.1
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 362.4,
+     "hr_bpm": 141,
+     "power_w": 285,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 352.9,
+     "hr_bpm": 141,
+     "power_w": 292,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 96.5
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 353.7,
+     "hr_bpm": 143,
+     "power_w": 287,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 93.7
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 364.2,
+     "hr_bpm": 144,
+     "power_w": 285,
+     "cadence_spm": 178,
+     "gct_ms": 240,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 350.5,
+     "hr_bpm": 144,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 93.7
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 361.3,
+     "hr_bpm": 141,
+     "power_w": 286,
+     "cadence_spm": 182,
+     "gct_ms": 248,
+     "stride_cm": 96.5
+    }
+   ]
+  },
+  {
+   "id": "900035",
+   "date": "2026-11-16",
+   "name": "Synthetic run 36",
+   "distance_km": 8.79,
+   "duration_s": 3126,
+   "pace_s_per_km": 355.7,
+   "avg_hr_bpm": 143,
+   "max_hr_bpm": 155,
+   "training_load": 94,
+   "hr_at_ref_bpm": 141.9,
+   "decoupling_pct": 1.3,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 355.8,
+     "hr_bpm": 134,
+     "power_w": 288,
+     "cadence_spm": 178,
+     "gct_ms": 239,
+     "stride_cm": 97.0
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 352.7,
+     "hr_bpm": 137,
+     "power_w": 281,
+     "cadence_spm": 180,
+     "gct_ms": 241,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 350.5,
+     "hr_bpm": 137,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 245,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 353.3,
+     "hr_bpm": 137,
+     "power_w": 300,
+     "cadence_spm": 179,
+     "gct_ms": 242,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 361.8,
+     "hr_bpm": 138,
+     "power_w": 285,
+     "cadence_spm": 179,
+     "gct_ms": 242,
+     "stride_cm": 93.3
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 348.4,
+     "hr_bpm": 138,
+     "power_w": 288,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 93.0
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 358.7,
+     "hr_bpm": 139,
+     "power_w": 291,
+     "cadence_spm": 180,
+     "gct_ms": 247,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 361.7,
+     "hr_bpm": 140,
+     "power_w": 288,
+     "cadence_spm": 179,
+     "gct_ms": 244,
+     "stride_cm": 96.9
+    }
+   ]
+  },
+  {
+   "id": "900036",
+   "date": "2026-11-20",
+   "name": "Synthetic run 37",
+   "distance_km": 21.14,
+   "duration_s": 7715,
+   "pace_s_per_km": 365.0,
+   "avg_hr_bpm": 143,
+   "max_hr_bpm": 155,
+   "training_load": 233,
+   "hr_at_ref_bpm": 139.9,
+   "decoupling_pct": 2.0,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 366.7,
+     "hr_bpm": 136,
+     "power_w": 284,
+     "cadence_spm": 180,
+     "gct_ms": 244,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 360.1,
+     "hr_bpm": 134,
+     "power_w": 298,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 368.1,
+     "hr_bpm": 135,
+     "power_w": 294,
+     "cadence_spm": 180,
+     "gct_ms": 243,
+     "stride_cm": 96.9
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 357.0,
+     "hr_bpm": 137,
+     "power_w": 298,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 97.0
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 360.7,
+     "hr_bpm": 138,
+     "power_w": 296,
+     "cadence_spm": 180,
+     "gct_ms": 248,
+     "stride_cm": 94.6
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 365.4,
+     "hr_bpm": 138,
+     "power_w": 294,
+     "cadence_spm": 179,
+     "gct_ms": 247,
+     "stride_cm": 95.2
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 360.5,
+     "hr_bpm": 139,
+     "power_w": 284,
+     "cadence_spm": 182,
+     "gct_ms": 245,
+     "stride_cm": 95.9
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 365.3,
+     "hr_bpm": 139,
+     "power_w": 283,
+     "cadence_spm": 179,
+     "gct_ms": 250,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 365.3,
+     "hr_bpm": 140,
+     "power_w": 298,
+     "cadence_spm": 179,
+     "gct_ms": 241,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 364.3,
+     "hr_bpm": 141,
+     "power_w": 298,
+     "cadence_spm": 182,
+     "gct_ms": 249,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 10,
+     "gap_pace_s_per_km": 363.1,
+     "hr_bpm": 142,
+     "power_w": 298,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 11,
+     "gap_pace_s_per_km": 358.6,
+     "hr_bpm": 141,
+     "power_w": 297,
+     "cadence_spm": 180,
+     "gct_ms": 244,
+     "stride_cm": 93.4
+    },
+    {
+     "index": 12,
+     "gap_pace_s_per_km": 363.3,
+     "hr_bpm": 144,
+     "power_w": 295,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 96.2
+    },
+    {
+     "index": 13,
+     "gap_pace_s_per_km": 369.1,
+     "hr_bpm": 141,
+     "power_w": 294,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 14,
+     "gap_pace_s_per_km": 362.9,
+     "hr_bpm": 142,
+     "power_w": 287,
+     "cadence_spm": 178,
+     "gct_ms": 241,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 15,
+     "gap_pace_s_per_km": 357.9,
+     "hr_bpm": 142,
+     "power_w": 295,
+     "cadence_spm": 179,
+     "gct_ms": 243,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 16,
+     "gap_pace_s_per_km": 370.3,
+     "hr_bpm": 143,
+     "power_w": 293,
+     "cadence_spm": 181,
+     "gct_ms": 241,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 17,
+     "gap_pace_s_per_km": 369.6,
+     "hr_bpm": 145,
+     "power_w": 287,
+     "cadence_spm": 178,
+     "gct_ms": 244,
+     "stride_cm": 94.5
+    },
+    {
+     "index": 18,
+     "gap_pace_s_per_km": 368.4,
+     "hr_bpm": 145,
+     "power_w": 288,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 94.4
+    },
+    {
+     "index": 19,
+     "gap_pace_s_per_km": 363.1,
+     "hr_bpm": 146,
+     "power_w": 300,
+     "cadence_spm": 179,
+     "gct_ms": 251,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 20,
+     "gap_pace_s_per_km": 362.9,
+     "hr_bpm": 147,
+     "power_w": 286,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 94.5
+    }
+   ]
+  },
+  {
+   "id": "900037",
+   "date": "2026-11-22",
+   "name": "Synthetic run 38",
+   "distance_km": 6.59,
+   "duration_s": 2299,
+   "pace_s_per_km": 348.9,
+   "avg_hr_bpm": 145,
+   "max_hr_bpm": 157,
+   "training_load": 69,
+   "hr_at_ref_bpm": 145.5,
+   "decoupling_pct": 2.1,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 354.3,
+     "hr_bpm": 137,
+     "power_w": 289,
+     "cadence_spm": 182,
+     "gct_ms": 244,
+     "stride_cm": 95.0
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 349.1,
+     "hr_bpm": 139,
+     "power_w": 294,
+     "cadence_spm": 181,
+     "gct_ms": 244,
+     "stride_cm": 93.2
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 351.8,
+     "hr_bpm": 139,
+     "power_w": 296,
+     "cadence_spm": 181,
+     "gct_ms": 240,
+     "stride_cm": 93.9
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 342.1,
+     "hr_bpm": 140,
+     "power_w": 280,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 95.3
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 341.8,
+     "hr_bpm": 140,
+     "power_w": 295,
+     "cadence_spm": 180,
+     "gct_ms": 240,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 347.6,
+     "hr_bpm": 141,
+     "power_w": 302,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 93.6
+    }
+   ]
+  },
+  {
+   "id": "900038",
+   "date": "2026-11-24",
+   "name": "Synthetic run 39",
+   "distance_km": 8.99,
+   "duration_s": 3086,
+   "pace_s_per_km": 343.2,
+   "avg_hr_bpm": 144,
+   "max_hr_bpm": 156,
+   "training_load": 107,
+   "hr_at_ref_bpm": 145.2,
+   "decoupling_pct": 2.4,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 340.2,
+     "hr_bpm": 135,
+     "power_w": 299,
+     "cadence_spm": 180,
+     "gct_ms": 245,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 336.1,
+     "hr_bpm": 136,
+     "power_w": 299,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 94.0
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 338.5,
+     "hr_bpm": 135,
+     "power_w": 291,
+     "cadence_spm": 179,
+     "gct_ms": 245,
+     "stride_cm": 95.0
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 344.6,
+     "hr_bpm": 137,
+     "power_w": 297,
+     "cadence_spm": 179,
+     "gct_ms": 250,
+     "stride_cm": 95.2
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 336.1,
+     "hr_bpm": 138,
+     "power_w": 291,
+     "cadence_spm": 180,
+     "gct_ms": 246,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 339.6,
+     "hr_bpm": 140,
+     "power_w": 285,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 95.4
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 342.5,
+     "hr_bpm": 141,
+     "power_w": 289,
+     "cadence_spm": 182,
+     "gct_ms": 240,
+     "stride_cm": 94.7
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 345.5,
+     "hr_bpm": 138,
+     "power_w": 299,
+     "cadence_spm": 178,
+     "gct_ms": 246,
+     "stride_cm": 93.7
+    }
+   ]
+  },
+  {
+   "id": "900039",
+   "date": "2026-11-27",
+   "name": "Synthetic run 40",
+   "distance_km": 10.22,
+   "duration_s": 3645,
+   "pace_s_per_km": 356.6,
+   "avg_hr_bpm": 147,
+   "max_hr_bpm": 159,
+   "training_load": 106,
+   "hr_at_ref_bpm": 145.6,
+   "decoupling_pct": 1.8,
+   "splits": [
+    {
+     "index": 0,
+     "gap_pace_s_per_km": 361.4,
+     "hr_bpm": 139,
+     "power_w": 282,
+     "cadence_spm": 181,
+     "gct_ms": 248,
+     "stride_cm": 95.1
+    },
+    {
+     "index": 1,
+     "gap_pace_s_per_km": 356.1,
+     "hr_bpm": 138,
+     "power_w": 280,
+     "cadence_spm": 178,
+     "gct_ms": 242,
+     "stride_cm": 96.3
+    },
+    {
+     "index": 2,
+     "gap_pace_s_per_km": 359.9,
+     "hr_bpm": 140,
+     "power_w": 288,
+     "cadence_spm": 181,
+     "gct_ms": 250,
+     "stride_cm": 93.5
+    },
+    {
+     "index": 3,
+     "gap_pace_s_per_km": 351.2,
+     "hr_bpm": 140,
+     "power_w": 296,
+     "cadence_spm": 181,
+     "gct_ms": 249,
+     "stride_cm": 95.8
+    },
+    {
+     "index": 4,
+     "gap_pace_s_per_km": 360.1,
+     "hr_bpm": 140,
+     "power_w": 284,
+     "cadence_spm": 180,
+     "gct_ms": 242,
+     "stride_cm": 96.8
+    },
+    {
+     "index": 5,
+     "gap_pace_s_per_km": 359.3,
+     "hr_bpm": 141,
+     "power_w": 301,
+     "cadence_spm": 179,
+     "gct_ms": 241,
+     "stride_cm": 94.2
+    },
+    {
+     "index": 6,
+     "gap_pace_s_per_km": 359.1,
+     "hr_bpm": 143,
+     "power_w": 283,
+     "cadence_spm": 179,
+     "gct_ms": 241,
+     "stride_cm": 94.3
+    },
+    {
+     "index": 7,
+     "gap_pace_s_per_km": 355.0,
+     "hr_bpm": 141,
+     "power_w": 286,
+     "cadence_spm": 181,
+     "gct_ms": 242,
+     "stride_cm": 95.6
+    },
+    {
+     "index": 8,
+     "gap_pace_s_per_km": 357.0,
+     "hr_bpm": 142,
+     "power_w": 290,
+     "cadence_spm": 178,
+     "gct_ms": 248,
+     "stride_cm": 96.6
+    },
+    {
+     "index": 9,
+     "gap_pace_s_per_km": 363.2,
+     "hr_bpm": 143,
+     "power_w": 285,
+     "cadence_spm": 179,
+     "gct_ms": 246,
+     "stride_cm": 96.0
+    }
+   ]
+  }
+ ],
+ "weekly": [
+  {
+   "week": "2026-W31",
+   "runs": 3,
+   "distance_km": 45.3,
+   "training_load": 385
+  },
+  {
+   "week": "2026-W32",
+   "runs": 2,
+   "distance_km": 58.9,
+   "training_load": 405
+  },
+  {
+   "week": "2026-W33",
+   "runs": 3,
+   "distance_km": 48.0,
+   "training_load": 273
+  },
+  {
+   "week": "2026-W34",
+   "runs": 4,
+   "distance_km": 37.3,
+   "training_load": 466
+  },
+  {
+   "week": "2026-W35",
+   "runs": 4,
+   "distance_km": 51.0,
+   "training_load": 330
+  },
+  {
+   "week": "2026-W36",
+   "runs": 4,
+   "distance_km": 53.3,
+   "training_load": 576
+  },
+  {
+   "week": "2026-W37",
+   "runs": 5,
+   "distance_km": 28.3,
+   "training_load": 498
+  },
+  {
+   "week": "2026-W38",
+   "runs": 3,
+   "distance_km": 45.8,
+   "training_load": 458
+  },
+  {
+   "week": "2026-W39",
+   "runs": 2,
+   "distance_km": 26.4,
+   "training_load": 511
+  },
+  {
+   "week": "2026-W40",
+   "runs": 5,
+   "distance_km": 47.6,
+   "training_load": 309
+  },
+  {
+   "week": "2026-W41",
+   "runs": 4,
+   "distance_km": 27.7,
+   "training_load": 577
+  },
+  {
+   "week": "2026-W42",
+   "runs": 3,
+   "distance_km": 37.6,
+   "training_load": 548
+  },
+  {
+   "week": "2026-W43",
+   "runs": 2,
+   "distance_km": 36.6,
+   "training_load": 629
+  },
+  {
+   "week": "2026-W44",
+   "runs": 5,
+   "distance_km": 35.6,
+   "training_load": 368
+  },
+  {
+   "week": "2026-W45",
+   "runs": 2,
+   "distance_km": 55.8,
+   "training_load": 303
+  },
+  {
+   "week": "2026-W46",
+   "runs": 5,
+   "distance_km": 34.5,
+   "training_load": 493
+  },
+  {
+   "week": "2026-W47",
+   "runs": 4,
+   "distance_km": 41.4,
+   "training_load": 324
+  }
+ ],
+ "health": [
+  {
+   "date": "2026-08-01",
+   "hrv_last_night_ms": 61,
+   "hrv_weekly_ms": 59,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 5.49,
+   "awake_min": 26,
+   "sleep_score": 65
+  },
+  {
+   "date": "2026-08-02",
+   "hrv_last_night_ms": 49,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 6.25,
+   "awake_min": 46,
+   "sleep_score": 60
+  },
+  {
+   "date": "2026-08-03",
+   "hrv_last_night_ms": 73,
+   "hrv_weekly_ms": 59,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 6.43,
+   "awake_min": 38,
+   "sleep_score": 66
+  },
+  {
+   "date": "2026-08-04",
+   "hrv_last_night_ms": null,
+   "hrv_weekly_ms": 54,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 5.08,
+   "awake_min": 26,
+   "sleep_score": 73
+  },
+  {
+   "date": "2026-08-05",
+   "hrv_last_night_ms": 54,
+   "hrv_weekly_ms": 64,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 6.45,
+   "awake_min": 19,
+   "sleep_score": 75
+  },
+  {
+   "date": "2026-08-06",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": null,
+   "sleep_h": null,
+   "awake_min": 34,
+   "sleep_score": 85
+  },
+  {
+   "date": "2026-08-07",
+   "hrv_last_night_ms": 46,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 7.04,
+   "awake_min": 24,
+   "sleep_score": 80
+  },
+  {
+   "date": "2026-08-08",
+   "hrv_last_night_ms": 59,
+   "hrv_weekly_ms": 65,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 46,
+   "sleep_h": 7.35,
+   "awake_min": 26,
+   "sleep_score": 70
+  },
+  {
+   "date": "2026-08-09",
+   "hrv_last_night_ms": 48,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 6.7,
+   "awake_min": 16,
+   "sleep_score": 69
+  },
+  {
+   "date": "2026-08-10",
+   "hrv_last_night_ms": 49,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 5.83,
+   "awake_min": 49,
+   "sleep_score": 85
+  },
+  {
+   "date": "2026-08-11",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 59,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 6.95,
+   "awake_min": 46,
+   "sleep_score": 79
+  },
+  {
+   "date": "2026-08-12",
+   "hrv_last_night_ms": 64,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 7.11,
+   "awake_min": 41,
+   "sleep_score": 62
+  },
+  {
+   "date": "2026-08-13",
+   "hrv_last_night_ms": 67,
+   "hrv_weekly_ms": 57,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 7.41,
+   "awake_min": 37,
+   "sleep_score": 79
+  },
+  {
+   "date": "2026-08-14",
+   "hrv_last_night_ms": 49,
+   "hrv_weekly_ms": 64,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 7.26,
+   "awake_min": 40,
+   "sleep_score": 81
+  },
+  {
+   "date": "2026-08-15",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 60,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 7.06,
+   "awake_min": 41,
+   "sleep_score": 82
+  },
+  {
+   "date": "2026-08-16",
+   "hrv_last_night_ms": 54,
+   "hrv_weekly_ms": 65,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 7.36,
+   "awake_min": 15,
+   "sleep_score": 84
+  },
+  {
+   "date": "2026-08-17",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 56,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 5.58,
+   "awake_min": 18,
+   "sleep_score": 71
+  },
+  {
+   "date": "2026-08-18",
+   "hrv_last_night_ms": 52,
+   "hrv_weekly_ms": 59,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 6.71,
+   "awake_min": 38,
+   "sleep_score": 70
+  },
+  {
+   "date": "2026-08-19",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 63,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 7.35,
+   "awake_min": 43,
+   "sleep_score": 70
+  },
+  {
+   "date": "2026-08-20",
+   "hrv_last_night_ms": 48,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 5.85,
+   "awake_min": 34,
+   "sleep_score": 81
+  },
+  {
+   "date": "2026-08-21",
+   "hrv_last_night_ms": null,
+   "hrv_weekly_ms": 52,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.04,
+   "awake_min": 14,
+   "sleep_score": 80
+  },
+  {
+   "date": "2026-08-22",
+   "hrv_last_night_ms": 58,
+   "hrv_weekly_ms": 60,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.84,
+   "awake_min": 19,
+   "sleep_score": 69
+  },
+  {
+   "date": "2026-08-23",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 5.22,
+   "awake_min": 21,
+   "sleep_score": 78
+  },
+  {
+   "date": "2026-08-24",
+   "hrv_last_night_ms": 58,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 5.3,
+   "awake_min": 37,
+   "sleep_score": 61
+  },
+  {
+   "date": "2026-08-25",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 7.39,
+   "awake_min": 24,
+   "sleep_score": 66
+  },
+  {
+   "date": "2026-08-26",
+   "hrv_last_night_ms": 72,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 5.99,
+   "awake_min": 30,
+   "sleep_score": 84
+  },
+  {
+   "date": "2026-08-27",
+   "hrv_last_night_ms": 60,
+   "hrv_weekly_ms": 66,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 7.08,
+   "awake_min": 16,
+   "sleep_score": 73
+  },
+  {
+   "date": "2026-08-28",
+   "hrv_last_night_ms": 45,
+   "hrv_weekly_ms": 54,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 54,
+   "sleep_h": 6.14,
+   "awake_min": 42,
+   "sleep_score": 66
+  },
+  {
+   "date": "2026-08-29",
+   "hrv_last_night_ms": 56,
+   "hrv_weekly_ms": 53,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": null,
+   "sleep_h": null,
+   "awake_min": 31,
+   "sleep_score": 69
+  },
+  {
+   "date": "2026-08-30",
+   "hrv_last_night_ms": 73,
+   "hrv_weekly_ms": 65,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 5.19,
+   "awake_min": 35,
+   "sleep_score": 71
+  },
+  {
+   "date": "2026-08-31",
+   "hrv_last_night_ms": 74,
+   "hrv_weekly_ms": 57,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 6.58,
+   "awake_min": 25,
+   "sleep_score": 73
+  },
+  {
+   "date": "2026-09-01",
+   "hrv_last_night_ms": 65,
+   "hrv_weekly_ms": 65,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.91,
+   "awake_min": 49,
+   "sleep_score": 61
+  },
+  {
+   "date": "2026-09-02",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 6.12,
+   "awake_min": 40,
+   "sleep_score": 82
+  },
+  {
+   "date": "2026-09-03",
+   "hrv_last_night_ms": 67,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 46,
+   "sleep_h": 5.81,
+   "awake_min": 15,
+   "sleep_score": 84
+  },
+  {
+   "date": "2026-09-04",
+   "hrv_last_night_ms": 72,
+   "hrv_weekly_ms": 54,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 6.44,
+   "awake_min": 12,
+   "sleep_score": 70
+  },
+  {
+   "date": "2026-09-05",
+   "hrv_last_night_ms": 67,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 6.91,
+   "awake_min": 22,
+   "sleep_score": 74
+  },
+  {
+   "date": "2026-09-06",
+   "hrv_last_night_ms": 58,
+   "hrv_weekly_ms": 66,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 7.01,
+   "awake_min": 37,
+   "sleep_score": 70
+  },
+  {
+   "date": "2026-09-07",
+   "hrv_last_night_ms": null,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 5.69,
+   "awake_min": 16,
+   "sleep_score": 74
+  },
+  {
+   "date": "2026-09-08",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 63,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 5.35,
+   "awake_min": 31,
+   "sleep_score": 82
+  },
+  {
+   "date": "2026-09-09",
+   "hrv_last_night_ms": 50,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 5.78,
+   "awake_min": 12,
+   "sleep_score": 67
+  },
+  {
+   "date": "2026-09-10",
+   "hrv_last_night_ms": 56,
+   "hrv_weekly_ms": 66,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 54,
+   "sleep_h": 5.47,
+   "awake_min": 22,
+   "sleep_score": 84
+  },
+  {
+   "date": "2026-09-11",
+   "hrv_last_night_ms": 51,
+   "hrv_weekly_ms": 56,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.27,
+   "awake_min": 20,
+   "sleep_score": 70
+  },
+  {
+   "date": "2026-09-12",
+   "hrv_last_night_ms": 57,
+   "hrv_weekly_ms": 65,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 5.51,
+   "awake_min": 46,
+   "sleep_score": 71
+  },
+  {
+   "date": "2026-09-13",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 5.79,
+   "awake_min": 16,
+   "sleep_score": 79
+  },
+  {
+   "date": "2026-09-14",
+   "hrv_last_night_ms": 59,
+   "hrv_weekly_ms": 60,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 6.88,
+   "awake_min": 21,
+   "sleep_score": 69
+  },
+  {
+   "date": "2026-09-15",
+   "hrv_last_night_ms": 73,
+   "hrv_weekly_ms": 59,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 6.58,
+   "awake_min": 20,
+   "sleep_score": 79
+  },
+  {
+   "date": "2026-09-16",
+   "hrv_last_night_ms": 46,
+   "hrv_weekly_ms": 64,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 5.88,
+   "awake_min": 48,
+   "sleep_score": 67
+  },
+  {
+   "date": "2026-09-17",
+   "hrv_last_night_ms": 52,
+   "hrv_weekly_ms": 53,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 6.88,
+   "awake_min": 37,
+   "sleep_score": 70
+  },
+  {
+   "date": "2026-09-18",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 54,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 6.61,
+   "awake_min": 49,
+   "sleep_score": 76
+  },
+  {
+   "date": "2026-09-19",
+   "hrv_last_night_ms": 66,
+   "hrv_weekly_ms": 63,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 7.35,
+   "awake_min": 40,
+   "sleep_score": 69
+  },
+  {
+   "date": "2026-09-20",
+   "hrv_last_night_ms": 57,
+   "hrv_weekly_ms": 63,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 5.46,
+   "awake_min": 45,
+   "sleep_score": 73
+  },
+  {
+   "date": "2026-09-21",
+   "hrv_last_night_ms": 61,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": null,
+   "sleep_h": null,
+   "awake_min": 24,
+   "sleep_score": 62
+  },
+  {
+   "date": "2026-09-22",
+   "hrv_last_night_ms": 57,
+   "hrv_weekly_ms": 59,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 6.67,
+   "awake_min": 33,
+   "sleep_score": 70
+  },
+  {
+   "date": "2026-09-23",
+   "hrv_last_night_ms": 62,
+   "hrv_weekly_ms": 56,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 6.97,
+   "awake_min": 44,
+   "sleep_score": 64
+  },
+  {
+   "date": "2026-09-24",
+   "hrv_last_night_ms": null,
+   "hrv_weekly_ms": 63,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 7.25,
+   "awake_min": 46,
+   "sleep_score": 79
+  },
+  {
+   "date": "2026-09-25",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 5.33,
+   "awake_min": 38,
+   "sleep_score": 78
+  },
+  {
+   "date": "2026-09-26",
+   "hrv_last_night_ms": 63,
+   "hrv_weekly_ms": 56,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 6.51,
+   "awake_min": 43,
+   "sleep_score": 67
+  },
+  {
+   "date": "2026-09-27",
+   "hrv_last_night_ms": 51,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 6.69,
+   "awake_min": 49,
+   "sleep_score": 80
+  },
+  {
+   "date": "2026-09-28",
+   "hrv_last_night_ms": 56,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 7.1,
+   "awake_min": 23,
+   "sleep_score": 60
+  },
+  {
+   "date": "2026-09-29",
+   "hrv_last_night_ms": 64,
+   "hrv_weekly_ms": 54,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 5.15,
+   "awake_min": 28,
+   "sleep_score": 74
+  },
+  {
+   "date": "2026-09-30",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 53,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 5.28,
+   "awake_min": 19,
+   "sleep_score": 76
+  },
+  {
+   "date": "2026-10-01",
+   "hrv_last_night_ms": 55,
+   "hrv_weekly_ms": 57,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 5.54,
+   "awake_min": 42,
+   "sleep_score": 65
+  },
+  {
+   "date": "2026-10-02",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 63,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.08,
+   "awake_min": 41,
+   "sleep_score": 61
+  },
+  {
+   "date": "2026-10-03",
+   "hrv_last_night_ms": 60,
+   "hrv_weekly_ms": 58,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 6.58,
+   "awake_min": 39,
+   "sleep_score": 75
+  },
+  {
+   "date": "2026-10-04",
+   "hrv_last_night_ms": 57,
+   "hrv_weekly_ms": 59,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 5.57,
+   "awake_min": 45,
+   "sleep_score": 85
+  },
+  {
+   "date": "2026-10-05",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 65,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 7.47,
+   "awake_min": 13,
+   "sleep_score": 72
+  },
+  {
+   "date": "2026-10-06",
+   "hrv_last_night_ms": 49,
+   "hrv_weekly_ms": 58,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 6.77,
+   "awake_min": 28,
+   "sleep_score": 69
+  },
+  {
+   "date": "2026-10-07",
+   "hrv_last_night_ms": 51,
+   "hrv_weekly_ms": 58,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 5.49,
+   "awake_min": 39,
+   "sleep_score": 73
+  },
+  {
+   "date": "2026-10-08",
+   "hrv_last_night_ms": 58,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 5.49,
+   "awake_min": 21,
+   "sleep_score": 74
+  },
+  {
+   "date": "2026-10-09",
+   "hrv_last_night_ms": 66,
+   "hrv_weekly_ms": 66,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 7.37,
+   "awake_min": 47,
+   "sleep_score": 78
+  },
+  {
+   "date": "2026-10-10",
+   "hrv_last_night_ms": 67,
+   "hrv_weekly_ms": 53,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 5.03,
+   "awake_min": 45,
+   "sleep_score": 78
+  },
+  {
+   "date": "2026-10-11",
+   "hrv_last_night_ms": null,
+   "hrv_weekly_ms": 56,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 5.41,
+   "awake_min": 35,
+   "sleep_score": 85
+  },
+  {
+   "date": "2026-10-12",
+   "hrv_last_night_ms": 54,
+   "hrv_weekly_ms": 53,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 5.89,
+   "awake_min": 46,
+   "sleep_score": 80
+  },
+  {
+   "date": "2026-10-13",
+   "hrv_last_night_ms": 59,
+   "hrv_weekly_ms": 53,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 5.38,
+   "awake_min": 41,
+   "sleep_score": 72
+  },
+  {
+   "date": "2026-10-14",
+   "hrv_last_night_ms": 75,
+   "hrv_weekly_ms": 65,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": null,
+   "sleep_h": null,
+   "awake_min": 43,
+   "sleep_score": 63
+  },
+  {
+   "date": "2026-10-15",
+   "hrv_last_night_ms": 48,
+   "hrv_weekly_ms": 60,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.52,
+   "awake_min": 20,
+   "sleep_score": 61
+  },
+  {
+   "date": "2026-10-16",
+   "hrv_last_night_ms": 72,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 54,
+   "sleep_h": 7.45,
+   "awake_min": 27,
+   "sleep_score": 78
+  },
+  {
+   "date": "2026-10-17",
+   "hrv_last_night_ms": 57,
+   "hrv_weekly_ms": 63,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 5.33,
+   "awake_min": 11,
+   "sleep_score": 65
+  },
+  {
+   "date": "2026-10-18",
+   "hrv_last_night_ms": 63,
+   "hrv_weekly_ms": 57,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 46,
+   "sleep_h": 7.08,
+   "awake_min": 41,
+   "sleep_score": 72
+  },
+  {
+   "date": "2026-10-19",
+   "hrv_last_night_ms": 46,
+   "hrv_weekly_ms": 64,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.18,
+   "awake_min": 23,
+   "sleep_score": 76
+  },
+  {
+   "date": "2026-10-20",
+   "hrv_last_night_ms": 72,
+   "hrv_weekly_ms": 59,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 5.51,
+   "awake_min": 20,
+   "sleep_score": 83
+  },
+  {
+   "date": "2026-10-21",
+   "hrv_last_night_ms": 56,
+   "hrv_weekly_ms": 53,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 5.32,
+   "awake_min": 18,
+   "sleep_score": 71
+  },
+  {
+   "date": "2026-10-22",
+   "hrv_last_night_ms": 63,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 6.1,
+   "awake_min": 13,
+   "sleep_score": 78
+  },
+  {
+   "date": "2026-10-23",
+   "hrv_last_night_ms": 47,
+   "hrv_weekly_ms": 59,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 6.68,
+   "awake_min": 39,
+   "sleep_score": 66
+  },
+  {
+   "date": "2026-10-24",
+   "hrv_last_night_ms": 64,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.35,
+   "awake_min": 46,
+   "sleep_score": 75
+  },
+  {
+   "date": "2026-10-25",
+   "hrv_last_night_ms": 47,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 54,
+   "sleep_h": 5.57,
+   "awake_min": 26,
+   "sleep_score": 80
+  },
+  {
+   "date": "2026-10-26",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 5.1,
+   "awake_min": 14,
+   "sleep_score": 84
+  },
+  {
+   "date": "2026-10-27",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 53,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 46,
+   "sleep_h": 5.6,
+   "awake_min": 47,
+   "sleep_score": 65
+  },
+  {
+   "date": "2026-10-28",
+   "hrv_last_night_ms": null,
+   "hrv_weekly_ms": 65,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 7.3,
+   "awake_min": 21,
+   "sleep_score": 64
+  },
+  {
+   "date": "2026-10-29",
+   "hrv_last_night_ms": 46,
+   "hrv_weekly_ms": 63,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 7.43,
+   "awake_min": 38,
+   "sleep_score": 65
+  },
+  {
+   "date": "2026-10-30",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 54,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.26,
+   "awake_min": 41,
+   "sleep_score": 82
+  },
+  {
+   "date": "2026-10-31",
+   "hrv_last_night_ms": 72,
+   "hrv_weekly_ms": 52,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 6.39,
+   "awake_min": 43,
+   "sleep_score": 73
+  },
+  {
+   "date": "2026-11-01",
+   "hrv_last_night_ms": 64,
+   "hrv_weekly_ms": 60,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 5.19,
+   "awake_min": 12,
+   "sleep_score": 74
+  },
+  {
+   "date": "2026-11-02",
+   "hrv_last_night_ms": 54,
+   "hrv_weekly_ms": 58,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 46,
+   "sleep_h": 6.86,
+   "awake_min": 11,
+   "sleep_score": 81
+  },
+  {
+   "date": "2026-11-03",
+   "hrv_last_night_ms": 69,
+   "hrv_weekly_ms": 58,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 6.63,
+   "awake_min": 18,
+   "sleep_score": 71
+  },
+  {
+   "date": "2026-11-04",
+   "hrv_last_night_ms": 48,
+   "hrv_weekly_ms": 66,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 5.88,
+   "awake_min": 14,
+   "sleep_score": 78
+  },
+  {
+   "date": "2026-11-05",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 64,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 5.92,
+   "awake_min": 22,
+   "sleep_score": 79
+  },
+  {
+   "date": "2026-11-06",
+   "hrv_last_night_ms": 49,
+   "hrv_weekly_ms": 60,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": null,
+   "sleep_h": null,
+   "awake_min": 10,
+   "sleep_score": 62
+  },
+  {
+   "date": "2026-11-07",
+   "hrv_last_night_ms": 48,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 6.3,
+   "awake_min": 28,
+   "sleep_score": 70
+  },
+  {
+   "date": "2026-11-08",
+   "hrv_last_night_ms": 63,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 6.83,
+   "awake_min": 42,
+   "sleep_score": 83
+  },
+  {
+   "date": "2026-11-09",
+   "hrv_last_night_ms": 70,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 46,
+   "sleep_h": 6.7,
+   "awake_min": 44,
+   "sleep_score": 71
+  },
+  {
+   "date": "2026-11-10",
+   "hrv_last_night_ms": 71,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 54,
+   "sleep_h": 6.1,
+   "awake_min": 38,
+   "sleep_score": 66
+  },
+  {
+   "date": "2026-11-11",
+   "hrv_last_night_ms": 54,
+   "hrv_weekly_ms": 57,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 5.24,
+   "awake_min": 28,
+   "sleep_score": 85
+  },
+  {
+   "date": "2026-11-12",
+   "hrv_last_night_ms": 65,
+   "hrv_weekly_ms": 65,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 7.09,
+   "awake_min": 50,
+   "sleep_score": 79
+  },
+  {
+   "date": "2026-11-13",
+   "hrv_last_night_ms": 53,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 49,
+   "sleep_h": 5.05,
+   "awake_min": 19,
+   "sleep_score": 82
+  },
+  {
+   "date": "2026-11-14",
+   "hrv_last_night_ms": null,
+   "hrv_weekly_ms": 57,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 52,
+   "sleep_h": 6.94,
+   "awake_min": 46,
+   "sleep_score": 80
+  },
+  {
+   "date": "2026-11-15",
+   "hrv_last_night_ms": 61,
+   "hrv_weekly_ms": 53,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 5.78,
+   "awake_min": 35,
+   "sleep_score": 69
+  },
+  {
+   "date": "2026-11-16",
+   "hrv_last_night_ms": 61,
+   "hrv_weekly_ms": 66,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 6.33,
+   "awake_min": 36,
+   "sleep_score": 73
+  },
+  {
+   "date": "2026-11-17",
+   "hrv_last_night_ms": 73,
+   "hrv_weekly_ms": 58,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 6.72,
+   "awake_min": 49,
+   "sleep_score": 62
+  },
+  {
+   "date": "2026-11-18",
+   "hrv_last_night_ms": 51,
+   "hrv_weekly_ms": 56,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 53,
+   "sleep_h": 5.03,
+   "awake_min": 20,
+   "sleep_score": 78
+  },
+  {
+   "date": "2026-11-19",
+   "hrv_last_night_ms": 75,
+   "hrv_weekly_ms": 54,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 6.72,
+   "awake_min": 38,
+   "sleep_score": 79
+  },
+  {
+   "date": "2026-11-20",
+   "hrv_last_night_ms": 68,
+   "hrv_weekly_ms": 55,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 5.07,
+   "awake_min": 38,
+   "sleep_score": 65
+  },
+  {
+   "date": "2026-11-21",
+   "hrv_last_night_ms": 53,
+   "hrv_weekly_ms": 66,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 51,
+   "sleep_h": 6.48,
+   "awake_min": 36,
+   "sleep_score": 75
+  },
+  {
+   "date": "2026-11-22",
+   "hrv_last_night_ms": 66,
+   "hrv_weekly_ms": 56,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 5.17,
+   "awake_min": 11,
+   "sleep_score": 69
+  },
+  {
+   "date": "2026-11-23",
+   "hrv_last_night_ms": 49,
+   "hrv_weekly_ms": 54,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 50,
+   "sleep_h": 7.42,
+   "awake_min": 38,
+   "sleep_score": 67
+  },
+  {
+   "date": "2026-11-24",
+   "hrv_last_night_ms": 68,
+   "hrv_weekly_ms": 54,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 5.76,
+   "awake_min": 26,
+   "sleep_score": 77
+  },
+  {
+   "date": "2026-11-25",
+   "hrv_last_night_ms": 58,
+   "hrv_weekly_ms": 62,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 7.33,
+   "awake_min": 24,
+   "sleep_score": 81
+  },
+  {
+   "date": "2026-11-26",
+   "hrv_last_night_ms": 46,
+   "hrv_weekly_ms": 64,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 7.14,
+   "awake_min": 42,
+   "sleep_score": 77
+  },
+  {
+   "date": "2026-11-27",
+   "hrv_last_night_ms": 53,
+   "hrv_weekly_ms": 52,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 48,
+   "sleep_h": 7.26,
+   "awake_min": 16,
+   "sleep_score": 76
+  },
+  {
+   "date": "2026-11-28",
+   "hrv_last_night_ms": 63,
+   "hrv_weekly_ms": 61,
+   "hrv_status": "BALANCED",
+   "rhr_bpm": 47,
+   "sleep_h": 5.36,
+   "awake_min": 14,
+   "sleep_score": 85
+  }
+ ]
+}
