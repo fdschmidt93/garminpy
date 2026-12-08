@@ -35,3 +35,12 @@ def test_list_metrics_excludes_non_metrics(tmp_path):
         (tmp_path / n).mkdir()
     (tmp_path / "file.txt").write_text("x")
     assert store.list_metrics(tmp_path) == ["hrv"]
+
+
+def test_read_json_missing_sentinel_distinguishes_null(tmp_path):
+    p_null = store.metric_path("hrv", date(2026, 1, 1), tmp_path)
+    p_null.parent.mkdir(parents=True)
+    p_null.write_text("null")
+    p_missing = store.metric_path("hrv", date(2026, 1, 2), tmp_path)
+    assert store.read_json(p_null, default=store.MISSING) is None
+    assert store.read_json(p_missing, default=store.MISSING) is store.MISSING

@@ -46,6 +46,8 @@ class ActivityRow:
     elevation_gain_m: float | None
     training_load: float | None
     location: str | None
+    activity_type: str = "running"
+    sport: str = "running"
 
 
 def activity_rows(acts: list[Activity]) -> list[ActivityRow]:
@@ -56,6 +58,7 @@ def activity_rows(acts: list[Activity]) -> list[ActivityRow]:
             avg_hr_bpm=a.avg_hr, max_hr_bpm=a.max_hr, avg_cadence_spm=a.avg_cadence,
             avg_power_w=a.avg_power, elevation_gain_m=a.elevation_gain,
             training_load=_r(a.training_load, 1), location=a.location,
+            activity_type=a.activity_type, sport=a.sport,
         )
         for a in acts
     ]

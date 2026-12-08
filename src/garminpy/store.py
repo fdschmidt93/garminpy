@@ -13,7 +13,7 @@ DEFAULT_DATA_DIR = Path.home() / ".local/share/garminpy"
 
 # Names of daily-metric directories (kept in sync with metrics.DAILY_METRICS,
 # duplicated here so the store has no dependency on the Garmin client).
-_NON_METRIC_DIRS = {"activities"}
+_NON_METRIC_DIRS = {"activities", "coach"}
 
 
 def data_dir(base: Path = DEFAULT_DATA_DIR) -> Path:
@@ -42,36 +42,45 @@ def atomic_write_json(path: Path, payload) -> None:
     atomic_write_text(path, json.dumps(payload, indent=2, default=str))
 
 
-def read_json(path: Path):
-    """Read a JSON file; None (with a stderr warning) if empty/corrupt/unreadable."""
+# Sentinel for distinguishing missing/corrupt files from valid JSON `null`.
+MISSING = object()
+
+
+def metric_path(metric: str, cdate: date, base: Path = DEFAULT_DATA_DIR) -> Path:
+    """Return the path for <base>/<metric>/<YYYY-MM-DD>.json. Pure: never creates directories."""
+    return Path(base) / metric / f"{cdate.isoformat()}.json"
+
+
+def read_json(path: Path, default=None):
+    """Read a JSON file; return ``default`` (with a stderr warning) if empty/corrupt/unreadable."""
     path = Path(path)
     try:
         text = path.read_text()
     except FileNotFoundError:
-        return None
+        return default
     except OSError as e:
         print(f"warning: cannot read {path}: {e}", file=sys.stderr)
-        return None
+        return default
     if not text.strip():
         print(f"warning: empty JSON file {path}", file=sys.stderr)
-        return None
+        return default
     try:
         return json.loads(text)
     except json.JSONDecodeError as e:
         print(f"warning: corrupt JSON in {path}: {e}", file=sys.stderr)
-        return None
+        return default
 
 
 def save(metric: str, cdate: date, payload: dict | list, base: Path = DEFAULT_DATA_DIR) -> Path:
     """Save a JSON payload as <base>/<metric>/<YYYY-MM-DD>.json (atomic)."""
-    path = Path(base) / metric / f"{cdate.isoformat()}.json"
+    path = metric_path(metric, cdate, base)
     atomic_write_json(path, payload)
     return path
 
 
 def load(metric: str, cdate: date, base: Path = DEFAULT_DATA_DIR) -> dict | list | None:
     """Load a previously saved payload, or None if missing/unreadable."""
-    return read_json(Path(base) / metric / f"{cdate.isoformat()}.json")
+    return read_json(metric_path(metric, cdate, base))
 
 
 def list_dates(metric: str, base: Path = DEFAULT_DATA_DIR) -> list[date]:
