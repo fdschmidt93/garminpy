@@ -12,18 +12,23 @@ from garminpy.cli import cli
 class FakeClient:
     full_name = "Tester"
 
-    def __init__(self, acts=None, fail_dates=(), auth_fail=False):
+    def __init__(self, acts=None, fail_dates=(), auth_fail=False, fail_details=(), null_dates=()):
         self.acts = acts or []
         self.fail_dates = set(fail_dates)
         self.auth_fail = auth_fail
+        self.fail_details = set(fail_details)
+        self.null_dates = set(null_dates)
         self.calls = []
 
     def get_stats(self, d):
+        self.calls.append(("stats", d))
         if self.auth_fail:
             from garminconnect import GarminConnectAuthenticationError
             raise GarminConnectAuthenticationError("expired")
         if d in self.fail_dates:
             raise RuntimeError("boom")
+        if d in self.null_dates:
+            return None
         return {"day": d}
 
     def get_activities_by_date(self, a, b, activitytype=None):
@@ -31,6 +36,8 @@ class FakeClient:
 
     def get_activity_details(self, aid):
         self.calls.append(("details", aid))
+        if aid in self.fail_details:
+            raise RuntimeError("details boom")
         return {"d": aid}
 
     def get_activity_splits(self, aid):
@@ -109,3 +116,84 @@ def test_token_dir_envvar(tmp_path):
     r = CliRunner().invoke(cli, ["--data-dir", str(tmp_path), "fetch", "stats"],
                            env={"GARMINPY_TOKEN_DIR": str(tmp_path / "envtok")})
     assert "envtok" in r.output
+
+
+def test_fetch_skips_cached_past_days_and_force_redownloads(tmp_path, patch_client):
+    c = patch_client(FakeClient())
+    r1 = run(tmp_path, "fetch", "stats", "-d", "2026-01-03", "-n", "3")
+    assert r1.exit_code == 0, r1.output
+    assert c.calls == [("stats", "2026-01-03"), ("stats", "2026-01-02"), ("stats", "2026-01-01")]
+
+    # Second run over overlapping range skips cached days and only fetches missing day
+    c.calls.clear()
+    r2 = run(tmp_path, "fetch", "stats", "-d", "2026-01-04", "-n", "3", "--print")
+    assert r2.exit_code == 0, r2.output
+    assert c.calls == [("stats", "2026-01-04")]
+    assert "skipped 2 (cached)" in r2.stderr
+    d = json.loads(r2.stdout)
+    assert [x["date"] for x in d["data"]] == ["2026-01-04", "2026-01-03", "2026-01-02"]
+
+    # --force re-downloads already-stored days
+    c.calls.clear()
+    r3 = run(tmp_path, "fetch", "stats", "-d", "2026-01-03", "-n", "2", "--force")
+    assert r3.exit_code == 0, r3.output
+    assert c.calls == [("stats", "2026-01-03"), ("stats", "2026-01-02")]
+
+
+def test_fetch_always_refetches_today(tmp_path, patch_client):
+    today = date.today().isoformat()
+    c = patch_client(FakeClient())
+    assert run(tmp_path, "fetch", "stats").exit_code == 0
+    assert run(tmp_path, "fetch", "stats").exit_code == 0
+    assert c.calls == [("stats", today), ("stats", today)]
+
+
+def test_fetch_all_cached_skips_auth(tmp_path):
+    # Pre-populate without tokens; fetch should succeed without calling get_client
+    stats_dir = tmp_path / "stats"
+    stats_dir.mkdir(parents=True)
+    (stats_dir / "2026-01-01.json").write_text(json.dumps({"day": "2026-01-01"}))
+    r = run(tmp_path, "fetch", "stats", "-d", "2026-01-01", "-n", "1")
+    assert r.exit_code == 0, r.output
+    assert "skipped 1 (cached)" in r.output
+
+
+def test_fetch_redownloads_corrupt_or_empty_and_skips_null(tmp_path, patch_client):
+    stats_dir = tmp_path / "stats"
+    stats_dir.mkdir(parents=True)
+    (stats_dir / "2026-01-03.json").write_text("{corrupt")
+    (stats_dir / "2026-01-02.json").write_text("")
+    (stats_dir / "2026-01-01.json").write_text("null")
+
+    c = patch_client(FakeClient())
+    r = run(tmp_path, "fetch", "stats", "-d", "2026-01-03", "-n", "3", "--print")
+    assert r.exit_code == 0, r.output
+    assert c.calls == [("stats", "2026-01-03"), ("stats", "2026-01-02")]
+    d = json.loads(r.stdout)
+    assert d["data"] == [
+        {"date": "2026-01-03", "data": {"day": "2026-01-03"}},
+        {"date": "2026-01-02", "data": {"day": "2026-01-02"}},
+        {"date": "2026-01-01", "data": None},
+    ]
+
+
+def test_fetch_no_save_does_not_use_cache(tmp_path, patch_client):
+    stats_dir = tmp_path / "stats"
+    stats_dir.mkdir(parents=True)
+    (stats_dir / "2026-01-01.json").write_text(json.dumps({"day": "stale"}))
+
+    c = patch_client(FakeClient())
+    r = run(tmp_path, "fetch", "stats", "-d", "2026-01-01", "--no-save", "--print")
+    assert r.exit_code == 0, r.output
+    assert c.calls == [("stats", "2026-01-01")]
+    assert json.loads(r.stdout)["data"] == [{"date": "2026-01-01", "data": {"day": "2026-01-01"}}]
+    assert json.loads((stats_dir / "2026-01-01.json").read_text()) == {"day": "stale"}
+
+
+def test_activities_failed_download_not_marked_downloaded(tmp_path, patch_client):
+    patch_client(FakeClient(acts=[_act(2, "2026-01-05")], fail_details={"2"}))
+    r = run(tmp_path, "activities", "-f", "2026-01-01", "-t", "2026-01-31")
+    assert r.exit_code == 1
+    assert "+splits" in r.output
+    assert "+details" not in r.output
+    assert "failed: details" in r.output

@@ -11,7 +11,8 @@ uv run garminpy --help
 uv run garminpy auth login                 # interactive; saves tokens to the token dir
 uv run garminpy auth status                # verify tokens work
 uv run garminpy fetch <metric>             # fetch today, save to store
-uv run garminpy fetch <metric> -d 2025-01-01 -n 30       # 30 days going backwards from -d
+uv run garminpy fetch <metric> -d 2025-01-01 -n 30       # 30 days going backwards from -d (skips stored past days)
+uv run garminpy fetch <metric> -d 2025-01-01 -n 30 --force  # re-download days already on disk
 uv run garminpy fetch <metric> --print --no-save         # one JSON envelope on stdout (data = [{date, data}])
 uv run garminpy activities --type running --from 2024-01-01   # index + details + splits
 uv run garminpy activities --force                       # re-download details/splits already on disk
@@ -21,7 +22,7 @@ uv run garminpy data show <metric> <date>                # always JSON envelope 
 uv run garminpy data dump <metric> -f 2025-01-01 -t 2025-01-31   # always JSON envelope (data = [{date, data}])
 ```
 
-Network commands (`auth`, `fetch`, `activities`) write status lines to stderr, abort on auth/rate-limit errors, and exit 1 if any day/download failed. `fetch` and `activities` need valid tokens; otherwise they fail with a hint to run `auth login`. `activities` merges `list.json` by `activityId` and skips existing details/splits unless `--force`.
+Network commands (`auth`, `fetch`, `activities`) write status lines to stderr, abort on auth/rate-limit errors, and exit 1 if any day/download failed. `fetch` and `activities` need valid tokens when hitting the network; otherwise they fail with a hint to run `auth login`. `fetch` skips past days already on disk (today is always re-fetched) unless `--force`; `activities` merges `list.json` by `activityId` and skips existing details/splits unless `--force`.
 
 ## JSON envelope
 
