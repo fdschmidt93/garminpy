@@ -11,9 +11,10 @@ uv run garminpy --help
 uv run garminpy auth login                 # interactive; saves tokens to the token dir
 uv run garminpy auth status                # verify tokens work
 uv run garminpy fetch <metric>             # fetch today, save to store
-uv run garminpy fetch <metric> -d 2025-01-01 -n 30       # 30 days going backwards from -d
+uv run garminpy fetch <metric> -d 2025-01-01 -n 30       # 30 days going backwards from -d (skips stored past days)
+uv run garminpy fetch <metric> -d 2025-01-01 -n 30 --force  # re-download days already on disk
 uv run garminpy fetch <metric> --print --no-save         # one JSON envelope on stdout (data = [{date, data}])
-uv run garminpy activities --type running --from 2024-01-01   # index + details + splits
+uv run garminpy activities --type running --from 2024-01-01   # index + details + splits (or --type all)
 uv run garminpy activities --force                       # re-download details/splits already on disk
 uv run garminpy data metrics [--json]                    # stored metrics + date ranges
 uv run garminpy data dates <metric> [--json]
@@ -21,7 +22,7 @@ uv run garminpy data show <metric> <date>                # always JSON envelope 
 uv run garminpy data dump <metric> -f 2025-01-01 -t 2025-01-31   # always JSON envelope (data = [{date, data}])
 ```
 
-Network commands (`auth`, `fetch`, `activities`) write status lines to stderr, abort on auth/rate-limit errors, and exit 1 if any day/download failed. `fetch` and `activities` need valid tokens; otherwise they fail with a hint to run `auth login`. `activities` merges `list.json` by `activityId` and skips existing details/splits unless `--force`.
+Network commands (`auth`, `fetch`, `activities`) write status lines to stderr, abort on auth errors or exhausted rate-limit retries, and exit 1 if any day/download failed. `fetch` and `activities` need valid tokens when hitting the network; otherwise they fail with a hint to run `auth login`. `fetch` skips past days already on disk (today is always re-fetched) unless `--force`; `activities` merges `list.json` by `activityId` and skips existing details/splits unless `--force`. Both run downloads in parallel (`--workers/-w`, default 4) with per-request jitter (`--delay`, default 0.2s) and coordinated exponential backoff retries (`--retries`, default 4) on 429/transient errors.
 
 ## JSON envelope
 
@@ -59,7 +60,11 @@ uv run garminpy analyse durability [--all-types]      # aerobic decoupling per r
 uv run garminpy analyse critical-speed [--by week]    # Critical Speed + D' from best efforts
 uv run garminpy analyse recovery --days 30            # HRV/RHR trend; takes --from/--to/--days/--json (no --type)
 uv run garminpy health daily|flags [--from D --to D] [--json]   # overnight health table / anomaly flags
-uv run garminpy ui build [-o garminpy-dashboard.html] [--from D] [--open]   # offline HTML dashboard (contains health data; never commit)
+uv run garminpy ui build [-o garminpy-dashboard.html] [--type all] [--from D] [--open] [--force]   # offline multi-sport HTML dashboard (refuses overwrite without confirm/--force; never commit)
+uv run garminpy init [--from D] [--to D] [--metrics all] [--type all] [--yes] [--force] [--open]     # interactive-by-default setup: auth, fetch, activities, coach prep, dashboard
+uv run garminpy coach save <all|sport> --in <report.json> [--model M] [--harness H] [--force]        # store versioned multi-level coaching report (<sport>/<ts>_<model>.json)
+uv run garminpy coach list [--latest-only] [--json]
+uv run garminpy coach show <sport> [--version ID] [--level beginner|intermediate|expert] [--json]
 ```
 
 ### Recipes for agents
@@ -91,12 +96,13 @@ uv run garminpy plan evidence [--json]                          # cited evidence
 ```
 src/garminpy/
   cli.py            root group (--data-dir, --token-dir) + wiring
-  cli_common.py     date ParamType, shared options, JSON envelope (emit), loaders
-  cli_auth.py cli_fetch.py cli_data.py cli_analyse.py cli_models.py cli_plan.py  command modules (register(group))
+  cli_common.py     date ParamType, shared options, JSON envelope (emit), loaders, confirm_overwrite
+  cli_auth.py cli_fetch.py cli_data.py cli_init.py cli_coach.py cli_analyse.py cli_models.py cli_plan.py
   cli_runs.py       analyse run/compare/trend      cli_health.py   health group
   stats.py          list/summary/weekly/progress/zones/splits aggregation (dataclasses)
-  client.py metrics.py store.py        Garmin client, metric registry, JSON store (atomic writes, no mkdir on read)
-  activities.py timeseries.py compare.py intervals.py health.py ui/ export.py cli_ui.py
+  client.py metrics.py store.py coach.py  Garmin client, metric registry, atomic store, versioned coach store
+  activities.py timeseries.py compare.py intervals.py health.py export.py cli_ui.py
+  ui/               modular offline UI assets (template.html, styles.css, lib.js, views.js, glossary.json, benchmarks.json, dashboard.py)
   tendon.py load.py windows.py efficiency.py durability.py criticalspeed.py recovery.py planner.py
 ```
 
@@ -104,9 +110,10 @@ src/garminpy/
 
 ```
 <data-dir>/
-  <metric>/<YYYY-MM-DD>.json          daily health metrics
-  activities/<type>/list.json         activity index (merged by activityId)
+  <metric>/<YYYY-MM-DD>.json                daily health metrics
+  activities/<type>/list.json               activity index (merged by activityId)
   activities/<type>/<id>/{summary,details,splits}.json
+  coach/<sport>/<version_id>.json           versioned AI coaching reports (legacy coach/<sport>.json also read)
 ```
 
 Corrupt or empty JSON files produce a warning on stderr and are treated as missing.

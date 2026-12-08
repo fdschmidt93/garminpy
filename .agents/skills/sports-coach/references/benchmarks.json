@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-09",
+  "description": "Curated peer-reviewed age-group and sportiness-tier normative reference dataset for offline garminpy dashboard comparisons and reproducible sports-coach AI analysis.",
+  "age_groups": ["20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+  "sexes": ["male", "female"],
+  "sportiness_tiers": [
+    {
+      "id": "untrained",
+      "label": "Untrained / Sedentary",
+      "short": "Untrained",
+      "mckay_tier": "Tier 0",
+      "percentile_label": "<25th pct",
+      "description": "Minimal voluntary exercise; below public-health physical activity guidelines (McKay Tier 0)."
+    },
+    {
+      "id": "average",
+      "label": "Average Adult",
+      "short": "Average",
+      "mckay_tier": "General Pop (50th pct)",
+      "percentile_label": "25th–50th pct",
+      "description": "Typical healthy adult median in general-population reference cohorts (50th percentile)."
+    },
+    {
+      "id": "active",
+      "label": "Recreationally Active",
+      "short": "Active",
+      "mckay_tier": "Tier 1",
+      "percentile_label": "50th–75th pct",
+      "description": "Regularly active 2–4x/wk meeting WHO guidelines for health and fitness (McKay Tier 1)."
+    },
+    {
+      "id": "trained",
+      "label": "Trained / Club",
+      "short": "Trained",
+      "mckay_tier": "Tier 2",
+      "percentile_label": "75th–90th pct",
+      "description": "Structured endurance or multi-sport training 3–6x/wk, 3–8 h/wk, local/club level (McKay Tier 2)."
+    },
+    {
+      "id": "competitive",
+      "label": "Well-Trained / Competitive",
+      "short": "Competitive",
+      "mckay_tier": "Tier 3",
+      "percentile_label": "90th–95th pct",
+      "description": "High structured volume 8–15 h/wk, competitive age-group / regional / Cat 2–3 standard (McKay Tier 3)."
+    },
+    {
+      "id": "elite",
+      "label": "Elite / Pro",
+      "short": "Elite",
+      "mckay_tier": "Tier 4–5",
+      "percentile_label": ">95th pct",
+      "description": "National/international elite or world-class endurance benchmarks (McKay Tier 4–5)."
+    }
+  ],
+  "masters_age_factors": {
+    "20-29": 1.0,
+    "30-39": 0.99,
+    "40-49": 0.95,
+    "50-59": 0.89,
+    "60-69": 0.81,
+    "70-79": 0.72
+  },
+  "metrics": {
+    "vo2max": {
+      "label": "VO2max",
+      "unit": "mL/kg/min",
+      "higher_is_better": true,
+      "source": "FRIEND Registry 2022 Update (Kaminsky LA et al., Mayo Clinic Proceedings 2022; direct CPET gas analysis, U.S. adults aged 20–79).",
+      "note": "Garmin estimates VO2max from running pace/HR or cycling power/HR; values track trends well when HRMax and weight are accurate.",
+      "cuts_desc": "[p10, p25, p50 (Average), p75 (Active), p90 (Trained), p95 (Competitive), elite_ref]",
+      "by_sex": {
+        "male": {
+          "20-29": [28.6, 38.5, 46.5, 54.2, 58.6, 63.4, 72.0],
+          "30-39": [24.9, 33.0, 39.7, 46.9, 55.5, 60.1, 69.0],
+          "40-49": [22.1, 29.3, 35.3, 41.9, 50.8, 55.0, 64.0],
+          "50-59": [18.6, 24.1, 29.2, 35.1, 43.4, 47.9, 57.0],
+          "60-69": [15.8, 20.3, 24.6, 29.5, 37.1, 41.0, 50.0],
+          "70-79": [13.6, 16.9, 20.6, 24.0, 29.4, 33.1, 42.0]
+        },
+        "female": {
+          "20-29": [22.5, 30.5, 36.6, 43.1, 49.0, 53.2, 63.0],
+          "30-39": [18.6, 23.4, 28.3, 34.2, 42.1, 46.0, 58.0],
+          "40-49": [17.2, 21.0, 25.7, 30.7, 37.8, 41.2, 53.0],
+          "50-59": [16.5, 18.7, 22.9, 26.6, 32.4, 35.8, 47.0],
+          "60-69": [13.4, 16.0, 19.6, 22.8, 27.3, 30.1, 41.0],
+          "70-79": [12.3, 14.1, 17.2, 19.5, 22.8, 25.0, 35.0]
+        }
+      }
+    },
+    "rhr": {
+      "label": "Overnight Resting HR",
+      "unit": "bpm",
+      "higher_is_better": false,
+      "source": "Quer G et al. (PLOS ONE 2020, n=92,457 wearable cohort) + ACSM/AHA endurance athlete resting HR ranges.",
+      "note": "Wearable overnight RHR runs ~3–5 bpm lower than seated daytime clinic readings. Very low RHR (<40 bpm) is common in elite endurance athletes unless paired with dizziness or fatigue.",
+      "cuts_desc": "[untrained_high, average_upper, average_median, active_ref, trained_ref, competitive_ref, elite_ref] (descending: lower is fitter)",
+      "by_sex": {
+        "male": {
+          "20-29": [76, 69, 63, 57, 51, 45, 39],
+          "30-39": [77, 70, 64, 58, 52, 46, 40],
+          "40-49": [78, 71, 65, 59, 53, 47, 41],
+          "50-59": [79, 72, 66, 60, 54, 48, 42],
+          "60-69": [79, 72, 66, 60, 55, 49, 43],
+          "70-79": [80, 73, 67, 61, 56, 50, 44]
+        },
+        "female": {
+          "20-29": [80, 73, 67, 61, 55, 49, 43],
+          "30-39": [81, 74, 68, 62, 56, 50, 44],
+          "40-49": [81, 74, 68, 62, 56, 50, 44],
+          "50-59": [82, 75, 69, 63, 57, 51, 45],
+          "60-69": [82, 75, 69, 63, 57, 52, 46],
+          "70-79": [82, 75, 69, 63, 58, 53, 47]
+        }
+      }
+    },
+    "hrv": {
+      "label": "Overnight HRV (rMSSD)",
+      "unit": "ms",
+      "higher_is_better": true,
+      "source": "Pooled wearable overnight rMSSD age cohorts (Kubios, Nunan et al. 2010, Altini/Plews athletic datasets).",
+      "note": "Individual genetics cause 2–3x variation between equally healthy athletes. Use population norms only for broad context; your own 7-day vs. 30-day rolling trend is far more important.",
+      "cuts_desc": "[p10, p25, p50 (Average), p75 (Active), p90 (Trained), p95 (Competitive), elite_ref]",
+      "by_sex": {
+        "male": {
+          "20-29": [30, 44, 60, 78, 96, 112, 130],
+          "30-39": [25, 37, 50, 66, 82, 96, 115],
+          "40-49": [20, 30, 41, 54, 68, 82, 98],
+          "50-59": [15, 23, 32, 43, 55, 68, 82],
+          "60-69": [11, 17, 24, 33, 44, 54, 68],
+          "70-79": [9, 13, 19, 26, 35, 44, 56]
+        },
+        "female": {
+          "20-29": [29, 43, 58, 76, 94, 110, 128],
+          "30-39": [24, 36, 49, 65, 80, 95, 112],
+          "40-49": [19, 29, 40, 53, 66, 80, 95],
+          "50-59": [15, 22, 31, 42, 54, 66, 80],
+          "60-69": [11, 17, 24, 33, 43, 53, 66],
+          "70-79": [9, 13, 18, 25, 34, 43, 54]
+        }
+      }
+    },
+    "weekly_hours": {
+      "label": "Weekly Training Volume",
+      "unit": "h/wk",
+      "higher_is_better": true,
+      "source": "McKay AKA et al. (IJSPP 2022, Participant Classification Framework Tiers 0–5) & WHO 2020 Physical Activity Guidelines.",
+      "note": "Total recorded multi-sport training hours per week. Endurance sports (cycling, triathlon) naturally sit higher in hours than high-impact or strength-focused routines.",
+      "cuts_desc": "[sedentary_floor, untrained_top, average_adult, active_who, trained_club, competitive, elite]",
+      "universal": [0.0, 1.0, 2.5, 4.5, 8.0, 14.0, 22.0]
+    },
+    "sleep_h": {
+      "label": "Overnight Sleep Duration",
+      "unit": "h/night",
+      "higher_is_better": true,
+      "source": "Walsh NP et al. (Br J Sports Med 2021 athlete sleep consensus) & AASM/NSF adult sleep duration guidelines.",
+      "note": "Consistent 7–9 h/night supports immunity and glycogen/tissue recovery; high-volume endurance athletes commonly benefit from 7.5–9+ h.",
+      "cuts_desc": "[short_low, sub_optimal, average_adult, healthy_min, active_good, athlete_target, optimal_hi]",
+      "universal": [5.5, 6.2, 6.8, 7.2, 7.7, 8.2, 9.0]
+    },
+    "running_pace_s_per_km": {
+      "label": "Typical Running Pace (Age-Graded)",
+      "unit": "min/km",
+      "higher_is_better": false,
+      "source": "World Masters Athletics (WMA) age-grading curves combined with recreational-to-elite 10K/aerobic training pace distributions.",
+      "note": "Median pace across recorded runs ≥3 km compared against age- and sex-adjusted aerobic/10K pace brackets (note: easy Z2 runs are intentionally slower than race pace!).",
+      "cuts_desc": "[untrained_slow, beginner, average_rec, active_club, trained, competitive, elite] in s/km at age 20-29; divided by masters_age_factor for older age groups",
+      "base_20_29": {
+        "male": [465, 420, 375, 330, 290, 245, 200],
+        "female": [510, 460, 410, 360, 315, 270, 225]
+      }
+    }
+  },
+  "cycling_power_profile": {
+    "source": "Coggan A & Allen H (Training and Racing with a Power Meter, 3rd ed.) with Masters age-scaling for ages 40+.",
+    "note": "Power-to-weight ratios (W/kg) across 5s (sprint), 1m (anaerobic), 5m (VO2max), and eFTP (0.95 × best 20m power). Enter your body weight in kg for accurate W/kg placement.",
+    "tiers": [
+      {"id": "untrained", "label": "Untrained"},
+      {"id": "average", "label": "Fair / Novice (Cat 5)"},
+      {"id": "active", "label": "Moderate (Cat 4)"},
+      {"id": "trained", "label": "Good (Cat 3)"},
+      {"id": "competitive", "label": "Very Good / Excellent (Cat 1–2)"},
+      {"id": "elite", "label": "Exceptional / World Class"}
+    ],
+    "durations": ["5s", "1m", "5m", "eftp"],
+    "duration_labels": {
+      "5s": "5s Sprint",
+      "1m": "1m Anaerobic",
+      "5m": "5m VO2max",
+      "eftp": "eFTP (95% 20m)"
+    },
+    "by_sex": {
+      "male": {
+        "5s": [10.08, 13.04, 14.81, 16.59, 18.66, 22.22, 24.00],
+        "1m": [5.64, 6.79, 7.48, 8.17, 8.97, 10.35, 11.04],
+        "5m": [2.33, 3.36, 3.98, 4.60, 5.33, 6.57, 7.19],
+        "eftp": [1.86, 2.75, 3.29, 3.82, 4.44, 5.51, 6.04]
+      },
+      "female": {
+        "5s": [8.43, 10.58, 11.88, 13.17, 14.68, 17.26, 19.42],
+        "1m": [4.67, 5.57, 6.12, 6.66, 7.30, 8.38, 8.93],
+        "5m": [1.88, 2.83, 3.40, 3.98, 4.64, 5.79, 6.36],
+        "eftp": [1.50, 2.32, 2.82, 3.31, 3.88, 4.87, 5.36]
+      }
+    }
+  }
+}

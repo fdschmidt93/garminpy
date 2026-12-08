@@ -1,0 +1,312 @@
+[
+  {
+    "id": "hrv",
+    "term": "HRV",
+    "aliases": ["heart rate variability", "lnRMSSD", "rMSSD", "RMSSD"],
+    "category": "Recovery",
+    "case_sensitive_aliases": ["HRV", "rMSSD", "RMSSD", "lnRMSSD"],
+    "beginner": "Tiny natural differences in time between each heartbeat while you sleep. A higher or steady 7-day average usually means your body is rested and adapting well.",
+    "intermediate": "Beat-to-beat variation (measured overnight as rMSSD in ms) reflecting parasympathetic nervous system tone. Watch the 7-day average against your 30-day baseline rather than reacting to a single night.",
+    "expert": "Vagal-mediated beat-to-beat interval variance (overnight rMSSD / lnRMSSD). Interpret via 7-day rolling mean and coefficient of variation (CV) relative to the individual 30-day smallest worthwhile change (SWC ≈ 0.5×SD; Plews et al., Buchheit)."
+  },
+  {
+    "id": "rhr",
+    "term": "Resting HR",
+    "aliases": ["RHR", "resting heart rate"],
+    "category": "Recovery",
+    "case_sensitive_aliases": ["RHR"],
+    "beginner": "Your lowest heart rate while sleeping. A steady or slowly dropping number means a stronger heart; several nights in a row that are 4+ beats higher can signal fatigue, stress, or coming down with something.",
+    "intermediate": "Lowest overnight heart rate (bpm). A sustained rise (+3–5 bpm for ≥2 nights) paired with suppressed HRV is a reliable early warning of accumulated fatigue, alcohol/heat stress, or illness.",
+    "expert": "Overnight nadir heart rate reflecting cardiac stroke volume and autonomic balance. Multi-day elevation (>1 SWC) coupled with depressed lnRMSSD strongly discriminates systemic maladaptation or acute infection from normal training noise."
+  },
+  {
+    "id": "body_battery",
+    "term": "Body Battery",
+    "aliases": ["body battery"],
+    "category": "Recovery",
+    "beginner": "Garmin's 0–100 daily energy score that recharges during restful sleep and drains during workouts and stressful periods.",
+    "intermediate": "Composite Garmin readiness estimate (0–100) derived from HRV, stress, sleep, and activity load. Useful as a quick recovery trend check alongside objective HRV and RHR.",
+    "expert": "Proprietary Firstbeat autonomic-energy index integrating HRV-derived sympathetic/parasympathetic balance, sleep architecture, and EPOC-estimated workout drain. Treat as a secondary summary behind raw overnight HRV/RHR."
+  },
+  {
+    "id": "training_readiness",
+    "term": "Training Readiness",
+    "aliases": ["readiness score"],
+    "category": "Recovery",
+    "beginner": "A 0–100 score estimating how ready your body is for a harder workout today based on sleep, recovery time, and stress.",
+    "intermediate": "Garmin multi-factor score combining recent sleep, recovery time, HRV status, acute load, and stress history to guide whether to push intensity or keep a day easy.",
+    "expert": "Composite readiness heuristic weighting sleep history, acute training load, HRV status, and Firstbeat recovery time. Helpful for day-to-day triage, though individual sub-metrics (HRV, RHR, sleep duration) remain primary."
+  },
+  {
+    "id": "eftp",
+    "term": "eFTP",
+    "aliases": ["FTP", "Functional Threshold Power", "functional threshold power"],
+    "category": "Cycling Power",
+    "case_sensitive_aliases": ["eFTP", "FTP"],
+    "beginner": "The highest cycling power (in watts) you could hold at a steady all-out effort for about an hour. It sets your cycling training zones.",
+    "intermediate": "Estimated Functional Threshold Power — commonly estimated as 95% of your best 20-minute power. Anchors cycling power zones (Z1–Z7) and Intensity Factor (IF).",
+    "expert": "Functional Threshold Power (heuristic proxy for Maximal Lactate Steady State / Critical Power, typically estimated as 0.95 × MMP20 when a prior anaerobic depletion effort is included; Coggan). Uncalibrated FTP distorts IF, TSS, and power zone distributions."
+  },
+  {
+    "id": "np",
+    "term": "Normalized Power",
+    "aliases": ["NP", "Norm Power"],
+    "category": "Cycling Power",
+    "case_sensitive_aliases": ["NP"],
+    "beginner": "A smarter average cycling power that accounts for hills, wind, and surges — because hard bursts cost your legs more than cruising at the exact same average speed.",
+    "intermediate": "Physiologically weighted power (watts) reflecting the true metabolic cost of variable-terrain rides like gravel or rolling climbs, where simple average power underestimates effort.",
+    "expert": "Fourth-power weighted moving average of 30-second rolling power: (mean(P30s^4))^0.25 (Coggan). Captures the non-linear glycogenolytic and lactate cost of stochastic pacing compared with arithmetic mean power."
+  },
+  {
+    "id": "if",
+    "term": "Intensity Factor",
+    "aliases": ["IF"],
+    "category": "Cycling Power",
+    "case_sensitive_aliases": ["IF"],
+    "beginner": "How hard a ride was compared to your all-out 1-hour effort. Easy endurance rides are around 0.60–0.75; hard race-like efforts approach 0.85–1.00.",
+    "intermediate": "Ratio of Normalized Power to FTP (NP / FTP). Easy rides sit around 0.55–0.75, tempo/gravel endurance 0.75–0.85, and threshold efforts 0.90–1.00. Requires an accurate FTP setting.",
+    "expert": "Dimensionless relative intensity ratio (IF = NP / FTP). Values >1.05 are only sustainable <1 h; systematically depressed IF on hard rides flags an overestimated device FTP setting."
+  },
+  {
+    "id": "vi",
+    "term": "Variability Index",
+    "aliases": ["VI"],
+    "category": "Cycling Power",
+    "case_sensitive_aliases": ["VI"],
+    "beginner": "Shows how smooth vs. surge-heavy your pedaling was. Near 1.00 is super steady (like a flat road ride); 1.20+ means lots of punchy climbs, corners, or coasting (typical for gravel and MTB).",
+    "intermediate": "Ratio of Normalized Power to Average Power (NP / Avg Power). Road time trials sit around 1.02–1.05, rolling road rides 1.06–1.12, and technical gravel/MTB rides commonly 1.15–1.35+.",
+    "expert": "Stochasticity metric (VI = NP / P_avg). Elevated VI (>1.15) reflects frequent high-torque surges interspersed with coasting, increasing fast-twitch recruitment and glycogen cost relative to mean power and widening the gap between HR and power zone distributions."
+  },
+  {
+    "id": "ef",
+    "term": "Efficiency Factor",
+    "aliases": ["EF", "aerobic efficiency", "W/bpm"],
+    "category": "Aerobic Fitness",
+    "case_sensitive_aliases": ["EF"],
+    "beginner": "How much output (power or speed) you get for every heartbeat. When this number climbs over weeks on similar routes, your aerobic engine is getting stronger.",
+    "intermediate": "Aerobic output per heartbeat — NP ÷ Avg HR (W/bpm) in cycling, or speed ÷ HR in running. Rising EF at similar intensity/conditions signals improving aerobic fitness.",
+    "expert": "Internal-to-external load ratio (cycling: NP / HR_avg in W/bpm; running: GAP speed / HR_avg). Track across matched intensity bands and durations to isolate true mitochondrial/stroke-volume gains from thermal or pacing drift."
+  },
+  {
+    "id": "decoupling",
+    "term": "Aerobic Decoupling",
+    "aliases": ["Pw:Hr", "Pa:Hr", "cardiac drift", "decoupling"],
+    "category": "Durability",
+    "case_sensitive_aliases": ["Pw:Hr", "Pa:Hr"],
+    "beginner": "Measures whether your heart rate creeps up in the second half of a long workout even when you aren't going faster. Under 5% means strong stamina; over 10% means your legs or fueling started fading.",
+    "intermediate": "First-half vs. second-half drop in Efficiency Factor (Pw:Hr in cycling, Pa:Hr in running). Under 5% indicates solid aerobic durability at that duration; 5–10% signals moderate drift; >10% points to fatigue, heat, or under-fueling.",
+    "expert": "First-to-second-half Efficiency Factor decline: ((EF1 − EF2) / EF1) × 100 (Friel; Maunder et al. 2021; Jones & Kirby 2025). Quantifies physiological durability/resilience under sustained work; confounders include steep terrain asymmetry, heat stress, and dehydration."
+  },
+  {
+    "id": "durability",
+    "term": "Durability",
+    "aliases": ["physiological resilience", "resilience"],
+    "category": "Durability",
+    "beginner": "Your ability to hold good form, pace, and steady heart rate late into a long ride or run — not just feeling strong in the first 30 minutes.",
+    "intermediate": "How well your aerobic efficiency and power/pace hold up after 1.5–4+ hours of work (low cardiac drift and minimal late-session fade).",
+    "expert": "Physiological resilience (Maunder et al. 2021; Jones & Kirby 2025): resistance to rightward/downward shifts in the power-duration relationship, LT1/LT2, and gross efficiency after accumulated kilojoules of work."
+  },
+  {
+    "id": "vo2max",
+    "term": "VO2max",
+    "aliases": ["VO₂max", "VO2 max"],
+    "category": "Aerobic Fitness",
+    "beginner": "The maximum amount of oxygen your body can use during hard exercise — basically the size of your aerobic engine.",
+    "intermediate": "Maximal oxygen uptake (mL/kg/min), estimated by Garmin from pace/power-to-HR relationships. Strong indicator of aerobic ceiling; responds best to consistent aerobic volume plus periodic high-intensity intervals.",
+    "expert": "Maximal rate of oxygen consumption (mL·kg⁻¹·min⁻¹; Fick equation: Q_max × a-vO2_diff). Garmin's Firstbeat estimate tracks directional trends well when GPS/power and HRMax are accurate, but shifts with heat, altitude, and body-mass settings."
+  },
+  {
+    "id": "acwr",
+    "term": "ACWR",
+    "aliases": ["acute:chronic", "acute-to-chronic", "load ratio"],
+    "category": "Training Load",
+    "case_sensitive_aliases": ["ACWR"],
+    "beginner": "Compares how much you trained in the last week against your usual past month. Big jumps mean you stepped up quickly, though single-session spikes matter even more for injury risk.",
+    "intermediate": "Acute-to-Chronic Workload Ratio (7-day vs. 28-day load). Useful as a rough volume guardrail (~0.8–1.3), but modern research shows single-session spikes matter more for overuse injuries.",
+    "expert": "Acute:Chronic Workload Ratio (coupled 7d:28d or EWMA). Treat only as a secondary guardrail — mathematical coupling and poor causal predictive validity for injury are well documented (Impellizzeri et al. 2020; Frandsen et al. 2025)."
+  },
+  {
+    "id": "single_session_spike",
+    "term": "110% Rule",
+    "aliases": ["single-session spike", "single-session spikes"],
+    "category": "Training Load",
+    "beginner": "A simple safety guideline: avoid jumping your longest run or hike by more than about 10% over your longest session from the past month so tendons and joints have time to adapt.",
+    "intermediate": "Progressive-load guardrail keeping any single run within ~110% of your longest run in the previous 30 days. Large single-session jumps carry a much higher overuse-injury hazard than gradual weekly volume changes.",
+    "expert": "Evidence-based mechanical progression guardrail derived from Frandsen et al. (2025, Br J Sports Med, n=5,205): single-session distance jumps >10–30% above the prior-30-day maximum significantly elevate running-related injury hazard ratios independent of ACWR."
+  },
+  {
+    "id": "mechanical_load",
+    "term": "Mechanical Load",
+    "aliases": ["tendon load", "impact load", "tissue remodeling"],
+    "category": "Training Load",
+    "beginner": "The physical pounding on your muscles, tendons, and bones (high in running and steep descents, low in cycling). Your lungs get fitter faster than your tendons do.",
+    "intermediate": "Structural impact and eccentric force on tendons, joints, and bone — distinct from heart/lung effort. Running and downhill hiking create high mechanical load with a 48–72 h tendon recovery window; cycling is low-impact.",
+    "expert": "External musculoskeletal/tendon strain vs. internal cardiovascular stress. Collagen synthesis lags net degradation for ~36–72 h post-impact loading (Magnusson & Kjaer), creating cardiovascular-mechanical dissociation when transitioning from cycling/skiing into running."
+  },
+  {
+    "id": "tid",
+    "term": "Intensity Distribution",
+    "aliases": ["TID", "polarized", "pyramidal", "80/20", "grey zone"],
+    "category": "Training Structure",
+    "case_sensitive_aliases": ["TID"],
+    "beginner": "The mix of easy, medium, and hard training. Most successful endurance athletes keep roughly 80% of their time comfortably easy so they arrive fresh enough to go truly hard on key days.",
+    "intermediate": "Training Intensity Distribution (TID): time across low (Z1–Z2), moderate (Z3), and high (Z4–Z5) domains. Polarized (~80% easy, <5% mid, ~15–20% hard) and pyramidal (~75–80% easy, ~15% tempo, ~5–10% hard) outperform 'grey-zone' (too much Z3) fatigue.",
+    "expert": "Three-zone Training Intensity Distribution anchored at LT1/VT1 and LT2/VT2 (Seiler 2010; Casado et al. 2022). Both pyramidal and polarized distributions maximize mitochondrial/capillary volume while limiting autonomic and glycogen depletion associated with chronic threshold/Z3 clustering."
+  },
+  {
+    "id": "zone2",
+    "term": "Zone 2",
+    "aliases": ["Z2", "Z1–Z2", "Z1-Z2", "aerobic base", "easy aerobic"],
+    "category": "Training Zones",
+    "case_sensitive_aliases": ["Z2", "Z1–Z2", "Z1-Z2"],
+    "beginner": "Conversational, comfortable endurance effort where you can speak in full sentences. It quietly builds stamina and fat-burning efficiency with very little wear and tear.",
+    "intermediate": "Low-intensity aerobic domain below the first ventilatory/lactate threshold (LT1). Builds mitochondrial density, capillarization, and fat oxidation while preserving recovery for hard sessions.",
+    "expert": "Sub-LT1 / sub-VT1 endurance domain (~55–75% FTP or ~65–78% HRmax, typically <2 mmol/L lactate). Maximizes Type I fiber mitochondrial biogenesis (PGC-1α) and peripheral capillary density with minimal sympathetic disruption."
+  },
+  {
+    "id": "threshold",
+    "term": "Threshold",
+    "aliases": ["LT1", "LT2", "VT1", "VT2", "lactate threshold", "Zone 4", "Z4"],
+    "category": "Training Zones",
+    "case_sensitive_aliases": ["LT1", "LT2", "VT1", "VT2", "Z4"],
+    "beginner": "The 'comfortably hard' borderline pace or power where breathing deepens and lactate starts building faster than your body can clear it.",
+    "intermediate": "LT1 (aerobic threshold, top of Z2) marks the first rise in blood lactate; LT2 (anaerobic/lactate threshold, Z4) is the highest steady intensity sustainable for ~40–60 minutes.",
+    "expert": "Biphasic metabolic turnpoints: LT1/VT1 (~1.5–2.0 mmol/L, transition from moderate to heavy domain) and LT2/VT2/MLSS (~3.5–4.5 mmol/L, boundary between heavy and severe intensity domains)."
+  },
+  {
+    "id": "tempo",
+    "term": "Zone 3 / Tempo",
+    "aliases": ["Z3", "Zone 3", "sweet spot"],
+    "category": "Training Zones",
+    "case_sensitive_aliases": ["Z3"],
+    "beginner": "A medium-hard 'in-between' effort — harder than easy cruising, easier than race pace. Great in planned doses, but doing it every day can leave you tired without making you faster.",
+    "intermediate": "Moderate/heavy intensity between LT1 and LT2 (76–90% FTP; Sweet Spot ~88–93% FTP). Productive for gravel/endurance muscular stamina when intentional, but chronic unplanned Z3 work crowds out recovery.",
+    "expert": "Lower-to-mid heavy intensity domain (between LT1 and LT2). Delivers strong aerobic-muscular stimulus per hour (especially sweet spot 88–94% FTP), but carries disproportionate glycogen and autonomic cost compared with sub-LT1 volume."
+  },
+  {
+    "id": "hr_at_ref",
+    "term": "HR @ Ref Pace",
+    "aliases": ["HR@ref", "normalised HR", "normalized HR", "hr_at_ref_bpm"],
+    "category": "Running",
+    "beginner": "Your heart rate at one fixed benchmark running pace. A lower number over time means your heart needs fewer beats to hold the exact same speed — a clean sign of getting fitter.",
+    "intermediate": "Heart rate interpolated at your fixed reference running pace (e.g. 5:50 /km) during steady, artifact-free segments. Controls for day-to-day pace differences; lower bpm = fitter.",
+    "expert": "Steady-state, grade- and pace-controlled heart rate at fixed reference velocity (excluding warm-up, stops, and optical PPG artifacts). Provides an unbiased longitudinal internal-load proxy for aerobic economy."
+  },
+  {
+    "id": "critical_speed",
+    "term": "Critical Speed",
+    "aliases": ["CS", "D'"],
+    "category": "Running",
+    "case_sensitive_aliases": ["CS", "D'"],
+    "beginner": "Critical Speed is the fastest running speed you can hold steadily using aerobic energy; D' is your limited 'sprint battery' above that speed.",
+    "intermediate": "Critical Speed (CS) marks the heavy-to-severe physiological boundary (~30–50 min race pace), while D' (meters) quantifies finite anaerobic work capacity above CS.",
+    "expert": "Asymptote (CS) and curvature constant (D') of the hyperbolic speed-duration model (Jones et al. 2019). CS closely defines the highest metabolic rate achieving VO2 steady state; D' represents finite supra-CS work capacity."
+  },
+  {
+    "id": "cadence",
+    "term": "Cadence",
+    "aliases": ["rpm", "spm", "grinding", "low-cadence", "high-torque"],
+    "category": "Biomechanics",
+    "beginner": "How fast your feet turn over — pedal revolutions per minute (rpm) on a bike, or steps per minute (spm) when running. Slightly quicker, lighter turnover reduces joint strain.",
+    "intermediate": "Pedal turnover (rpm; typical endurance cycling 80–95 rpm, steeper gravel climbs 70–85 rpm) or running step rate (spm; often 165–185 spm). Very low cycling cadence (<70 rpm) increases knee/quad torque.",
+    "expert": "Neuromuscular movement frequency. Low cycling cadence (<70 rpm) elevates peak crank torque, intramuscular occlusion, and Type II recruitment; higher cadence (~80–90 rpm) shifts demand slightly toward central cardiovascular cost while sparing peripheral neuromuscular fatigue."
+  },
+  {
+    "id": "gct",
+    "term": "Ground Contact Time",
+    "aliases": ["GCT", "stride length"],
+    "category": "Biomechanics",
+    "case_sensitive_aliases": ["GCT"],
+    "beginner": "How many milliseconds each foot stays on the ground per running step. Shorter, springier contact usually goes hand-in-hand with lighter, more efficient running.",
+    "intermediate": "Foot-ground contact duration per step (ms; recreational endurance runners typically 220–270 ms, faster/stiffer runners <210 ms). Changes alongside speed, fatigue, and leg spring stiffness.",
+    "expert": "Stance-phase duration (ms) reflecting vertical stiffness and elastic recoil. Increases with neuromuscular fatigue and slower velocity; interpret relative to running speed rather than in isolation."
+  },
+  {
+    "id": "vam",
+    "term": "VAM",
+    "aliases": ["vertical ascent rate", "climbing rate"],
+    "category": "Climbing & Alpine",
+    "case_sensitive_aliases": ["VAM"],
+    "beginner": "How many vertical meters you climb per hour — a clean way to measure uphill speed on hikes, ski tours, or steep cycling climbs.",
+    "intermediate": "Velocità Ascensionale Media (vertical meters climbed per hour, m/h). Useful for comparing sustained climbs across cycling, trail running, hiking, and ski touring.",
+    "expert": "Mean vertical ascent velocity (m·h⁻¹). On steep gradients (>7–8%) where aerodynamic drag is negligible, cycling VAM scales nearly linearly with relative power (W/kg)."
+  },
+  {
+    "id": "grit_flow",
+    "term": "Grit & Flow",
+    "aliases": ["Grit", "Flow", "Garmin Grit", "Garmin Flow"],
+    "category": "Off-Road Cycling",
+    "case_sensitive_aliases": ["Grit", "Flow"],
+    "beginner": "Garmin's trail scores for gravel and mountain biking: Grit rates how rough and steep the trail is (higher = tougher); Flow rates how smoothly you rode it (lower = smoother, less braking).",
+    "intermediate": "Off-road trail telemetry: Grit aggregates gradient, cornering, and surface roughness (higher = harder terrain); Flow measures speed consistency through turns and bumps (lower score = smoother momentum).",
+    "expert": "Garmin accelerometer/GPS terrain indices: Grit quantifies cumulative mechanical/technical difficulty (elevation changes + turn angle/vibration); Flow tracks deceleration variance across trail features (lower = superior line choice and momentum conservation)."
+  },
+  {
+    "id": "training_effect",
+    "term": "Training Effect",
+    "aliases": ["Aerobic TE", "Anaerobic TE", "TE"],
+    "category": "Training Load",
+    "case_sensitive_aliases": ["TE"],
+    "beginner": "A 0–5 score showing how much a workout nudged your endurance (Aerobic) or sprint/power (Anaerobic) fitness. 2–3 maintains or builds smoothly; 4–5 is a big, tiring push.",
+    "intermediate": "Firstbeat 0.0–5.0 stimulus score split into Aerobic TE (endurance/VO2max) and Anaerobic TE (high-power repeats/sprints). 2.0–2.9 maintaining, 3.0–3.9 improving, 4.0–4.9 highly improving, 5.0 overreaching.",
+    "expert": "EPOC-modeled session stimulus (0–5 scale) separating sustained oxidative demand (Aerobic TE) from repeated supra-threshold glycolytic/phosphagen surges (Anaerobic TE)."
+  },
+  {
+    "id": "respiration",
+    "term": "Respiration Rate",
+    "aliases": ["brpm", "breaths/min", "ventilatory"],
+    "category": "Physiology",
+    "beginner": "How many breaths you take per minute during exercise. Faster breathing is a natural sign that your effort has crossed from easy into medium-hard or threshold work.",
+    "intermediate": "Breathing frequency (breaths/min, brpm) derived from HRV/chest-strap signals. Inflects sharply at the first and second ventilatory thresholds (VT1 ~28–32 brpm, VT2 ~38–45+ brpm).",
+    "expert": "Exercise ventilatory frequency (fR, brpm; Nicolò et al. 2017). Closely tracks central command and perceived exertion (RPE) across metabolic domains, offering an internal-load cross-check when HR lags or suffers PPG artifacts."
+  },
+  {
+    "id": "ppg_artifacts",
+    "term": "Optical PPG Artifacts",
+    "aliases": ["PPG", "cadence lock", "optical HR", "wrist HR"],
+    "category": "Data Quality",
+    "case_sensitive_aliases": ["PPG"],
+    "beginner": "Wrist heart-rate watches shine light through your skin, so cold weather, bumpy gravel trails, or loose straps can briefly confuse the reading or make it lock onto your step rhythm.",
+    "intermediate": "Wrist optical photoplethysmography (PPG) errors caused by cold vasoconstriction, trail vibration (gravel/MTB), or running cadence lock. A chest strap eliminates most of these spikes.",
+    "expert": "Motion-induced photoplethysmography (PPG) signal-to-noise degradation, peripheral vasoconstriction in cold (<8 °C), and periodic harmonic locking to stride cadence. Always audit high-HR anomalies before interpreting intensity or decoupling."
+  },
+  {
+    "id": "concurrent_training",
+    "term": "Concurrent Training",
+    "aliases": ["interference effect", "RFD"],
+    "category": "Strength & Cross-Training",
+    "case_sensitive_aliases": ["RFD"],
+    "beginner": "Combining strength workouts with endurance sports like running or cycling. Leaving a few hours (or separate days) between hard cardio and heavy lifting helps you get the best of both.",
+    "intermediate": "Pairing strength/power training with endurance volume. Meta-analyses show minimal strength loss when properly spaced (≥3–6 h or separate days), while explosive power (RFD) is most sensitive to same-session fatigue.",
+    "expert": "Simultaneous endurance and resistance training (Schumann et al. 2022 Sports Med meta-analysis). Maximal strength and hypertrophy remain largely preserved, whereas explosive rate of force development (RFD) exhibits interference if heavy/ballistic strength closely follows exhaustive endurance work (<3–6 h)."
+  },
+  {
+    "id": "sleep_recovery",
+    "term": "Sleep Consistency",
+    "aliases": ["sleep debt", "sleep duration"],
+    "category": "Recovery",
+    "beginner": "Getting enough sleep (usually 7–9 hours) on a regular schedule is the single strongest recovery tool — it repairs muscles, boosts immunity, and locks in fitness gains.",
+    "intermediate": "Total sleep time and bedtime regularity. Regularly dipping below 7 h/night increases illness risk, blunts glycogen restoration, and suppresses HRV recovery (Walsh et al. 2021).",
+    "expert": "Sleep duration and circadian regularity (Walsh et al. 2021 BJSM consensus). Chronic sleep restriction (<7 h) impairs slow-wave GH secretion, immune defense, and cognitive reaction time; wearable sleep-stage breakdowns remain less accurate than total duration."
+  },
+  {
+    "id": "power_zones",
+    "term": "Power Zones (Z1–Z7)",
+    "aliases": ["Power Z1", "Power Z2", "Power Z3", "Power Z4", "Z1–Z7", "Z1-Z7"],
+    "category": "Cycling Power",
+    "case_sensitive_aliases": ["Z1–Z7", "Z1-Z7"],
+    "beginner": "Seven cycling effort bands based on your pedal watts — from Z1 easy spinning/coasting up to Z7 all-out sprinting.",
+    "intermediate": "Coggan 7-zone cycling power model anchored to FTP: Z1 Active Recovery (<55%), Z2 Endurance (56–75%), Z3 Tempo (76–90%), Z4 Threshold (91–105%), Z5 VO2max (106–120%), Z6 Anaerobic (121–150%), Z7 Neuromuscular (>150%).",
+    "expert": "Coggan 7-zone external-load taxonomy anchored to FTP. On technical gravel/MTB rides with high VI and coasting, raw Power Z1 inflates dramatically even when cardiovascular HR stays in Z2–Z3; always interpret alongside HR zones and verify FTP calibration."
+  },
+  {
+    "id": "training_load",
+    "term": "Training Load",
+    "aliases": ["EPOC", "TSS"],
+    "category": "Training Load",
+    "case_sensitive_aliases": ["EPOC", "TSS"],
+    "beginner": "A single number measuring how much total stress a workout put on your body — combining both how long and how hard you went.",
+    "intermediate": "Garmin's EPOC-based internal session load (or power-based TSS in cycling). Lets you compare overall cardiovascular strain across different sports like running, cycling, hiking, and skiing.",
+    "expert": "Excess Post-Exercise Oxygen Consumption (EPOC) modeled internal cardiovascular load (Firstbeat) vs. external power-based Training Stress Score (TSS = (s × NP × IF) / (FTP × 3600) × 100). Captures systemic stress well but underweights localized eccentric/impact load."
+  }
+]
