@@ -99,23 +99,118 @@ views.overview=function(h){
     var avgCad=mean(acts.map(function(a){return a.avg_cadence;}));
     var avgResp=mean(acts.map(function(a){return a.avg_respiration_brpm;}));
     var avgDec=mean(acts.map(function(a){return a.decoupling_pct;}));
+    var avgHr=mean(acts.map(function(a){return a.avg_hr_bpm;}));
+    var maxHr=maxOf(acts.map(function(a){return a.max_hr_bpm;}));
+    var avgAerTe=mean(acts.map(function(a){return a.aerobic_te;}));
+    var avgAnaTe=mean(acts.map(function(a){return a.anaerobic_te;}));
+    var avgLoad=mean(acts.map(function(a){return a.training_load;}));
+    var avgBB=mean(acts.map(function(a){return a.body_battery_delta;}));
+    var totCal=sumOf(acts.map(function(a){return a.calories;}));
+    var totDur=sumOf(acts.map(function(a){return a.duration_s;}));
+    var totDist=sumOf(acts.map(function(a){return a.distance_km;}));
+    var totAsc=sumOf(acts.map(function(a){return a.elevation_gain_m;}));
+    var avgSpd=mean(acts.map(function(a){return a.speed_kmh;}));
+    var avgStride=mean(acts.map(function(a){return a.avg_stride_cm;}));
+    var avgGct=mean(acts.map(function(a){return a.avg_gct_ms;}));
+    var minTemp=maxOf(acts.map(function(a){return isn(a.temp_min_c)?-a.temp_min_c:null;}));
+    if(minTemp!==null)minTemp=-minTemp;
+    var maxTemp=maxOf(acts.map(function(a){return a.temp_max_c;}));
 
-    if(selSport==="cycling"){
+    function pushHr(){
+      if(avgHr!==null)chips.push(["Avg / Peak HR",fx(avgHr,0)+" bpm",maxHr!==null?"max "+fx(maxHr,0)+" bpm":"","Mean heart rate across "+acts.length+" sessions and peak recorded HR.","Heart Rate"]);
+    }
+    function pushTe(){
+      if(avgAerTe!==null)chips.push(["Avg Training Effect",fx(avgAerTe,1)+(avgAnaTe!==null?" / "+fx(avgAnaTe,1):""),avgAnaTe!==null?"aerobic / anaerobic (0–5)":"aerobic (0–5)","Garmin Firstbeat Aerobic / Anaerobic Training Effect (2–3 maintaining, 3–4 improving, 4+ high stimulus).","Training Effect"]);
+    }
+    function pushLoadBB(){
+      if(avgLoad!==null)chips.push(["Avg Session Load",fx(avgLoad,0),avgBB!==null?"BB Δ "+fx(avgBB,0):"", "Mean Garmin EPOC training load per session and average Body Battery drain.","Training Load"]);
+      else if(avgBB!==null)chips.push(["Avg Body Battery Δ",fx(avgBB,0),"per session","Mean Garmin Body Battery energy change per session.","Recovery"]);
+    }
+    function pushTemp(){
+      if(minTemp!==null&&maxTemp!==null)chips.push(["Temp Range",fx(minTemp,0)+"–"+fx(maxTemp,0)+" °C","","Ambient / water temperature range recorded by the Garmin sensor.","Environment"]);
+    }
+    function pushCal(){
+      if(totCal>0)chips.push(["Total Energy",fx(totCal/1000,1)+"k kcal",fx(totCal/acts.length,0)+" kcal/session","Cumulative estimated energy expenditure across selected sessions.","Energy"]);
+    }
+
+    if(selSport==="all"){
+      chips.push(["Total Time",hrs(totDur),acts.length+" sessions · "+sports.length+" sports","Total recorded training time across all sports in the current dataset.","Volume"]);
+      if(totDist>0)chips.push(["Total Distance",fx(totDist,0)+" km",totAsc>0?fx(totAsc,0)+" m↑"+(totDesc>0?" · "+fx(totDesc,0)+" m↓":""):"","Cumulative distance and elevation across all GPS/distance sports.","Volume"]);
+      pushHr();
+      pushTe();
+      pushLoadBB();
+      if(lastVO2)chips.push(["Latest VO2max",fx(lastVO2.vo2max,0),"on "+lastVO2.date+" ("+lastVO2.sport_label+")","Most recent Garmin estimated VO2max (mL/kg/min).","Aerobic Fitness"]);
+      pushCal();
+    }else if(selSport==="cycling"){
       if(best20!==null)chips.push(["Est. FTP (95% 20m)",fx(best20*0.95,0)+" W","20m peak "+fx(best20,0)+" W","Estimated Functional Threshold Power (95% of your best 20-minute power). Anchors cycling power zones and Intensity Factor.","Cycling Power"]);
       if(avgNP!==null)chips.push(["Avg Norm Power",fx(avgNP,0)+" W",avgIF!==null?"IF "+fx(avgIF,2)+(avgVI!==null?" · VI "+fx(avgVI,2):""):"","Average Normalized Power across rides with a power meter. Captures the true metabolic cost of surges and rolling climbs better than raw average watts.","Cycling Power"]);
       if(avgEF!==null)chips.push(["Efficiency (NP/HR)",fx(avgEF,2)+" W/bpm",avgDec!==null?"avg drift "+fx(avgDec,1)+"%":"","Cycling Efficiency Factor (Normalized Power ÷ Avg HR). Higher values over time indicate stronger aerobic fitness; avg drift is Pw:Hr decoupling.","Aerobic Fitness"]);
       if(avgCad!==null)chips.push(["Avg Cadence",fx(avgCad,0)+" rpm",avgResp!==null?"resp "+fx(avgResp,1)+" brpm":"","Mean pedaling revolutions per minute (rpm). Sustained endurance cycling typically sits at 80–95 rpm (70–85 rpm on steep gravel climbs).","Biomechanics"]);
       if(avgGrit!==null)chips.push(["Avg Grit / Flow",fx(avgGrit,1)+" / "+fx(avgFlow,1),totJumps>0?fx(totJumps,0)+" jumps":"","Garmin trail telemetry: higher Grit = rougher/steeper terrain; lower Flow = smoother momentum and cornering.","Off-Road Cycling"]);
       if(lastVO2)chips.push(["Cycling VO2max",fx(lastVO2.vo2max,0),"on "+lastVO2.date,"Latest Garmin estimated maximal oxygen uptake (mL/kg/min) from power-to-HR cycling sessions.","Aerobic Fitness"]);
-    }else if(selSport==="skiing"||selSport==="hiking"){
-      if(maxAlt!==null)chips.push(["Peak Altitude",fx(maxAlt,0)+" m","","Highest GPS/barometric elevation reached across the selected sessions.","Alpine"]);
-      if(totDesc>0)chips.push(["Total Descent",fx(totDesc,0)+" m",sumOf(acts.map(function(a){return a.elevation_gain_m;}))>0?fx(sumOf(acts.map(function(a){return a.elevation_gain_m;})),0)+" m↑":"","Cumulative vertical meters descended — high eccentric load for quads and knees.","Alpine"]);
-      if(avgVam!==null)chips.push(["Avg Climb Rate (VAM)",fx(avgVam,0)+" m/h","","Mean vertical ascent velocity (vertical meters climbed per hour).","Climbing"]);
-      if(maxSpd!==null&&selSport==="skiing")chips.push(["Top Speed",fx(maxSpd,1)+" km/h","","Peak recorded downhill speed across selected ski sessions.","Skiing"]);
+      if(totAsc>0||totDesc>0)chips.push(["Ascent / Descent",fx(totAsc,0)+" m↑",totDesc>0?fx(totDesc,0)+" m↓"+(avgVam!==null?" · VAM "+fx(avgVam,0):""):"","Total climbing, descending, and average vertical ascent rate.","Climbing"]);
+      pushHr();
+      pushTe();
+      pushTemp();
     }else if(selSport==="running"){
       if(avgEF!==null)chips.push(["Power Efficiency",fx(avgEF,2)+" W/bpm",avgNP!==null?"avg NP "+fx(avgNP,0)+" W":"","Running power-to-HR ratio (NP ÷ Avg HR). Higher values at matched effort reflect better aerobic economy.","Running"]);
-      if(avgCad!==null)chips.push(["Avg Cadence",fx(avgCad,0)+" spm",mean(acts.map(function(a){return a.avg_gct_ms;}))!==null?"GCT "+fx(mean(acts.map(function(a){return a.avg_gct_ms;})),0)+" ms":"","Average running steps per minute (spm) and ground contact time (GCT in ms).","Biomechanics"]);
+      if(avgCad!==null)chips.push(["Avg Cadence",fx(avgCad,0)+" spm",(avgGct!==null?"GCT "+fx(avgGct,0)+" ms":"")+(avgStride!==null?(avgGct!==null?" · ":"")+"stride "+fx(avgStride,0)+" cm":""),"Average running steps per minute (spm), ground contact time (ms), and stride length (cm).","Biomechanics"]);
+      if(avgDec!==null)chips.push(["Avg Decoupling",fx(avgDec,1)+"%","lower = more durable","Average first- vs. second-half aerobic drift across steady runs (<5% indicates solid durability).","Durability"]);
       if(lastVO2)chips.push(["Running VO2max",fx(lastVO2.vo2max,0),"on "+lastVO2.date,"Latest Garmin estimated VO2max (mL/kg/min) from running pace-to-HR telemetry.","Aerobic Fitness"]);
+      pushHr();
+      pushTe();
+      pushLoadBB();
+      if(totAsc>0)chips.push(["Total Elevation ↑",fx(totAsc,0)+" m",totDesc>0?fx(totDesc,0)+" m↓":"","Cumulative vertical gain and descent across selected runs.","Climbing"]);
+    }else if(selSport==="skiing"||selSport==="hiking"){
+      if(maxAlt!==null)chips.push(["Peak Altitude",fx(maxAlt,0)+" m","","Highest GPS/barometric elevation reached across the selected sessions.","Alpine"]);
+      if(totDesc>0||totAsc>0)chips.push(["Ascent / Descent",fx(totAsc,0)+" m↑",totDesc>0?fx(totDesc,0)+" m↓":"","Cumulative vertical gain and eccentric downhill descent.","Alpine"]);
+      if(avgVam!==null)chips.push(["Avg Climb Rate (VAM)",fx(avgVam,0)+" m/h","","Mean vertical ascent velocity (vertical meters climbed per hour).","Climbing"]);
+      if(maxSpd!==null&&selSport==="skiing")chips.push(["Top Speed",fx(maxSpd,1)+" km/h","","Peak recorded downhill speed across selected ski sessions.","Skiing"]);
+      if(avgCad!==null&&selSport==="hiking")chips.push(["Avg Cadence",fx(avgCad,0)+" spm",avgStride!==null?"stride "+fx(avgStride,0)+" cm":"","Average hiking step cadence and stride length.","Biomechanics"]);
+      pushHr();
+      pushTe();
+      pushLoadBB();
+      pushTemp();
+    }else if(selSport==="climbing"){
+      pushHr();
+      pushTe();
+      pushLoadBB();
+      if(totAsc>0)chips.push(["Vertical Ascent",fx(totAsc,0)+" m",maxAlt!==null?"max alt "+fx(maxAlt,0)+" m"+(avgVam!==null?" · VAM "+fx(avgVam,0):""):"","Cumulative recorded vertical gain across outdoor/tracked climbs.","Climbing"]);
+      chips.push(["Avg Session Time",hrs(totDur/acts.length),acts.length+" sessions · "+hrs(totDur)+" total","Average and total recorded climbing duration.","Volume"]);
+      pushCal();
+    }else if(selSport==="walking"){
+      if(totDist>0)chips.push(["Total Distance",fx(totDist,1)+" km",avgSpd!==null?"avg "+fx(avgSpd,1)+" km/h":"","Total walking distance and mean speed.","Volume"]);
+      if(totAsc>0)chips.push(["Ascent / Descent",fx(totAsc,0)+" m↑",totDesc>0?fx(totDesc,0)+" m↓":"","Cumulative vertical gain and descent on walks.","Elevation"]);
+      if(avgCad!==null)chips.push(["Avg Cadence",fx(avgCad,0)+" spm",avgStride!==null?"stride "+fx(avgStride,0)+" cm":"","Average walking step rate and stride length.","Biomechanics"]);
+      if(lastVO2)chips.push(["Estimated VO2max",fx(lastVO2.vo2max,0),"on "+lastVO2.date,"Latest Garmin VO2max estimate from brisk walking HR/pace.","Aerobic Fitness"]);
+      pushHr();
+      pushTe();
+      pushLoadBB();
+    }else if(selSport==="diving"){
+      pushHr();
+      pushTemp();
+      chips.push(["Total Dive Time",hrs(totDur),acts.length+" dives · avg "+dur(totDur/acts.length),"Total recorded dive duration across sessions.","Volume"]);
+      pushLoadBB();
+      pushCal();
+    }else if(selSport==="swimming"){
+      if(totDist>0)chips.push(["Total Distance",fx(totDist,2)+" km",avgSpd!==null?"avg "+fx(avgSpd,1)+" km/h":"","Total swim distance and mean speed.","Volume"]);
+      if(avgCad!==null)chips.push(["Stroke Cadence",fx(avgCad,0)+" spm","","Average swimming stroke rate per minute.","Biomechanics"]);
+      pushHr();
+      pushTe();
+      pushLoadBB();
+      pushTemp();
+    }else if(selSport==="mindfulness"){
+      pushHr();
+      if(avgResp!==null)chips.push(["Avg Respiration",fx(avgResp,1)+" brpm","","Average breathing frequency (breaths/min) during mindfulness sessions.","Physiology"]);
+      pushLoadBB();
+      chips.push(["Total Time",hrs(totDur),acts.length+" sessions · avg "+dur(totDur/acts.length),"Total and average mindfulness duration.","Volume"]);
+    }else{
+      pushHr();
+      pushTe();
+      pushLoadBB();
+      if(totDist>0)chips.push(["Total Distance",fx(totDist,1)+" km",totAsc>0?fx(totAsc,0)+" m↑":"","Cumulative distance and elevation.","Volume"]);
+      chips.push(["Avg Session Time",hrs(totDur/acts.length),acts.length+" sessions · "+hrs(totDur)+" total","Average and total session duration.","Volume"]);
+      pushCal();
     }
 
     /* Peak power curve for cycling */
@@ -138,10 +233,47 @@ views.overview=function(h){
       if(Array.isArray(a.hr_zones_s))for(var z=0;z<5;z++)if(isn(a.hr_zones_s[z]))hrZ[z]+=a.hr_zones_s[z];
       if(Array.isArray(a.power_zones_s))for(var pz=0;pz<7;pz++)if(isn(a.power_zones_s[pz]))pwZ[pz]+=a.power_zones_s[pz];
     });
-    var hrBar=zoneBarHtml("Heart rate zones ("+activeSportLabel()+")",hrZ,["Z1 Easy","Z2 Aerobic","Z3 Tempo","Z4 Threshold","Z5 VO2max"],["bar","c3","c7","c2","c5"]);
+    var hrLabels=["Z1 Easy","Z2 Aerobic","Z3 Tempo","Z4 Threshold","Z5 VO2max"];
+    var hrCols=["bar","c3","c7","c2","c5"];
+    var hrBar=zoneBarHtml("Heart rate zones ("+activeSportLabel()+")",hrZ,hrLabels,hrCols);
     var pwBar=selSport==="cycling"?zoneBarHtml("Power zones ("+activeSportLabel()+")",pwZ,["Z1 Rec","Z2 End","Z3 Tempo","Z4 Thr","Z5 VO2","Z6 Ana","Z7 Neuro"],["bar","c3","c6","c7","c2","c5","c4"]):"";
 
-    if(chips.length||pCurve.length||hrBar||pwBar){
+    /* Per-sport (when viewing All sports) or per-subtype (when viewing a sport with >1 subtypes) HR zone breakdown */
+    var hrBreakdownHtml="";
+    var grpMode=selSport==="all"?"sport":(selSub==="all"?"subtype":null);
+    if(grpMode){
+      var zGroups={};
+      acts.forEach(function(a){
+        if(!Array.isArray(a.hr_zones_s))return;
+        var sTot=sumOf(a.hr_zones_s);
+        if(sTot<=0)return;
+        var gk=grpMode==="sport"?a.sport:a.activity_type;
+        var gl=grpMode==="sport"?a.sport_label:a.activity_type_label;
+        var g=zGroups[gk]||(zGroups[gk]={key:gk,sport:a.sport,label:gl,zones:[0,0,0,0,0],tot:0,cnt:0});
+        for(var zi=0;zi<5;zi++)if(isn(a.hr_zones_s[zi]))g.zones[zi]+=a.hr_zones_s[zi];
+        g.tot+=sTot;
+        g.cnt++;
+      });
+      var zList=Object.keys(zGroups).map(function(k){return zGroups[k];}).sort(function(a,b){return b.tot-a.tot;});
+      if(zList.length>1){
+        hrBreakdownHtml='<div style="margin-top:10px"><div class="sub" style="margin:0 0 4px"><b>Heart rate zones by '+(grpMode==="sport"?'sport':'subtype')+'</b> · click any row to focus</div><div class="zrows">'
+          +zList.map(function(g){
+            var easyPct=(g.zones[0]+g.zones[1])/g.tot*100;
+            var segs=g.zones.map(function(v,zi){
+              var pct=v/g.tot*100;
+              if(pct<0.5)return "";
+              return '<div class="zseg" style="width:'+pct.toFixed(1)+'%;background:var(--'+hrCols[zi]+')"'+tipAttrs(g.label+": "+fx(pct,1)+"% ("+hrs(v)+") in "+hrLabels[zi]+".",g.label+" · "+hrLabels[zi],"HR Zone")+'></div>';
+            }).join("");
+            var attr=grpMode==="sport"?('data-sp="'+esc(g.key)+'"'):('data-sub-go="'+esc(g.key)+'"');
+            return '<div class="zrow" '+attr+tipAttrs(g.cnt+" sessions · "+hrs(g.tot)+" in HR zones · "+fx(easyPct,0)+"% in Z1–Z2.",g.label,"HR Zones","Click to focus on "+g.label)+'>'
+              +'<div class="blab"><i style="background:var(--'+sCol(g.sport)+')"></i>'+esc(g.label)+'</div>'
+              +'<div class="zbar">'+segs+'</div>'
+              +'<div class="bval">'+hrs(g.tot)+' · '+fx(easyPct,0)+'% Z1–2</div></div>';
+          }).join("")+'</div></div>';
+      }
+    }
+
+    if(chips.length||pCurve.length||hrBar||pwBar||hrBreakdownHtml){
       html+='<div class="card"><b>'+esc(activeSportLabel())+' telemetry & intensity zones</b>';
       if(chips.length){
         html+='<div class="kmetrics">'+chips.map(function(c){
@@ -154,7 +286,7 @@ views.overview=function(h){
             return '<div class="km" style="min-width:95px"'+tipAttrs(p[2],p[0]+" Peak Power","Power Profile")+'><div class="l">'+esc(p[0])+' peak</div><div class="v">'+esc(p[1])+'</div></div>';
           }).join("")+'</div>';
       }
-      html+=hrBar+pwBar+'</div>';
+      html+=hrBar+hrBreakdownHtml+pwBar+'</div>';
     }
   }
 
@@ -212,6 +344,7 @@ views.overview=function(h){
   h.innerHTML=html;
   [].forEach.call(h.querySelectorAll("[data-bm]"),function(b){b.onclick=function(){ovBarMetric=b.getAttribute("data-bm");render();};});
   [].forEach.call(h.querySelectorAll("[data-sp]"),function(r){r.onclick=function(){selectSport(r.getAttribute("data-sp"),"all");};});
+  [].forEach.call(h.querySelectorAll("[data-sub-go]"),function(r){r.onclick=function(){selectSport(selSport,r.getAttribute("data-sub-go"));};});
   [].forEach.call(h.querySelectorAll("tr.act"),function(tr){tr.onclick=function(){curTab="activities";openId=tr.getAttribute("data-id");syncHash();render();window.scrollTo(0,0);};});
 };
 
