@@ -227,3 +227,38 @@ def test_validate_optional_glossary_and_builtin_glossary():
     assert any("glossary[0].term" in e for e in errs)
     assert any("glossary[0].aliases" in e for e in errs)
     assert any("must define at least one" in e for e in errs)
+
+
+def test_validate_rejects_bad_version_id_and_schema_version():
+    for vid in ("a/b", "x" * 200, "", 5, "../evil"):
+        rep = _sample_report("running")
+        rep["version_id"] = vid
+        assert any("version_id" in e for e in validate_report(rep)), vid
+    rep = _sample_report("running")
+    rep["schema_version"] = 99
+    assert any("schema_version" in e for e in validate_report(rep))
+
+
+def test_coach_save_cli_invalid_version_id_is_clean_error(tmp_path):
+    for vid in ("a/b", "x" * 200):
+        rep = _sample_report("running")
+        rep["version_id"] = vid
+        f = tmp_path / "r.json"
+        f.write_text(json.dumps(rep))
+        res = CliRunner().invoke(cli, ["--data-dir", str(tmp_path), "coach", "save", "running", "-i", str(f)])
+        assert res.exit_code != 0
+        assert "version_id" in res.output and "Traceback" not in res.output
+        assert isinstance(res.exception, SystemExit)
+    rep = _sample_report("running")
+    rep["schema_version"] = 7
+    f.write_text(json.dumps(rep))
+    res = CliRunner().invoke(cli, ["--data-dir", str(tmp_path), "coach", "save", "running", "-i", str(f)])
+    assert res.exit_code != 0 and "schema_version" in res.output
+
+
+def test_version_id_is_stored_normalised(tmp_path):
+    rep = _sample_report("running")
+    rep["version_id"] = "  2026-01-05_MyModel  "
+    path = save_report("running", rep, base=tmp_path)
+    assert path.name == "2026-01-05_mymodel.json"
+    assert json.loads(path.read_text())["version_id"] == "2026-01-05_mymodel"

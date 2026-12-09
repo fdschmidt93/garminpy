@@ -78,3 +78,29 @@ def test_export_bundle_multi_sport(tmp_path):
     b_cyc = export_bundle(tmp_path, activity_type="cycling", from_date=date(2026, 1, 1), to_date=date(2026, 1, 31))
     assert [a["id"] for a in b_cyc["activities"]] == ["2"]
     assert b_cyc["runs"] == []
+
+
+def _patch_summary(base, aid, **extra):
+    p = base / "activities" / "running" / aid / "summary.json"
+    d = json.loads(p.read_text())
+    d.update(extra)
+    p.write_text(json.dumps(d))
+
+
+def test_missing_zone_values_are_null_not_zero(tmp_path):
+    write_activity(tmp_path, "1", duration_s=1800, date="2026-01-10 08:00:00")
+    write_activity(tmp_path, "2", duration_s=1800, date="2026-01-11 08:00:00")
+    write_activity(tmp_path, "3", duration_s=1800, date="2026-01-12 08:00:00")
+    # partial: only Z2 and Z3 reported
+    _patch_summary(tmp_path, "1", hrTimeInZone_2=600.0, hrTimeInZone_3=300.0, powerTimeInZone_4=120.0)
+    # none reported at all
+    _patch_summary(tmp_path, "2")
+    # explicit zeros are real data and are kept
+    _patch_summary(tmp_path, "3", hrTimeInZone_1=0, hrTimeInZone_2=500.0)
+    b = export_bundle(tmp_path, from_date=date(2026, 1, 1), to_date=date(2026, 1, 31))
+    by = {a["id"]: a for a in b["activities"]}
+    assert by["1"]["hr_zones_s"] == [None, 600.0, 300.0, None, None]
+    assert by["1"]["power_zones_s"] == [None, None, None, 120.0, None, None, None]
+    assert by["2"]["hr_zones_s"] is None and by["2"]["power_zones_s"] is None
+    assert by["3"]["hr_zones_s"][0] == 0.0 and by["3"]["hr_zones_s"][1] == 500.0
+    assert by["3"]["hr_zones_s"][2] is None

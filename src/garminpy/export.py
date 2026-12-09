@@ -159,8 +159,9 @@ def export_bundle(base: Path = DEFAULT_DATA_DIR, *, activity_type: str = "all",
         mov_s = _num(a.moving_duration_s, positive=True) or _num(a.duration_s, positive=True)
         egain = _num(a.elevation_gain, positive=True)
         vam = (egain / (mov_s / 3600.0)) if egain and egain >= 50 and mov_s and mov_s >= 600 else None
-        p_zones = [_r(_num(raw.get(f"powerTimeInZone_{z}")), 0) or 0 for z in range(1, 8)]
-        hr_zones = [_r(a.hr_zones_seconds.get(z), 0) or 0 for z in range(1, 6)]
+        # Missing zone values stay null (no data), never 0 s; an all-missing list is null.
+        p_zones = [_r(_num(raw.get(f"powerTimeInZone_{z}")), 0) for z in range(1, 8)]
+        hr_zones = [_r(_num(a.hr_zones_seconds.get(z)), 0) for z in range(1, 6)]
 
         decoup = _r(rep.decoupling_pct) if rep else None
         if decoup is None and sport == "cycling" and avg_p and avg_hr and (a.duration_s or 0) >= 1800:
@@ -212,8 +213,8 @@ def export_bundle(base: Path = DEFAULT_DATA_DIR, *, activity_type: str = "all",
             "jump_count": _r(_num(raw.get("jumpCount"), positive=True), 0),
             "temp_min_c": _r(_num(raw.get("minTemperature")), 0),
             "temp_max_c": _r(_num(raw.get("maxTemperature")), 0),
-            "hr_zones_s": hr_zones if sum(hr_zones) > 0 else None,
-            "power_zones_s": p_zones if sum(p_zones) > 0 else None,
+            "hr_zones_s": hr_zones if sum(v or 0 for v in hr_zones) > 0 else None,
+            "power_zones_s": p_zones if sum(v or 0 for v in p_zones) > 0 else None,
             "hr_at_ref_bpm": (_r(rep.steady.hr_at_ref_bpm)
                               if rep and rep.steady and rep.steady.n_samples >= MIN_STEADY_SAMPLES else None),
             "decoupling_pct": decoup,

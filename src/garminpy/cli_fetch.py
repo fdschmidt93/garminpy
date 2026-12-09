@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, timedelta
+import json
 import random
 import threading
 import time
@@ -12,14 +13,16 @@ from typing import Any, Callable
 import click
 
 from garminpy.activities import store_bucket_for_activity
-from garminpy.cli_common import DATE, data_dir_of, emit, get_authed_client
+from garminpy.cli_common import DATE, data_dir_of, envelope, get_authed_client
 from garminpy.client import clone_client
 from garminpy.metrics import fetch_metric, list_available
 from garminpy.store import MISSING, atomic_write_json, metric_path, read_json, save
 
-DEFAULT_WORKERS = 4
+DEFAULT_WORKERS = 2
+MAX_WORKERS = 4
+DEFAULT_REFRESH_DAYS = 2
 DEFAULT_RETRIES = 4
-DEFAULT_DELAY = 0.2
+DEFAULT_DELAY = 0.75
 RATE_LIMIT_BASE_DELAY = 15.0
 TRANSIENT_BASE_DELAY = 1.0
 MAX_BACKOFF_DELAY = 120.0
@@ -46,6 +49,42 @@ def _garmin_errors() -> tuple[type[BaseException], type[BaseException], type[Bas
 def _status(msg: str) -> None:
     with _STATUS_LOCK:
         click.echo(msg, err=True)
+
+
+def _is_empty_payload(obj: Any) -> bool:
+    """True for payloads carrying no data: None, {}, [], '' or containers of only empty values."""
+    if obj is None or obj == "":
+        return True
+    if isinstance(obj, dict):
+        return all(_is_empty_payload(v) for v in obj.values())
+    if isinstance(obj, (list, tuple)):
+        return all(_is_empty_payload(v) for v in obj)
+    return False
+
+
+def _http_status(exc: BaseException) -> int | None:
+    """HTTP status code from an exception or its __cause__/__context__ chain, if exposed."""
+    seen: set[int] = set()
+    stack: list[BaseException | None] = [exc]
+    while stack:
+        e = stack.pop()
+        if e is None or id(e) in seen:
+            continue
+        seen.add(id(e))
+        for holder in (e, getattr(e, "error", None)):  # garth.GarthHTTPError wraps .error
+            status = getattr(getattr(holder, "response", None), "status_code", None)
+            if isinstance(status, int):
+                return status
+        stack.extend([e.__cause__, e.__context__])
+    return None
+
+
+def _is_permanent_client_error(exc: BaseException) -> bool:
+    """Permanent 4xx (not 408/429) -> don't retry."""
+    status = _http_status(exc)
+    if status is not None:
+        return 400 <= status < 500 and status not in (408, 429)
+    return "API client error (4" in str(exc)
 
 
 class _AbortError(Exception):
@@ -159,7 +198,7 @@ class _FetchPool:
                 _status(f"Rate limited on {label}; backing off {wait_s:.1f}s (retry {attempt}/{self.retries})...")
             except (conn_err, TimeoutError, ConnectionError) as e:
                 # Don't retry permanent 4xx client errors (400/403/404/etc.)
-                if "API client error (4" in str(e) or attempt >= self.retries:
+                if _is_permanent_client_error(e) or attempt >= self.retries:
                     raise
                 backoff = min(MAX_BACKOFF_DELAY, TRANSIENT_BASE_DELAY * (2 ** attempt))
                 wait_s = backoff * random.uniform(0.75, 1.25)
@@ -175,7 +214,8 @@ def _network_options(fn):
         type=click.FloatRange(min=0.0),
         default=DEFAULT_DELAY,
         show_default=True,
-        help="Base jittered delay (seconds) before each request per worker.",
+        help="Base jittered delay (seconds) before each request per worker. "
+             "Raise it for large back-fills.",
     )(fn)
     fn = click.option(
         "--retries",
@@ -187,10 +227,11 @@ def _network_options(fn):
     fn = click.option(
         "--workers",
         "-w",
-        type=click.IntRange(min=1),
+        type=click.IntRange(1, MAX_WORKERS),
         default=DEFAULT_WORKERS,
         show_default=True,
-        help="Number of parallel worker threads.",
+        help="Parallel worker threads (max 4). Garmin's API is unofficial and rate-limits "
+             "aggressively: use --workers 1 for large back-fills.",
     )(fn)
     return fn
 
@@ -206,6 +247,10 @@ def register(root: click.Group) -> None:
     @click.option("--print/--no-print", "do_print", default=False,
                   help="Print fetched data to stdout as one JSON document ({meta, data}).")
     @click.option("--force", is_flag=True, help="Re-download days even if already stored.")
+    @click.option("--refresh-days", type=click.IntRange(min=0), default=DEFAULT_REFRESH_DAYS,
+                  show_default=True,
+                  help="Always re-fetch today and this many previous days even if stored "
+                       "(recent days are often incomplete until the watch syncs).")
     @_network_options
     @click.pass_context
     def fetch(
@@ -216,17 +261,19 @@ def register(root: click.Group) -> None:
         do_save: bool,
         do_print: bool,
         force: bool,
+        refresh_days: int,
         workers: int,
         retries: int,
         delay: float,
     ) -> None:
         """Fetch a daily metric from Garmin Connect.
 
-        Past days already in the local store are skipped unless --force (today
-        is always re-fetched). Requests run in parallel with jitter and
+        Stored days older than --refresh-days are skipped unless --force; today
+        and the previous --refresh-days days are always re-fetched, and stored
+        empty payloads (null/{}/[]) count as missing. Requests run in parallel with jitter and
         exponential backoff retries on rate-limit/transient errors. Status lines
         go to stderr; with --print stdout is a single JSON envelope whose data
-        is a list of {date, data}. Exits 1 if any day failed.
+        is a list of {date, data} and meta.failed lists dates that failed. Exits 1 if any day failed.
         """
         data_dir = data_dir_of(ctx)
         today = date.today()
@@ -238,12 +285,13 @@ def register(root: click.Group) -> None:
         saved = 0
         failed = 0
         results_by_date: dict[date, Any] = {}
+        failed_dates: list[date] = []
         to_fetch: list[date] = []
 
         for d in all_dates:
-            if do_save and not force and d < today:
+            if do_save and not force and d < today - timedelta(days=refresh_days):
                 cached = read_json(metric_path(metric, d, base=data_dir), default=MISSING)
-                if cached is not MISSING:
+                if cached is not MISSING and not _is_empty_payload(cached):
                     _status(f"Skipped {metric}/{d} (cached)")
                     skipped += 1
                     if do_print:
@@ -279,6 +327,7 @@ def register(root: click.Group) -> None:
                         results_by_date[d] = payload
                 elif status == "failed":
                     failed += 1
+                    failed_dates.append(d)
 
             if workers == 1 or len(to_fetch) == 1:
                 for d in to_fetch:
@@ -313,8 +362,10 @@ def register(root: click.Group) -> None:
                 for d in all_dates
                 if d in results_by_date
             ]
-            emit(results, True, command="fetch", from_date=target - timedelta(days=days - 1),
-                 to_date=target, type_=metric)
+            doc = envelope(results, command="fetch", from_date=target - timedelta(days=days - 1),
+                           to_date=target, type_=metric)
+            doc["meta"]["failed"] = [d.isoformat() for d in sorted(failed_dates, reverse=True)]
+            click.echo(json.dumps(doc, indent=2, allow_nan=False))
         if failed:
             ctx.exit(1)
 
@@ -401,7 +452,10 @@ def register(root: click.Group) -> None:
             _status(f"Saved activity list ({len(ordered)} total) -> {list_path}")
 
         def _needs(path) -> bool:
-            return force or not (path.exists() and path.stat().st_size > 0)
+            if force or not path.exists():
+                return True
+            # Only top-level null/{}/[] count as missing; e.g. {'lapDTOs': []} is a valid answer.
+            return read_json(path) in (None, {}, [])
 
         pending: list[tuple[int, str, dict, bool, bool]] = []
         for i, (bucket, act) in enumerate(valid, 1):

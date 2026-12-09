@@ -17,6 +17,7 @@ from garminpy.coach import (
     normalize_sport_key,
     prepare_report,
     save_report,
+    validate_report,
 )
 
 
@@ -55,8 +56,14 @@ def register(root: click.Group) -> None:
             raise click.ClickException("Report root must be a JSON object.")
 
         prepared = prepare_report(key, payload, model=model, harness=harness)
+        errs = validate_report(prepared)
+        if errs:
+            raise click.ClickException("Invalid coaching report:\n- " + "\n- ".join(errs))
         base = data_dir_of(ctx)
-        target = coach_path(key, base, version_id=prepared["version_id"])
+        try:
+            target = coach_path(key, base, version_id=prepared["version_id"])
+        except ValueError as e:
+            raise click.ClickException(str(e)) from e
         allow_overwrite = confirm_overwrite(
             target,
             force=force,

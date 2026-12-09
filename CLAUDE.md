@@ -11,7 +11,7 @@ uv run garminpy --help
 uv run garminpy auth login                 # interactive; saves tokens to the token dir
 uv run garminpy auth status                # verify tokens work
 uv run garminpy fetch <metric>             # fetch today, save to store
-uv run garminpy fetch <metric> -d 2025-01-01 -n 30       # 30 days going backwards from -d (skips stored past days)
+uv run garminpy fetch <metric> -d 2025-01-01 -n 30       # 30 days going backwards from -d (skips stored days older than --refresh-days)
 uv run garminpy fetch <metric> -d 2025-01-01 -n 30 --force  # re-download days already on disk
 uv run garminpy fetch <metric> --print --no-save         # one JSON envelope on stdout (data = [{date, data}])
 uv run garminpy activities --type running --from 2024-01-01   # index + details + splits (or --type all)
@@ -22,7 +22,7 @@ uv run garminpy data show <metric> <date>                # always JSON envelope 
 uv run garminpy data dump <metric> -f 2025-01-01 -t 2025-01-31   # always JSON envelope (data = [{date, data}])
 ```
 
-Network commands (`auth`, `fetch`, `activities`) write status lines to stderr, abort on auth errors or exhausted rate-limit retries, and exit 1 if any day/download failed. `fetch` and `activities` need valid tokens when hitting the network; otherwise they fail with a hint to run `auth login`. `fetch` skips past days already on disk (today is always re-fetched) unless `--force`; `activities` merges `list.json` by `activityId` and skips existing details/splits unless `--force`. Both run downloads in parallel (`--workers/-w`, default 4) with per-request jitter (`--delay`, default 0.2s) and coordinated exponential backoff retries (`--retries`, default 4) on 429/transient errors.
+Network commands (`auth`, `fetch`, `activities`) write status lines to stderr, abort on auth errors or exhausted rate-limit retries, and exit 1 if any day/download failed. `fetch` and `activities` need valid tokens when hitting the network; otherwise they fail with a hint to run `auth login`. `fetch` skips stored days older than `--refresh-days` (default 2; today and that many previous days are always re-fetched, and stored empty payloads count as missing) unless `--force`; `fetch --print` lists failed dates in `meta.failed`; `activities` merges `list.json` by `activityId` and skips existing details/splits unless `--force`. Both run downloads in parallel (`--workers/-w`, default 2, max 4; use 1 for large back-fills) with per-request jitter (`--delay`, default 0.75s) and coordinated exponential backoff retries (`--retries`, default 4) on 429/transient errors.
 
 ## JSON envelope
 
@@ -61,7 +61,7 @@ uv run garminpy analyse critical-speed [--by week]    # Critical Speed + D' from
 uv run garminpy analyse recovery --days 30            # HRV/RHR trend; takes --from/--to/--days/--json (no --type)
 uv run garminpy health daily|flags [--from D --to D] [--json]   # overnight health table / anomaly flags
 uv run garminpy ui build [-o garminpy-dashboard.html] [--type all] [--from D] [--open] [--force]   # offline multi-sport HTML dashboard (refuses overwrite without confirm/--force; never commit)
-uv run garminpy init [--from D] [--to D] [--metrics all] [--type all] [--yes] [--force] [--open]     # interactive-by-default setup: auth, fetch, activities, coach prep, dashboard
+uv run garminpy init [--from D] [--to D] [--metrics all] [--type all] [--ref-pace 5:50] [--yes] [--force] [--open]     # interactive-by-default setup (default window 90 days, prints a request estimate first): auth, fetch, activities, coach prep, dashboard
 uv run garminpy coach save <all|sport> --in <report.json> [--model M] [--harness H] [--force]        # store versioned multi-level coaching report (<sport>/<ts>_<model>.json)
 uv run garminpy coach list [--latest-only] [--json]
 uv run garminpy coach show <sport> [--version ID] [--level beginner|intermediate|expert] [--json]

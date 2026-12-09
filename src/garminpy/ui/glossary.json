@@ -95,7 +95,7 @@
     "case_sensitive_aliases": ["Pw:Hr", "Pa:Hr"],
     "beginner": "Measures whether your heart rate creeps up in the second half of a long workout even when you aren't going faster. Under 5% means strong stamina; over 10% means your legs or fueling started fading.",
     "intermediate": "First-half vs. second-half drop in Efficiency Factor (Pw:Hr in cycling, Pa:Hr in running). Under 5% indicates solid aerobic durability at that duration; 5–10% signals moderate drift; >10% points to fatigue, heat, or under-fueling.",
-    "expert": "First-to-second-half Efficiency Factor decline: ((EF1 − EF2) / EF1) × 100 (Friel; Maunder et al. 2021; Jones & Kirby 2025). Quantifies physiological durability/resilience under sustained work; confounders include steep terrain asymmetry, heat stress, and dehydration."
+    "expert": "First-to-second-half Efficiency Factor decline: ((EF1 − EF2) / EF1) × 100 (Friel; Maunder et al. 2021). Quantifies physiological durability/resilience under sustained work; confounders include steep terrain asymmetry, heat stress, and dehydration."
   },
   {
     "id": "durability",
@@ -104,7 +104,7 @@
     "category": "Durability",
     "beginner": "Your ability to hold good form, pace, and steady heart rate late into a long ride or run — not just feeling strong in the first 30 minutes.",
     "intermediate": "How well your aerobic efficiency and power/pace hold up after 1.5–4+ hours of work (low cardiac drift and minimal late-session fade).",
-    "expert": "Physiological resilience (Maunder et al. 2021; Jones & Kirby 2025): resistance to rightward/downward shifts in the power-duration relationship, LT1/LT2, and gross efficiency after accumulated kilojoules of work."
+    "expert": "Physiological resilience (Maunder et al. 2021): resistance to rightward/downward shifts in the power-duration relationship, LT1/LT2, and gross efficiency after accumulated kilojoules of work."
   },
   {
     "id": "vo2max",
@@ -285,9 +285,9 @@
     "term": "Sleep Consistency",
     "aliases": ["sleep debt", "sleep duration"],
     "category": "Recovery",
-    "beginner": "Getting enough sleep (usually 7–9 hours) on a regular schedule is the single strongest recovery tool — it repairs muscles, boosts immunity, and locks in fitness gains.",
-    "intermediate": "Total sleep time and bedtime regularity. Regularly dipping below 7 h/night increases illness risk, blunts glycogen restoration, and suppresses HRV recovery (Walsh et al. 2021).",
-    "expert": "Sleep duration and circadian regularity (Walsh et al. 2021 BJSM consensus). Chronic sleep restriction (<7 h) impairs slow-wave GH secretion, immune defense, and cognitive reaction time; wearable sleep-stage breakdowns remain less accurate than total duration."
+    "beginner": "Getting enough sleep on a regular schedule is one of the strongest recovery tools. Needs differ from person to person, so judge it against your own baseline and how you feel.",
+    "intermediate": "Total sleep time and bedtime regularity. Sleep needs are individual; a sustained drop below your own usual baseline, especially with poor recovery signals, is more informative than any fixed hour count (see Walsh et al. 2021).",
+    "expert": "Sleep duration and circadian regularity (Walsh et al. 2021 BJSM consensus). Chronic sleep restriction relative to the individual's need is associated with impaired recovery, immune function, and reaction time; wearable sleep-stage breakdowns remain less accurate than total duration."
   },
   {
     "id": "power_zones",

@@ -9,7 +9,7 @@ import click
 
 from garminpy.cli_common import DATE, confirm_overwrite, data_dir_of
 from garminpy.export import export_bundle
-from garminpy.ui import build_dashboard_file
+from garminpy.ui import build_dashboard_file, is_garminpy_dashboard
 
 
 def register(cli_root: click.Group) -> None:
@@ -40,7 +40,9 @@ def register(cli_root: click.Group) -> None:
         except ValueError:
             raise click.BadParameter("use m:ss, e.g. 5:50", param_hint="--ref-pace")
 
-        allow_overwrite = confirm_overwrite(out, force=force, label="dashboard file")
+        allow_overwrite = confirm_overwrite(
+            out, force=force, label="dashboard file", overwrite_ok=is_garminpy_dashboard,
+        )
 
         bundle = export_bundle(data_dir_of(ctx), activity_type=activity_type,
                                from_date=from_date, to_date=to_date, ref_pace_s_per_km=ref)

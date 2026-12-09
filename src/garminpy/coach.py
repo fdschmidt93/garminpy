@@ -141,6 +141,18 @@ def validate_report(report: Any) -> list[str]:
         except ValueError as e:
             errs.append(str(e))
 
+    sv = report.get("schema_version", COACH_SCHEMA_VERSION)
+    if isinstance(sv, bool) or sv != COACH_SCHEMA_VERSION:
+        errs.append(f"schema_version must be {COACH_SCHEMA_VERSION}, got {sv!r}")
+
+    if "version_id" in report:
+        vid = report["version_id"]
+        if not isinstance(vid, str) or not _VERSION_RE.match(vid.strip().lower()):
+            errs.append(
+                f"version_id {vid!r} is invalid: use 1-97 characters from letters, digits, '_', '.', '-' "
+                "(starting with a letter or digit; no '/')"
+            )
+
     ov = report.get("overview")
     if not isinstance(ov, dict):
         errs.append("overview must be an object keyed by level (beginner, intermediate, expert)")
@@ -208,7 +220,10 @@ def prepare_report(
         normalized["harness"] = harness.strip()
     if not normalized.get("generated_at"):
         normalized["generated_at"] = datetime.now().isoformat(timespec="seconds")
-    if not normalized.get("version_id"):
+    if isinstance(normalized.get("version_id"), str) and normalized["version_id"].strip():
+        # Store the same normalised id that names the file on disk.
+        normalized["version_id"] = normalized["version_id"].strip().lower()
+    elif "version_id" not in normalized or normalized["version_id"] in (None, ""):
         normalized["version_id"] = make_version_id(
             str(normalized["generated_at"]),
             normalized.get("model"),

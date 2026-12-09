@@ -65,3 +65,9 @@ def test_agents_md_and_cursor_rule_present():
     mdc = ROOT / ".cursor" / "rules" / "sports-coach.mdc"
     assert mdc.is_file()
     assert ".agents/skills/sports-coach/SKILL.md" in mdc.read_text(encoding="utf-8")
+
+
+def test_benchmarks_do_not_tier_sleep():
+    bm = json.loads((CANONICAL / "references" / "benchmarks.json").read_text(encoding="utf-8"))
+    assert "sleep_h" not in bm["metrics"]
+    assert "sleep_h" in bm["descriptive_metrics"]

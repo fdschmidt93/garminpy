@@ -959,10 +959,6 @@ views.benchmarks=function(h){
     function(v){return fx(v,1)+" h/wk";},
     function(d){return (d>=0?"+":"")+fx(d,1)+" h/wk";},
     spanDays?"All sports across "+Math.round(spanDays)+" days":"");
-  pushMetric("sleep_h",mySleep,
-    function(v){return fx(v,2)+" h";},
-    function(d){return (d>=0?"+":"")+fx(d,2)+" h";},
-    slpVals.length?"30-night mean ("+slpVals.length+" nights)":"");
   pushMetric("running_pace_s_per_km",myRunPace,
     function(v){return pace(v)+" /km";},
     function(d){var ad=Math.abs(Math.round(d));return (d<=0?"−":"+")+Math.floor(ad/60)+":"+(ad%60<10?"0":"")+(ad%60)+" /km";},
@@ -1080,9 +1076,19 @@ views.benchmarks=function(h){
       +'</div>';
   }
 
+  /* Sleep: descriptive only, no tiers or fitness judgement */
+  var sleepMeta=(BENCHMARKS.descriptive_metrics||{}).sleep_h;
+  if(sleepMeta&&isn(mySleep)){
+    html+='<div class="card"><div class="row" style="margin-bottom:2px"><b>'+esc(sleepMeta.label)+'</b><span style="flex:1"></span>'
+      +'<span style="font-size:17px;font-weight:700">'+esc(fx(mySleep,2)+" h")+'</span></div>'
+      +'<div class="sub" style="margin:0 0 6px">30-night mean ('+slpVals.length+' nights). No tier is assigned to sleep.</div>'
+      +'<div class="sub" style="margin:0">'+esc(sleepMeta.note||"")+'</div></div>';
+  }
+
   /* Offline normative sources */
   var srcItems=[];
   Object.keys(mets).forEach(function(k){if(mets[k].source)srcItems.push([mets[k].label,mets[k].source]);});
+  if(sleepMeta&&sleepMeta.source)srcItems.push([sleepMeta.label,sleepMeta.source]);
   if(cp&&cp.source)srcItems.push(["Cycling Power Profile",cp.source]);
   html+='<div class="card"><details class="refs"><summary'+tipAttrs("Peer-reviewed reference datasets bundled offline in garminpy.","Normative Data Sources","Citations")+'>Reference datasets & methodology ('+srcItems.length+' sources · offline)</summary><ul>'
     +srcItems.map(function(s){return '<li><b>'+esc(s[0])+':</b> '+esc(s[1])+'</li>';}).join("")
@@ -1313,7 +1319,7 @@ var TAB_TIPS={
   trends:"Longitudinal metric trends with Avg, Rolling Mean/Median, and Linear/Quadratic regression fits.",
   weekly:"ISO-week volume bars paired with weekly cardiovascular training load.",
   health:"Overnight HRV, resting heart rate, and sleep duration with 7-day rolling mean and trend fits.",
-  benchmarks:"Compare your VO2max, RHR, HRV, weekly volume, sleep, running pace, and cycling W/kg against average humans and multiple sportiness tiers in your age group.",
+  benchmarks:"Compare your VO2max, RHR, HRV, weekly volume, running pace, and cycling W/kg against average humans and multiple sportiness tiers in your age group.",
   coach:"Evidence-based AI sports-coaching review with Beginner, Intermediate, and Expert detail levels, version history across models/dates, and highlighted glossary terms."
 };
 

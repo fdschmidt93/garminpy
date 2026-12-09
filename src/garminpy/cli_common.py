@@ -177,14 +177,20 @@ def confirm_overwrite(
     label: str = "file",
     detail: str = "",
     allow_prompt: bool = True,
+    overwrite_ok: Callable[[Path], bool] | None = None,
 ) -> bool:
     """Guard against silent overwrites. Returns True when writing is allowed.
 
     If ``path`` exists and ``force`` is False:
     - On an interactive TTY (when ``allow_prompt`` is True), asks the user to confirm.
     - Otherwise raises ``click.ClickException`` instructing to confirm and pass ``--force``.
+
+    ``overwrite_ok`` optionally names files that are always safe to replace (for example a
+    previously generated dashboard); for those no prompt or refusal happens.
     """
     if not path.exists() or force:
+        return True
+    if overwrite_ok is not None and path.is_file() and overwrite_ok(path):
         return True
     suffix = f" ({detail})" if detail else ""
     if allow_prompt and sys.stdin.isatty() and sys.stdout.isatty():

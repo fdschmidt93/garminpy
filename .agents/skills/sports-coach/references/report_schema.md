@@ -124,7 +124,7 @@ Include all 6 dimensions (adapt metrics and interpretation to `sport="all"` or t
 
 ### Intermediate (`intermediate`)
 - **Audience:** Committed recreational endurance/multi-sport athlete familiar with Zone 2, tempo, HRV, resting HR, cardiac drift, training load, and deload weeks.
-- **Style:** Practical coach-to-athlete voice; cite the athlete's real numbers, trends, and dates; give concrete session structures and guardrails (e.g., "keep your next long run ≤16.5 km", "target ≥7.5 h sleep and keep 80% of runs under 152 bpm").
+- **Style:** Practical coach-to-athlete voice; cite the athlete's real numbers, trends, and dates; give concrete session structures and guardrails (e.g., "keep your next long run ≤16.5 km", "protect your usual sleep routine and keep 80% of runs under 152 bpm").
 - **Recommendations:** 2–4 specific, quantified training adjustments.
 
 ### Expert (`expert`)

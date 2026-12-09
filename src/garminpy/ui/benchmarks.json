@@ -150,15 +150,6 @@
       "cuts_desc": "[sedentary_floor, untrained_top, average_adult, active_who, trained_club, competitive, elite]",
       "universal": [0.0, 1.0, 2.5, 4.5, 8.0, 14.0, 22.0]
     },
-    "sleep_h": {
-      "label": "Overnight Sleep Duration",
-      "unit": "h/night",
-      "higher_is_better": true,
-      "source": "Walsh NP et al. (Br J Sports Med 2021 athlete sleep consensus) & AASM/NSF adult sleep duration guidelines.",
-      "note": "Consistent 7–9 h/night supports immunity and glycogen/tissue recovery; high-volume endurance athletes commonly benefit from 7.5–9+ h.",
-      "cuts_desc": "[short_low, sub_optimal, average_adult, healthy_min, active_good, athlete_target, optimal_hi]",
-      "universal": [5.5, 6.2, 6.8, 7.2, 7.7, 8.2, 9.0]
-    },
     "running_pace_s_per_km": {
       "label": "Typical Running Pace (Age-Graded)",
       "unit": "min/km",
@@ -170,6 +161,14 @@
         "male": [465, 420, 375, 330, 290, 245, 200],
         "female": [510, 460, 410, 360, 315, 270, 225]
       }
+    }
+  },
+  "descriptive_metrics": {
+    "sleep_h": {
+      "label": "Overnight Sleep Duration",
+      "unit": "h/night",
+      "source": "Walsh NP et al. (Br J Sports Med 2021 athlete sleep consensus); AASM/Sleep Research Society adult sleep consensus.",
+      "note": "Shown for context only, with no tier or fitness judgement. Individual sleep needs differ, including natural short sleepers: compare against your own baseline, consistency, and how you feel."
     }
   },
   "cycling_power_profile": {

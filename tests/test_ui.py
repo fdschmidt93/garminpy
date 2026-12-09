@@ -93,24 +93,6 @@ def test_file(tmp_path, bundle):
     assert out2 == target
 
 
-def test_ui_build_cli_overwrite_guard(tmp_path):
-    out = tmp_path / "dash.html"
-    runner = CliRunner()
-    r1 = runner.invoke(cli, ["--data-dir", str(tmp_path), "ui", "build", "-o", str(out)])
-    assert r1.exit_code == 0, r1.output
-    assert out.exists()
-
-    # Second run without --force must refuse to overwrite in non-interactive mode
-    r2 = runner.invoke(cli, ["--data-dir", str(tmp_path), "ui", "build", "-o", str(out)])
-    assert r2.exit_code != 0
-    assert "already exists" in r2.output and "--force" in r2.output
-
-    # With --force it succeeds
-    r3 = runner.invoke(cli, ["--data-dir", str(tmp_path), "ui", "build", "-o", str(out), "--force"])
-    assert r3.exit_code == 0, r3.output
-
-
-@pytest.mark.skipif(shutil.which("node") is None, reason="node missing")
 def test_js_syntax(tmp_path, bundle):
     js = [t for a, t in parse(build_dashboard(bundle)).scripts if not a.get("type")][0]
     f = tmp_path / "x.js"
@@ -224,3 +206,38 @@ if (!resRhr || resRhr.tierIdx !== 4 || !resRhr.isBetter || resRhr.diff >= 0) {
     f.write_text(harness)
     r = subprocess.run(["node", str(f)], capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
+
+
+def test_marker_strings_in_data_are_not_substituted():
+    from garminpy.ui import dashboard as d
+
+    marks = [d._DATA_MARK, d._CSS_MARK, d._GLOSSARY_MARK, d._BENCHMARKS_MARK,
+             d._LIB_JS_MARK, d._VIEWS_JS_MARK]
+    evil = " ".join(marks)
+    b = {"runs": [{"id": "1", "date": "2026-01-01", "name": evil}],
+         "coach_reports": {"all": {"overview": {"beginner": {"headline": evil}}}}}
+    html = build_dashboard(b)
+    assert embedded(html) == b
+    # The literal marker text survives only inside the data (twice: name + coach text) and
+    # nowhere else, i.e. no asset was spliced into the data and no marker was left unreplaced.
+    for m in marks:
+        assert html.count(m) == 2
+    assert "function sumOf" in html  # real assets still inserted exactly where the template says
+
+
+def test_ui_build_overwrites_previous_dashboard_but_not_foreign_file(tmp_path):
+    runner = CliRunner()
+    base = ["--data-dir", str(tmp_path), "ui", "build", "-o"]
+    out = tmp_path / "dash.html"
+    assert runner.invoke(cli, base + [str(out)]).exit_code == 0
+    assert '<meta name="generator" content="garminpy">' in out.read_text()
+    # rebuilding a garminpy dashboard needs no --force
+    r = runner.invoke(cli, base + [str(out)])
+    assert r.exit_code == 0, r.output
+
+    other = tmp_path / "notes.html"
+    other.write_text("<html>my own page</html>")
+    r2 = runner.invoke(cli, base + [str(other)])
+    assert r2.exit_code != 0 and "--force" in r2.output
+    assert other.read_text() == "<html>my own page</html>"
+    assert runner.invoke(cli, base + [str(other), "--force"]).exit_code == 0
