@@ -31,7 +31,7 @@ var coachHistory=(function(){
 var coachVerMap={};
 var REF=typeof B.ref_pace_s_per_km==="number"?B.ref_pace_s_per_km:null;
 
-var SPORT_COLORS=["c1","c2","c3","c4","c6","c7","c5","c8"];
+var SPORT_COLORS=["c1","c2","c3","c4","c6","c7","c5","c8","c9","c10","c11","c12","c13","c14"];
 var sports=(function(){
   if(Array.isArray(B.sports)&&B.sports.length)return B.sports;
   var counts={},subs={};
